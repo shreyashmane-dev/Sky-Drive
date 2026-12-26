@@ -51,7 +51,7 @@ MODES = {"dry-run", "background", "drive", "guide"}
 GUIDE_HISTORY = 6  # earlier question/answer pairs a Guide follow-up sees
 # Planners with a local process to start before the first request (Codex's
 # app-server). HTTP providers already reuse one pooled connection.
-WARM_VENDORS = {"chatgpt", "codex"}
+WARM_VENDORS = {"chatgpt", "codex", "claudecode", "claude-code", "opencode"}
 TASK_HISTORY = 6  # earlier requests and how they ended, for follow-ups ("that game", "under that")
 HISTORY_TTL_S = 30 * 60  # an earlier task is context for half an hour
 MAX_MEMORY_CHARS = 2000
@@ -260,6 +260,10 @@ MAX_TALK_S = 120
 class Session:
     def __init__(self, cfg, ws=None, task_ids=None):
         self.ws = ws
+        # websockets allows only one send() at a time. Emits come from the
+        # receive loop and from task workers at once (a task update racing a
+        # command, a label racing a result), so every send goes through this.
+        self._send_lock = asyncio.Lock()
         self.local = ws is None
         self.cfg = cfg
         self.id = "s_" + uuid.uuid4().hex
@@ -393,24 +397,26 @@ class Session:
 
     async def emit(self, kind, **data):
         if self.ws is not None:
-            await self.ws.send(
-                json.dumps(
-                    dict(
-                        type=kind,
-                        id="evt_" + uuid.uuid4().hex,
-                        session=self.id,
-                        ts=self.clock.now(),
-                        data=data,
-                    ),
-                    allow_nan=False,
-                )
+            raw = json.dumps(
+                dict(
+                    type=kind,
+                    id="evt_" + uuid.uuid4().hex,
+                    session=self.id,
+                    ts=self.clock.now(),
+                    data=data,
+                ),
+                allow_nan=False,
             )
+            async with self._send_lock:
+                await self.ws.send(raw)
 
     async def emit_media(self, kind, payload):
         """Binary frame to the client (kind 3 = agent voice, PCM16 24 kHz)."""
         if self.ws is not None and payload:
             self.media_seq += 1
-            await self.ws.send(HEADER.pack(kind, self.clock.now(), self.media_seq) + payload)
+            packet = HEADER.pack(kind, self.clock.now(), self.media_seq) + payload
+            async with self._send_lock:
+                await self.ws.send(packet)
 
     async def label(self, value):
         if value in ("Paused", "Listening"):
@@ -426,6 +432,7 @@ class Session:
             async with asyncio.timeout(timeout):
                 return await future
         except TimeoutError:
+            log(f"app did not answer {kind} ({key}) within {timeout} s")
             return None
         finally:
             self.pending.pop(key, None)
@@ -841,7 +848,10 @@ class Session:
                         self.resolve(current, r)
             case "confirm.reply":
                 if d["confirm_id"] != getattr(self, "cmd_id", None):
-                    self.resolve(d["confirm_id"], d["approved"] is True)
+                    # timed_out: the client's countdown expired with no click
+                    # (not an explicit Deny): None tells the gate nobody
+                    # answered, so the planner may retry instead of stopping.
+                    self.resolve(d["confirm_id"], None if d.get("timed_out") else d["approved"] is True)
             case "computer.input.nack":
                 await self.stop()
                 if d.get("scope") == "escape":

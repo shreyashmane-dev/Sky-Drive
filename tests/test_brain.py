@@ -545,3 +545,59 @@ def test_a_change_stamped_with_the_dispatch_time_still_counts_as_a_change():
     _screen_moves_after_each_action(brain)
     result = asyncio.run(brain.run("submit the form"))
     assert result.status == "done" and result.turns == 1 and len(provider.calls) == 1
+
+
+def test_local_decider_never_verifies_done_but_checked_done_is_accepted():
+    from freefall.decide.local import LocalDecider
+
+    brain, provider, backend, _ = make(
+        ['done "finished"\n'], decider=LocalDecider(), dry_run=False, early_done_threshold=0.8
+    )
+    result = asyncio.run(brain.run("t"))
+    assert result.status == "done" and result.verified_p is None
+    assert len(provider.calls) == 1
+    assert not brain._decider_judges_screen()
+
+
+def test_done_with_wait_or_a_progress_summary_does_not_finish_the_task():
+    from freefall.decide.local import LocalDecider
+
+    cases = (
+        (['wait 1\ndone "Opened Kaggle; checking page load."\n', 'done "finished"\n'], "waited this turn"),
+        (['done "Opened the page; checking page load."\n', 'done "finished"\n'], "still in progress"),
+    )
+    for script, needle in cases:
+        brain, provider, _, _ = make(
+            script, decider=LocalDecider(), dry_run=False, max_turns=2, early_done_threshold=0.8
+        )
+        result = asyncio.run(brain.run("upload the notebook and start the run"))
+        assert result.status == "done" and result.turns == 2 and result.summary == "finished"
+        assert len(provider.calls) == 2
+        feedback = provider.calls[1]["messages"][1].content
+        assert "You wrote done, but" in feedback and needle in feedback
+
+
+def test_premature_done_with_no_turns_left_is_unverified():
+    from freefall.decide.local import LocalDecider
+
+    brain, provider, _, _ = make(
+        ['done "Still loading the page."\n'], decider=LocalDecider(), dry_run=False, max_turns=1
+    )
+    result = asyncio.run(brain.run("open the page"))
+    assert result.status == "unverified" and result.turns == 1
+    assert "before the task was finished" in result.error
+
+
+def test_finished_tasks_stay_visible_in_the_planner_context():
+    from freefall.decide.local import LocalDecider
+
+    brain, provider, _, _ = make(['done "first"\n', 'done "second"\n'], decider=LocalDecider(), dry_run=False)
+    asyncio.run(brain.run("first job"))
+    first = brain.tasks.list()[0]
+    brain.tasks.done(first.id)
+    brain.tasks.add("second job", activate=True)
+    result = asyncio.run(brain.run("second job"))
+    assert result.status == "done"
+    ctx = provider.calls[1]["messages"][1].content
+    assert "Task: second job" in ctx
+    assert "Earlier tasks in this session" in ctx and "#1 first job" in ctx

@@ -156,6 +156,25 @@ class TaskStore:
         )
         self.db.commit()
 
+    def recent_done(self, limit: int = 4) -> list[str]:
+        """Short lines for the most recent finished tasks in this store's
+        session (oldest first), so the planner can see what the user asked for
+        last when they refer to it. A shared database (the CLI) keeps other
+        sessions' tasks out of a new request's context. Newlines are folded so
+        a task title stays one context line."""
+        rows = self.db.execute(
+            "SELECT t.id, t.title FROM tasks t"
+            " WHERE t.status='done' AND EXISTS ("
+            "  SELECT 1 FROM history h WHERE h.task_id=t.id AND h.kind='task_add' AND h.session=?"
+            " ) ORDER BY t.id DESC LIMIT ?",
+            (self.session, limit),
+        ).fetchall()
+        out = []
+        for task_id, title in rows[::-1]:
+            flat = " ".join(str(title).split())
+            out.append(f"#{task_id} {flat[:280]}{'...' if len(flat) > 280 else ''}")
+        return out
+
     def summary(self) -> str:
         rows = self.db.execute("SELECT id, title, status FROM tasks WHERE status!='done' ORDER BY id")
         return "\n".join(f"#{task_id} [{status}] {title}" for task_id, title, status in rows) or "none"

@@ -226,6 +226,9 @@ def risk_level(text: str, levels: int = 5) -> float:
 
 class LocalDecider:
     name = "local"
+    # The offline heuristic cannot see a screenshot, so it never answers
+    # `step_done` (left None: no verdict) and the brain does not ask it to.
+    sees_screen = False
 
     async def decide(
         self, questions: list[Question], *, text: str = "", images: Sequence[Frame] = (), state: dict | None = None
@@ -239,6 +242,8 @@ class LocalDecider:
                     a.probability = 0.85 if imperative(text) else 0.3
                 elif q.name == "needs_replan":
                     a.probability = 0.1
+                elif q.name == "step_done":
+                    pass  # no verdict: done is judged by the planner and the loop's own checks
                 else:
                     a.probability = 0.5
             elif q.kind == "choice":

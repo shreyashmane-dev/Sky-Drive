@@ -30,15 +30,20 @@ def inputs(messages, images):
 class OpenAIResponses:
     supports_images = True
     supports_audio_in = False
+    REASONING_HEADROOM = 4096
 
-    def __init__(self, model="gpt-6-luna", *, api_key=None, base_url="https://api.openai.com/v1"):
+    def __init__(self, model="gpt-6-luna", *, api_key=None, base_url="https://api.openai.com/v1",
+                 reasoning_effort=""):
         self.model = model
         self.name = f"openai:{model}"
         self.api_key = api_key
         self.base_url = base_url.rstrip("/")
+        self.reasoning_effort = (reasoning_effort or "").strip()
 
-    async def stream(self, messages: list[Message], *, images=(), tools=(), max_tokens=800):
-        self.timing = StreamTiming()
+    def body(self, messages, images=(), tools=(), max_tokens=800):
+        effort = self.reasoning_effort.lower()
+        if effort == "auto":
+            effort = ""
         body = {
             "model": self.model,
             "input": inputs(messages, images),
@@ -48,6 +53,18 @@ class OpenAIResponses:
         }
         if tools:
             body["tools"] = [{"type": "function", **asdict(t)} for t in tools]
+        if effort:
+            if effort in ("none", "off"):
+                body["reasoning"] = {"effort": "none"}
+            else:
+                body["reasoning"] = {"effort": effort}
+                if effort != "minimal":
+                    body["max_output_tokens"] = max_tokens + self.REASONING_HEADROOM
+        return body
+
+    async def stream(self, messages: list[Message], *, images=(), tools=(), max_tokens=800):
+        self.timing = StreamTiming()
+        body = self.body(messages, images, tools, max_tokens)
         key = self.api_key or os.environ.get("OPENAI_API_KEY")
         if not key:
             raise ProviderError("no OpenAI API key (set OPENAI_API_KEY)")
@@ -122,4 +139,5 @@ def create(model, config):
         model,
         api_key=config.api_key("openai"),
         base_url=config.base_url("openai") or "https://api.openai.com/v1",
+        reasoning_effort=getattr(config, "reasoning_effort", ""),
     )

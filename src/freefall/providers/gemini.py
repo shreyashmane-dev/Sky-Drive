@@ -34,12 +34,31 @@ def default_thinking(model: str) -> dict | None:
     return {"thinkingLevel": "minimal"}
 
 
+_THINKING_LEVELS = ("minimal", "low", "medium", "high")
+_BUDGETS = {"off": 0, "minimal": 0, "low": 1024, "medium": 8192, "high": 24576}
+
+
+def thinking_config(model: str, setting: str = "auto") -> dict | None:
+    """thinkingConfig for a configured level: auto = the model's fast default,
+    off/minimal/low/medium/high = explicit effort. Gemini 3+ (and unknown
+    names) use `thinkingLevel`; older Gemini uses `thinkingBudget`."""
+    level = str(setting or "auto").strip().lower()
+    if level in ("", "auto") or (level != "off" and level not in _THINKING_LEVELS):
+        return default_thinking(model)
+    m = re.search(r"gemini-(\d+)", model)
+    if m is None or int(m.group(1)) >= 3:
+        return {"thinkingLevel": "minimal" if level == "off" else level}
+    return {"thinkingBudget": _BUDGETS[level]}
+
+
 # Gemini counts thinking tokens against maxOutputTokens: gemini-4-hydrogen at
 # thinkingLevel low spent 53 to 183 of them on one planner turn, and with a
 # budget below that it returned no text (finishReason MAX_TOKENS). A model
 # that may think gets this much room on top of the turn's own max_tokens;
 # unused room costs nothing.
 THINKING_HEADROOM = 2048
+# Deeper reasoning needs more room so the visible command lines are not cut off.
+THINKING_HEADROOM_BY_LEVEL = {"medium": 4096, "high": 8192}
 # The lowest output cap among current models (gemini-4-argon and -carbon).
 MAX_OUTPUT_CAP = 32768
 
@@ -50,7 +69,10 @@ def output_budget(max_tokens: int, thinking: dict | None) -> int:
     may think, at the level asked or at its own default."""
     if thinking and (thinking.get("thinkingBudget") == 0 or thinking.get("thinkingLevel") == "minimal"):
         return max_tokens
-    return max(max_tokens, min(max_tokens + THINKING_HEADROOM, MAX_OUTPUT_CAP))
+    headroom = THINKING_HEADROOM
+    if thinking:
+        headroom = THINKING_HEADROOM_BY_LEVEL.get(thinking.get("thinkingLevel", ""), headroom)
+    return max(max_tokens, min(max_tokens + headroom, MAX_OUTPUT_CAP))
 
 
 def build_payload(messages: list[Message], images: Sequence[Frame], max_tokens: int, thinking: dict | None) -> dict:
@@ -160,4 +182,10 @@ class GeminiProvider:
 
 
 def create(model: str, config) -> GeminiProvider:
-    return GeminiProvider(model, config.api_key("gemini"), config.base_url("gemini"))
+    thinking = getattr(config, "gemini_thinking", "auto")
+    return GeminiProvider(
+        model,
+        config.api_key("gemini"),
+        config.base_url("gemini"),
+        thinking=thinking_config(model, thinking),
+    )

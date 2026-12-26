@@ -178,6 +178,11 @@ class Hub:
             await ws.close(1008, "invalid session.create or missing consent")
         except ConnectionClosed:
             pass
+        except Exception:
+            import traceback
+
+            print("websocket handler failed:\n" + traceback.format_exc(), file=sys.stderr, flush=True)
+            raise
         finally:
             self.sessions.discard(s)
             await s.close()

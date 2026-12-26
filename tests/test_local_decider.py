@@ -72,8 +72,15 @@ def test_addressed_to_agent_follows_imperative_words():
 
 def test_other_predicates_have_fixed_answers():
     replan = Question("needs_replan", "predicate", "Did the screen change?")
-    other = Question("step_done", "predicate", "Is it done?")
-    assert [a.probability for a in decide(replan, other)] == [0.1, 0.5]
+    assert [a.probability for a in decide(replan)] == [0.1]
+
+
+def test_step_done_has_no_local_verdict():
+    # The offline heuristic cannot see the screen: done is left to the
+    # planner's own screenshot and the loop's checks, never a 0.5 coin flip.
+    (a,) = decide(Question("step_done", "predicate", "Is it done?"), text="the task is complete")
+    assert a.probability is None and a.backend == "local"
+    assert LocalDecider.sees_screen is False
 
 
 def test_choice_prefers_the_option_sharing_most_words():

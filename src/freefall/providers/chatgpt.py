@@ -166,11 +166,63 @@ def codex_error(prefix: str, err: Any, model: str | None) -> str:
 # to is as trusted as a root-owned one. Homebrew's /opt/homebrew/bin is admin-writable.
 _TRUSTED_GIDS = {0, 80}  # wheel, admin
 _SYSTEM_PATH = ["/usr/bin", "/bin", "/usr/sbin", "/sbin"]
+_WINDOWS_NAMES = ("codex.exe",)
+
+
+def _is_windows() -> bool:
+    return os.name == "nt"
+
+
+def _windows_bundled_dirs(home: Path) -> list[str]:
+    """Folders holding the Codex CLI bundled with the ChatGPT desktop app.
+
+    The Windows ChatGPT app extracts its Codex CLI to
+    `%LOCALAPPDATA%\\OpenAI\\Codex\\bin\\<build>\\codex.exe` (plus a copy under
+    WindowsApps that is not directly executable for the user). Newest build
+    first. Nothing is trusted or run here; `trusted_executable` still checks
+    every candidate."""
+    bases = [home / "AppData" / "Local" / "OpenAI" / "Codex" / "bin"]
+    local = os.environ.get("LOCALAPPDATA")
+    if local:
+        bases.append(Path(local) / "OpenAI" / "Codex" / "bin")
+    out: list[tuple[float, str]] = []
+    seen: set[str] = set()
+    for base in bases:
+        try:
+            builds = list(base.iterdir())
+        except OSError:
+            continue
+        for build in builds:
+            exe = build / "codex.exe"
+            try:
+                if not exe.is_file():
+                    continue
+                key = str(build)
+                if key in seen:
+                    continue
+                seen.add(key)
+                out.append((exe.stat().st_mtime, key))
+            except OSError:
+                continue
+    out.sort(reverse=True)
+    return [folder for _, folder in out]
 
 
 def _candidate_dirs(home: Path) -> list[str]:
     """Where `codex` usually lives. Searched before PATH, so an earlier PATH
     folder cannot shadow a normal install."""
+    if _is_windows():
+        dirs = _windows_bundled_dirs(home)
+        dirs += [
+            str(home / "AppData" / "Roaming" / "npm"),
+            str(home / "AppData" / "Local" / "Programs" / "codex"),
+            str(home / ".local" / "bin"),
+            str(home / ".bun" / "bin"),
+            str(home / ".volta" / "bin"),
+            str(home / ".cargo" / "bin"),
+        ]
+        dirs += sorted(glob(str(home / ".nvm/versions/node/*/bin")), reverse=True)
+        return dirs
     dirs = [
         str(home / ".local/bin"),
         "/opt/homebrew/bin",
@@ -185,7 +237,14 @@ def _candidate_dirs(home: Path) -> list[str]:
 
 
 def ownership_issue() -> str | None:
-    """Windows needs a native ownership check before we can trust a CLI."""
+    """POSIX needs a native owner check before we can trust a CLI.
+
+    Windows has no getuid(); there the trusted check is the absolute file
+    path, `.exe` type and safe lookup folders (same model as the Claude Desktop
+    and OpenCode plugs): the current folder, relative PATH entries and repo
+    config are never used to pick Codex."""
+    if _is_windows():
+        return None
     if not hasattr(os, "getuid"):
         return (
             "Freefall could not find a trusted Codex CLI because file ownership checks "
@@ -195,9 +254,16 @@ def ownership_issue() -> str | None:
 
 
 def _safe_owner(path: Path) -> bool:
-    """Owned by root or this user, not writable by others (or by a group that is not wheel/admin)."""
+    """POSIX: owned by root or this user, not writable by others (or by a group
+    that is not wheel/admin). Windows: the folder is an absolute directory;
+    Windows trust is decided in `trusted_executable`."""
     if ownership_issue():
         return False
+    if _is_windows():
+        try:
+            return path.is_absolute() and path.is_dir()
+        except OSError:
+            return False
     try:
         st = path.stat()
     except OSError:
@@ -208,9 +274,11 @@ def _safe_owner(path: Path) -> bool:
 
 
 def trusted_executable(path: str | Path) -> str | None:
-    """`path` itself (absolute, unresolved) when it is an executable file that
-    nobody but root, admins or this user can replace: the file, its folder,
-    and the file and folder a symlink points to. Else None."""
+    """`path` itself (absolute, unresolved) when it is a trusted executable
+    file. POSIX: nobody but root, admins or this user can replace the file,
+    its folder, or the file/folder a symlink points to. Windows: an existing
+    absolute `.exe` (resolving links) from a safe folder; relative paths are
+    always refused."""
     p = Path(path)
     if not p.is_absolute():
         return None
@@ -218,7 +286,13 @@ def trusted_executable(path: str | Path) -> str | None:
         real = p.resolve(strict=True)
     except (OSError, RuntimeError):
         return None
-    if not real.is_file() or not os.access(real, os.X_OK):
+    if not real.is_file():
+        return None
+    if _is_windows():
+        if real.suffix.lower() != ".exe" or not os.access(real, os.X_OK):
+            return None
+        return str(p)
+    if not os.access(real, os.X_OK):
         return None
     if all(_safe_owner(x) for x in {p.parent, real, real.parent}):
         return str(p)
@@ -244,7 +318,8 @@ def find_codex(config: Any = None, env: dict[str, str] | None = None, home: Path
 
     An explicit `codex_bin` / FREEFALL_CODEX_BIN must be an absolute path to
     a trusted executable, and nothing else is tried. Otherwise the usual install
-    folders come first, then absolute PATH folders (empty, relative and
+    folders come first (on Windows that includes the Codex CLI bundled with the
+    ChatGPT desktop app), then absolute PATH folders (empty, relative and
     current-folder entries are skipped). Every candidate must pass
     `trusted_executable`. Callers keep the returned path and use it for every
     Codex command they run."""
@@ -255,14 +330,16 @@ def find_codex(config: Any = None, env: dict[str, str] | None = None, home: Path
     if explicit:
         p = os.path.expanduser(explicit)
         return trusted_executable(p) if os.path.isabs(p) else None
+    names = _WINDOWS_NAMES if _is_windows() else ("codex",)
     seen: set[str] = set()
     for folder in [*_candidate_dirs(home or Path.home()), *_path_dirs(env)]:
         if folder in seen or not _safe_owner(Path(folder)):
             continue
         seen.add(folder)
-        found = trusted_executable(os.path.join(folder, "codex"))
-        if found:
-            return found
+        for name in names:
+            found = trusted_executable(os.path.join(folder, name))
+            if found:
+                return found
     return None
 
 
@@ -288,7 +365,42 @@ _ENV_KEEP = {
     "no_proxy",
     "all_proxy",
     "__CF_USER_TEXT_ENCODING",
+    # Windows: Codex needs the profile and system folders to find its own
+    # sign-in and to open TLS/DNS connections. No keys or tokens.
+    "USERPROFILE",
+    "APPDATA",
+    "LOCALAPPDATA",
+    "SYSTEMROOT",
+    "SYSTEMDRIVE",
+    "COMSPEC",
+    "PATHEXT",
+    "TEMP",
+    "TMP",
+    "HOMEDRIVE",
+    "HOMEPATH",
+    "USERNAME",
+    "USERDOMAIN",
+    "WINDIR",
+    "PROGRAMDATA",
+    "PROGRAMFILES",
+    "PROGRAMFILES(X86)",
+    "COMMONPROGRAMFILES",
+    "NUMBER_OF_PROCESSORS",
+    "PROCESSOR_ARCHITECTURE",
+    "ONEDRIVE",
 }
+
+
+def _system_path(env: dict[str, str]) -> list[str]:
+    if _is_windows():
+        root = env.get("SYSTEMROOT") or env.get("WINDIR") or r"C:\Windows"
+        return [
+            os.path.join(root, "System32"),
+            root,
+            os.path.join(root, "System32", "Wbem"),
+            os.path.join(root, "System32", "WindowsPowerShell", "v1.0"),
+        ]
+    return list(_SYSTEM_PATH)
 
 
 def child_env(codex: str, env: dict[str, str] | None = None, home: Path | None = None) -> dict[str, str]:
@@ -296,12 +408,13 @@ def child_env(codex: str, env: dict[str, str] | None = None, home: Path | None =
     `codex` was found, where it really lives (an npm install runs
     `#!/usr/bin/env node`), the usual install folders and the system ones."""
     env = os.environ if env is None else env
-    out = {k: v for k, v in env.items() if k in _ENV_KEEP or k.startswith("LC_")}
+    allowed = {k.upper() for k in _ENV_KEEP}
+    out = {k: v for k, v in env.items() if k.upper() in allowed or k.upper().startswith("LC_")}
     folders = [
         os.path.dirname(codex),
         os.path.dirname(os.path.realpath(codex)),
         *_candidate_dirs(home or Path.home()),
-        *_SYSTEM_PATH,
+        *_system_path(env),
     ]
     path: list[str] = []
     for f in folders:
@@ -309,6 +422,14 @@ def child_env(codex: str, env: dict[str, str] | None = None, home: Path | None =
             path.append(f)
     out["PATH"] = os.pathsep.join(path)
     return out
+
+
+_CREATE_NO_WINDOW = 0x08000000
+
+
+def _hidden_window_kwargs() -> dict[str, int]:
+    """Keep console runtimes from flashing a terminal window on Windows."""
+    return {"creationflags": _CREATE_NO_WINDOW} if _is_windows() else {}
 
 
 def _run(argv: list[str], timeout: float = 15) -> subprocess.CompletedProcess | None:
@@ -323,6 +444,7 @@ def _run(argv: list[str], timeout: float = 15) -> subprocess.CompletedProcess | 
             stdin=subprocess.DEVNULL,
             env=child_env(argv[0]),
             cwd=str(Path.home()),
+            **_hidden_window_kwargs(),
         )
     except (OSError, subprocess.SubprocessError):
         return None
@@ -491,6 +613,7 @@ class ProcessTransport(Transport):
                 stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.PIPE,
                 limit=32 * 1024 * 1024,
+                **_hidden_window_kwargs(),
             )
         except OSError as exc:
             raise ProviderError(f"could not start the Codex CLI ({exc.strerror or exc})") from exc

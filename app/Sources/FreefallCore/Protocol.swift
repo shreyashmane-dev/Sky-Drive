@@ -32,6 +32,7 @@ public enum EventType {
     public static let axQuery = "ax.query"
     public static let sessionCreated = "session.created"
     public static let labelUpdated = "computer.label.updated"
+    public static let progress = "computer.progress"
     public static let commands = "computer.commands"
     public static let safetyStarted = "computer.safety.started"
     public static let safetyFinished = "computer.safety.finished"
@@ -509,6 +510,15 @@ public struct LabelUpdated: Codable, Equatable, Sendable {
         self.detail = detail
     }
     public var known: AgentLabel { AgentLabel(rawValue: label) ?? .working }
+}
+
+/// `computer.progress`: a short plain-language note while a task is slow or
+/// retrying (for example waiting on the model).
+public struct ProgressMessage: Codable, Equatable, Sendable {
+    public var message: String
+    public init(message: String) {
+        self.message = message
+    }
 }
 
 public struct WireCommand: Codable, Equatable, Sendable {

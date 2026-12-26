@@ -12,11 +12,11 @@ Same boundary as the ChatGPT plan provider (providers/chatgpt.py):
   tokens; the CLI keeps its own state. The output is reduced to a category and
   dropped (it can hold an email address or a masked key).
 
-Only a ChatGPT sign-in can be used as a model today (`chatgpt:`). Anthropic's
-terms do not let other apps route requests through a Claude Free, Pro, Max or
-Ultra plan, so a signed-in Claude Code leads to an Anthropic API key instead.
-There is no Antigravity route yet. Kept in step with
-app/Sources/FreefallCore/AgentAccounts.swift.
+Only a ChatGPT sign-in can be used as a model today (`chatgpt:`), plus a
+Claude plan sign-in through the Claude Desktop app's runtime (or the user's
+own signed-in `claude` runtime fallback) for `claudecode:`, like the ChatGPT
+provider, which uses no tools and no API key. There is no Antigravity route
+yet. Kept in step with app/Sources/FreefallCore/AgentAccounts.swift.
 """
 
 from __future__ import annotations
@@ -91,7 +91,7 @@ CLIS = (
         "claude",
         ("auth", "status"),
         "Claude",
-        "an Anthropic API key (other apps may not use a Claude plan)",
+        "provider claudecode: (no API key)",
         _classify_claude,
     ),
     AgentCLI(
@@ -114,6 +114,12 @@ def find(cli: AgentCLI, env: dict[str, str] | None = None, home: Path | None = N
     env = os.environ if env is None else env
     if cli.id == "codex":
         return chatgpt.find_codex(None, env=env, home=home)
+    if cli.id == "claude":
+        from .providers.claudecode import find_claude_desktop_runtime
+
+        desktop = find_claude_desktop_runtime(env=env, home=home)
+        if desktop:
+            return desktop
     seen: set[str] = set()
     for folder in [*chatgpt._candidate_dirs(home or Path.home()), *chatgpt._path_dirs(env)]:
         if folder in seen or not chatgpt._safe_owner(Path(folder)):
@@ -129,6 +135,7 @@ def run_status(argv: list[str], env: dict[str, str], cwd: str, timeout: float = 
     """(exit code, output) or None when it could not start or ran past `timeout`.
     The CLI runs in its own process group, so a child it left behind is stopped too."""
     try:
+        extra: dict[str, object] = {"creationflags": 0x08000000} if os.name == "nt" else {}
         p = subprocess.Popen(
             argv,
             stdin=subprocess.DEVNULL,
@@ -137,6 +144,7 @@ def run_status(argv: list[str], env: dict[str, str], cwd: str, timeout: float = 
             env=env,
             cwd=cwd,
             start_new_session=True,
+            **extra,
         )
     except OSError:
         return None

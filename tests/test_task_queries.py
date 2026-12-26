@@ -43,3 +43,17 @@ def test_summary_fetches_only_unfinished_tasks_in_id_order(tmp_path):
         fetched.clear()
         assert store.summary() == "none"
         assert not fetched
+
+
+def test_recent_done_stays_in_its_session(tmp_path):
+    path = tmp_path / "tasks.sqlite"
+    with closing(TaskStore(path, session="one")) as store:
+        first = store.add("first job")
+        store.done(first.id)
+        assert store.recent_done() == ["#1 first job"]
+    with closing(TaskStore(path, session="two")) as other:
+        second = other.add("other job")
+        other.done(second.id)
+        assert other.recent_done() == ["#2 other job"]
+    with closing(TaskStore(path, session="fresh")) as fresh:
+        assert fresh.recent_done() == []

@@ -103,6 +103,15 @@ RETARGET_POLL_S = 0.05
 # cannot change and more turns only repeat the refusal.
 REFUSED_TURNS_LIMIT = 3
 REFUSED_STUCK = "every line was refused"
+# A done summary that says the work is still going on (loading, waiting,
+# checking...) is not a finished task, whatever the local decider says.
+_DONE_IN_PROGRESS = re.compile(
+    r"\b(checking|loading|waiting|pending|in\s+progress|not\s+yet|almost|halfway|"
+    r"about\s+to|going\s+to|let\s+me|trying\s+to|attempting\s+to|"
+    r"(?:still\s+)?(?:starting|opening|uploading|downloading|processing)|"
+    r"then\s+(?:check|wait|verify|confirm|look|see|continue))\b",
+    re.I,
+)
 # Told after an app opened in Background mode (the client said `open: app`).
 BACKGROUND_OPENED = (
     "{line} ran. In Background mode the app opens but stays behind the window in front, so the screenshot "
@@ -1766,6 +1775,7 @@ class Brain:
             confirmed=self.confirmed,
             feedback=self.feedback,
             tasks_summary=self.tasks.summary(),
+            recent_tasks=self.tasks.recent_done(),
             notes=self.tasks.notes(a.id) if a and a.status != "done" else [],  # notes(None) includes every task
             transcript=self.transcript,
             cursor_px=cursor_px,
@@ -2278,6 +2288,27 @@ class Brain:
             return None
         return f'"{self._opened}" is not in front (the frontmost app is "{front}")'
 
+    def _decider_judges_screen(self) -> bool:
+        """Whether the decider can judge `step_done` from the screenshot.
+        The offline local decider cannot see the screen: it abstains and the
+        planner's own checked screenshot plus the loop's guards decide."""
+        return self.decider is not None and bool(getattr(self.decider, "sees_screen", True))
+
+    def _premature_done(self, summary: str) -> str | None:
+        """Why a `done` written this turn cannot end the task yet, or None.
+
+        The planner's screenshot is from the start of the turn. After a
+        `wait`, or when the summary itself says it is still checking or
+        loading, it has not seen the result yet: the turn ends without
+        `done`, the next screenshot shows the result, and the planner goes
+        on. Keeps multi-step tasks from stopping after their first step."""
+        if "wait" in self._turn_verbs:
+            return "you waited this turn, so you have not seen the screen after the wait yet"
+        m = _DONE_IN_PROGRESS.search(summary or "")
+        if m:
+            return f'your summary says "{m.group(0)}", which is still in progress, not a finished task'
+        return None
+
     async def _early_done(self) -> float | None:
         """step_done about the whole task on the settled frame."""
         if self._frames_held_now():
@@ -2397,7 +2428,7 @@ class Brain:
                 and not self._refused_turn  # let the planner act on the refusal before judging completion
                 and not self._stroke_capped  # a drawing cut at the stroke limit is not finished
                 and self.cfg.early_done_threshold is not None
-                and self.decider is not None
+                and self._decider_judges_screen()
                 and not self.cfg.dry_run
             ):
                 # Overlap: the planner starts on the same frame while step_done
@@ -2508,6 +2539,21 @@ class Brain:
                 break
             if self._done_summary is not None:
                 summary = self._done_summary
+                if (why := self._premature_done(summary)) is not None:
+                    self.print(f"done refused: {why}")
+                    self._log("done_check", ok=False, reason=why)
+                    self.feedback.append(
+                        f"You wrote done, but {why}. The task is not finished: do NOT write done on this "
+                        "turn. Look at the next screenshot, keep going with the remaining steps, and write "
+                        "done only once every requested result is visible on screen."
+                    )
+                    if turn < self.cfg.max_turns:
+                        self._done_summary = None
+                        await self._settle()
+                        continue
+                    result.status, result.summary = "unverified", summary
+                    result.error = f"model said done before the task was finished: {why}"
+                    break
                 acted = self._last_mutating_cmd is not None
                 if (self.cfg.verify_done or acted) and await self._settle():
                     # The done turn's own action changed nothing on screen
@@ -2527,9 +2573,10 @@ class Brain:
                     result.status, result.summary = "unverified", summary
                     result.error = "model said done but its last action changed nothing on screen (no turns left)"
                     break
-                p = await self._verify_done(summary) if self.cfg.verify_done else None
+                judges = self._decider_judges_screen()
+                p = await self._verify_done(summary) if self.cfg.verify_done and judges else None
                 result.verified_p = p
-                if self.cfg.verify_done and not self.cfg.dry_run and p is None:
+                if self.cfg.verify_done and judges and not self.cfg.dry_run and p is None:
                     # The action may have succeeded. A missing verdict is no reason to repeat it.
                     result.status, result.summary = "unverified", summary
                     result.error = (

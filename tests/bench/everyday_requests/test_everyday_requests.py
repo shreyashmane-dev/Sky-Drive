@@ -80,6 +80,7 @@ async def run_case(case: Case, monkeypatch, timeout: float = 20.0) -> tuple[Fake
     seen: list[str] = []  # event types, for a failure message
     asked: list[str] = []  # confirmations the user was asked
     state = "none"
+    quiet = 0  # idle recv ticks after the job finished, while draining final updates
 
     def now() -> float:
         return time.monotonic() - t0
@@ -112,7 +113,7 @@ async def run_case(case: Case, monkeypatch, timeout: float = 20.0) -> tuple[Fake
 
             async def loop() -> None:
                 """Act as the Mac until the task ends: answer every command, then show the screen."""
-                nonlocal state
+                nonlocal state, quiet
                 while s.job is None:
                     await asyncio.sleep(0.01)
                 while True:
@@ -120,8 +121,17 @@ async def run_case(case: Case, monkeypatch, timeout: float = 20.0) -> tuple[Fake
                         raw = await asyncio.wait_for(ws.recv(), 0.05)
                     except TimeoutError:
                         if s.job.done():
-                            return
+                            # The server finished the job right after queueing
+                            # the last task.updated; give the socket a moment
+                            # to deliver frames already in flight instead of
+                            # stopping on the first idle tick.
+                            quiet += 1
+                            if quiet >= 3:
+                                return
+                        else:
+                            quiet = 0
                         continue
+                    quiet = 0
                     if isinstance(raw, bytes):
                         continue
                     event = json.loads(raw)

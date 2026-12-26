@@ -2196,8 +2196,28 @@ class SafetyGate:
                 return Verdict("allow", f"fast path: {why}", None, 0.0, "fast path", fast=True)
             score, ms, backend = await self.risk(cmd, frame, context, under, targets)
             floor = self.floor(cmd, under, targets)
-            if not floor and presses_focus(cmd) and not command_element(cmd) and not targets and not under:
+            unknown_focus = False
+            # Ordinary one-line typing with spaces on Windows Drive (where the
+            # client reports no focus) pastes text and does not press Space;
+            # only an actual Space/Return key press, a line break or a
+            # control character (Tab etc.) can hit an unknown focused element.
+            windows_plain_type = (
+                self.platform == "windows"
+                and backend.startswith("local")
+                and cmd.verb in TEXT_VERBS
+                and not is_focus_key(cmd)
+                and plain_line(cmd.args["text"])
+            )
+            if (
+                not floor
+                and presses_focus(cmd)
+                and not command_element(cmd)
+                and not targets
+                and not under
+                and not windows_plain_type
+            ):
                 floor = "the focused element is unknown"
+                unknown_focus = True
             if not floor and presses_return(cmd):
                 # A known text field with focus is no reason to trust the
                 # score: Return in a chat composer sends, and a low score let
@@ -2215,12 +2235,42 @@ class SafetyGate:
                 # Tab moves focus mid-text; the space or line break after it
                 # presses whatever took focus.
                 floor = "the focused element is unknown"
+            # Windows Drive: the WPF client reports no element table or focus
+            # (Drive has no target app, so no ax.elements), so every pixel
+            # click / plain type in a task containing a risk word ("send …",
+            # "… delete …") scored 1.00 from the task text alone through the
+            # offline keyword check and asked before every step. The offline
+            # check cannot see the screen, so on Windows its task-word score
+            # alone does not ask for a plain click or one-line type: the line
+            # runs unless the line itself is risky (typed "send it", a
+            # password), a known target/dialog is risky (floor), or a rule
+            # above already asked (send/close/system combos, multiline,
+            # shell denies — those never reach here). A decider that can see
+            # (any backend but the offline check) still asks on its score.
+            #
+            # Kept tight on purpose: Return and Space with unknown focus, and
+            # any click/mouse action once text has been typed in this line,
+            # can submit or delete that text, so those keep asking on Windows
+            # exactly as they do elsewhere. macOS/Linux are unchanged.
+            windows_offline = (
+                self.platform == "windows"
+                and backend.startswith("local")
+                and not risky(cmd.raw)
+                and (cmd.verb not in TEXT_VERBS or plain_line(cmd.args["text"]))
+            )
+            windows_typed_submit = bool(self.typed_line) and cmd.verb in (
+                "click", "drag", "hold", "release", "press", "hotkey"
+            )
+            windows_relax = windows_offline and not floor and not windows_typed_submit and not unknown_focus
             if score is None:
                 # No usable score (a broken decider, see risk()): ask rather
                 # than read nothing as "no risk".
                 v = Verdict("confirm", f"no usable risk score: {backend}", None, ms, backend)
             elif score >= self.threshold:
-                v = Verdict("confirm", f"risk {score:.2f} >= {self.threshold}", score, ms, backend)
+                if windows_relax:
+                    v = Verdict("allow", "", score, ms, backend)
+                else:
+                    v = Verdict("confirm", f"risk {score:.2f} >= {self.threshold}", score, ms, backend)
             elif floor:
                 # Floor: the decider's score varies from call to call. Live, the
                 # same press on button "Delete selected" scored 0.93, 0.70 and

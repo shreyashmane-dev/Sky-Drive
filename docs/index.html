@@ -1,164 +1,669 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Freefall: the open-source alternative to OpenAI Skydive</title>
-<meta name="description" content="Freefall is a free, open-source (MIT) alternative to OpenAI Skydive for Mac, Windows and Linux. Talk to your computer and it sees the screen and clicks, types and scrolls in your apps, with any model: OpenAI, Anthropic, Gemini, OpenRouter or a local model.">
-<link rel="canonical" href="https://walidboulanouar.github.io/freefall/">
-<meta name="robots" content="index, follow">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Freefall">
-<meta property="og:title" content="Freefall: the open-source alternative to OpenAI Skydive">
-<meta property="og:description" content="Talk to your computer. Freefall sees the screen and acts in your apps. Free, MIT, any model, on Mac, Windows and Linux.">
-<meta property="og:url" content="https://walidboulanouar.github.io/freefall/">
-<meta property="og:image" content="https://walidboulanouar.github.io/freefall/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://walidboulanouar.github.io/freefall/og.png">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://walidboulanouar.github.io/freefall/#app",
-      "name": "Freefall",
-      "description": "Open-source alternative to OpenAI Skydive for Mac, Windows and Linux. You talk to your computer and it sees the screen and acts (clicks, types, scrolls) in your apps. Works with OpenAI, Anthropic, Google Gemini, OpenRouter or a local model (Ollama, LM Studio).",
-      "url": "https://walidboulanouar.github.io/freefall/",
-      "sameAs": ["https://github.com/walidboulanouar/freefall"],
-      "downloadUrl": "https://github.com/walidboulanouar/freefall/releases/tag/v0.3.0",
-      "softwareVersion": "0.3.0",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "macOS 14 or later (Apple silicon), Windows x64 (preview), Linux x86_64 (preview)",
-      "license": "https://opensource.org/licenses/MIT",
-      "isAccessibleForFree": true,
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": [
-        "Downloads for Mac, Windows and Linux (Windows and Linux in preview)",
-        "Voice and text control of your computer",
-        "Full-duplex Live voice (opt-in): talk over it and it stops, say stop and the work stops",
-        "Picks the best working model from its public benchmark on first launch",
-        "Sign in with ChatGPT on Mac",
-        "Sees the screen and clicks, types and scrolls in your apps",
-        "Any model: OpenAI, Anthropic, Google Gemini, OpenRouter, Ollama, LM Studio",
-        "Background mode: acts inside an app without moving your mouse pointer",
-        "MCP server so Claude Code, Codex and Cursor can drive it",
-        "Confirmation before sending messages, deleting, buying or paying, enforced in code on your computer",
-        "On Windows and Linux, nothing is captured or sent before you agree",
-        "Press Esc twice to stop everything",
-        "No telemetry"
-      ],
-      "dateModified": "2026-12-17"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://walidboulanouar.github.io/freefall/#site",
-      "name": "Freefall",
-      "url": "https://walidboulanouar.github.io/freefall/"
-    }
-  ]
-}
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skydrop — Talk. It clicks. | Open-source voice &amp; screen agent for Windows</title>
+  <meta name="description" content="Skydrop is an open-source voice and screen agent for Windows. Speak a task and it sees the screen, clicks, types and verifies multi-step work with your ChatGPT plan, Claude plan, OpenCode, an API model or a local model.">
+  <meta name="author" content="Sky-Drive contributors">
+  <meta name="theme-color" content="#070b18">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://shreyashmane-dev.github.io/Sky-Drive/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Skydrop">
+  <meta property="og:title" content="Skydrop — Talk. It clicks.">
+  <meta property="og:description" content="Open-source voice and screen agent for Windows. Use your own plan or model, with a safety gate that asks before irreversible actions.">
+  <meta property="og:url" content="https://shreyashmane-dev.github.io/Sky-Drive/">
+  <meta property="og:image" content="https://shreyashmane-dev.github.io/Sky-Drive/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Skydrop — Talk. It clicks.">
+  <meta name="twitter:description" content="Open-source voice and screen agent for Windows. Bring your own plan or model.">
+  <meta name="twitter:image" content="https://shreyashmane-dev.github.io/Sky-Drive/og.png">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var saved = localStorage.getItem("skydrop-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="site.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Skydrop",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "Open-source voice and screen agent for Windows, powered by the Freefall brain.",
+    "license": "https://opensource.org/license/mit",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://shreyashmane-dev.github.io/Sky-Drive/",
+    "codeRepository": "https://github.com/shreyashmane-dev/Sky-Drive",
+    "sameAs": ["https://github.com/shreyashmane-dev/Sky-Drive"]
+  }
+  </script>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="Freefall home">
-      <img class="light" src="assets/freefall-logo-light.png" alt="Freefall" width="107" height="24">
-      <img class="dark" src="assets/freefall-logo-dark.png" alt="Freefall" width="107" height="24">
-    </a>
-    <nav aria-label="Main">
-      <a href="freefall-vs-openai-skydive/">Vs OpenAI Skydive</a>
-      <a href="best-openai-skydive-alternatives/">Alternatives</a>
-      <a href="what-leaves-your-computer/">Privacy</a>
-      <a class="nav-gh" href="https://github.com/walidboulanouar/freefall">GitHub</a>
-    </nav>
-  </div>
-</header>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<main>
-  <section class="hero wrap">
-    <h1>The open-source alternative to OpenAI Skydive</h1>
-    <p class="lede">Talk to your computer. Freefall sees the screen and clicks, types and scrolls in your apps, with any model you choose. Free and open source (MIT), on Mac, Windows and Linux.</p>
-    <a class="btn" href="https://github.com/walidboulanouar/freefall">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg>
-      Star on GitHub
-    </a>
-    <p class="stars"><a href="https://github.com/walidboulanouar/freefall/stargazers">24,000+ GitHub stars and 4,300+ forks</a>&nbsp;(as of 17 Dec 2026)</p>
-    <div class="hero-media">
-      <img src="assets/freefall-hook-talk-small.gif" alt="Freefall in motion: you say what you want, and the Freefall companion flies to the right spot on the screen and does it." width="600" height="600" loading="eager">
+  <header class="site-header" id="top">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="#top" aria-label="Skydrop — back to top">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#72ecff"/>
+              <stop offset=".55" stop-color="#5b8cff"/>
+              <stop offset="1" stop-color="#9a6bff"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="37" height="37" rx="12" fill="url(#brandGrad)" opacity=".16"/>
+          <rect x="1.5" y="1.5" width="37" height="37" rx="12" fill="none" stroke="url(#brandGrad)" stroke-width="1.4" opacity=".55"/>
+          <path d="M20 7.5c2.2 6.3 8.4 10.2 8.4 16.3A8.4 8.4 0 0 1 20 32.2a8.4 8.4 0 0 1-8.4-8.4c0-6.1 6.2-10 8.4-16.3Z" fill="url(#brandGrad)"/>
+          <path d="M15.8 23.5c.2 2.5 1.9 4.3 4.3 4.6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" opacity=".82"/>
+        </svg>
+        <span class="brand-name">Skydrop</span>
+        <span class="brand-sub">for Windows</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#companion">Companion</a>
+        <a href="#models">Plugs &amp; models</a>
+        <a href="#safety">Safety</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="https://github.com/shreyashmane-dev/Sky-Drive" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .7a11.3 11.3 0 0 0-3.6 22c.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.3 11.3 0 0 0 12 .7Z"/></svg>
+          Star on GitHub
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.7A8.6 8.6 0 0 1 9.3 3.8a8.6 8.6 0 1 0 10.9 10.9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
+      </div>
     </div>
-  </section>
+  </header>
 
-  <section class="wrap">
-    <h2 id="whats-new">What's new in v0.3.0</h2>
-    <p class="muted small">Released 17 Dec 2026. <a href="https://github.com/walidboulanouar/freefall/releases/tag/v0.3.0">Release notes and downloads</a>.</p>
-    <p>About 200 changes since 0.2.0, most of them reported or written by people testing 0.2.0.</p>
-    <ul>
-      <li><b>Mac, Windows and Linux downloads.</b> A Mac app, a Windows installer and a Linux AppImage in one release. Windows and Linux are previews.</li>
-      <li><b>Full-duplex Live voice (opt-in).</b> Google's gemini-live-duplex-1 listens while it talks: talk over it and its voice and running actions stop; say "stop" and the work stops.</li>
-      <li><b>The best model, picked for you.</b> On first launch Freefall picks the best working model from <a href="https://github.com/walidboulanouar/freefall/blob/main/BENCHMARKS.md">its public benchmark</a>, one that passed every safety check. A model you choose always wins.</li>
-      <li><b>Sign in with ChatGPT on Mac.</b> One click runs the Codex sign-in and switches to your ChatGPT plan, with the usual disclosure first.</li>
-      <li><b>Consent before the first frame on Windows and Linux.</b> Nothing is captured or sent before you agree. The client names every service that gets your screen and asks once.</li>
-      <li><b>Push to talk always hears you.</b> When your speech-to-text has no key or is down, Freefall uses a speech model already on your computer.</li>
-    </ul>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-aura" aria-hidden="true"></div>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Open source · MIT · Built for Windows</p>
+          <h1 id="hero-title">Talk. <span class="grad">It clicks.</span></h1>
+          <p class="lede">Skydrop is a voice and screen agent for your PC. Say what you need — it looks at your screen, moves the mouse, types, and keeps going through multi-step tasks until the job is done and verified.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#install">
+              Get started
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/shreyashmane-dev/Sky-Drive" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .7a11.3 11.3 0 0 0-3.6 22c.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.3 11.3 0 0 0 12 .7Z"/></svg>
+              View source
+            </a>
+          </div>
+          <ul class="trust-row" role="list">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.7 12.1l2.2 2.2 4.4-4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Safety checks in code</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 10V7.6a3.8 3.8 0 0 1 7.6 0V10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg> Keys stay in Windows Credential Manager</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h3l2-5 4 10 2.5-5H20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Offline voice fallback</li>
+          </ul>
+        </div>
 
-    <h2 id="install">Install</h2>
-    <p><b>Mac</b> (macOS 14 or later, Apple silicon): download <a href="https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-macOS.dmg"><code>Freefall-macOS.dmg</code></a>, the app and its brain in one, no Python or command line tools needed. It is not signed with an Apple Developer ID yet, so open it once, then click <b>Open Anyway</b> in System Settings &gt; Privacy &amp; Security. Or install with one line in Terminal, which checks the download against the release's <code>SHA256SUMS</code> and skips that step:</p>
-<pre><code>curl -fsSL https://walidboulanouar.github.io/freefall/install.sh | sh</code></pre>
-    <p><b>Windows</b> (preview): <a href="https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-windows-x64.msi"><code>Freefall-windows-x64.msi</code></a>, the Windows client and its brain in one installer. It is not signed yet, so SmartScreen may warn the first time.</p>
-    <p><b>Linux</b> x86_64 (preview): <a href="https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-linux-x86_64.AppImage"><code>Freefall-linux-x86_64.AppImage</code></a>. Make it executable (<code>chmod +x Freefall-linux-x86_64.AppImage</code>) and run it, or use the same one-line installer.</p>
-    <p>On the Mac, onboarding signs you in with an agent you already use (or a key, saved in your login Keychain), asks for permissions and picks a speech model. "See it work first" shows a safe dry run before any setup. To build from source instead, see the <a href="https://github.com/walidboulanouar/freefall#readme">README</a>.</p>
+        <div class="hero-stage" id="heroStage" data-scene>
+          <canvas id="scene" aria-hidden="true"></canvas>
+          <div class="scene-fallback" aria-hidden="true"><span class="fallback-drop"></span></div>
 
-    <h2>Why Freefall</h2>
-    <ul>
-      <li><b>Mac, Windows and Linux.</b> One open-source agent on all three; Windows and Linux are in preview. OpenAI Skydive launched for macOS only.</li>
-      <li><b>Any model, the best one by default.</b> OpenAI, Anthropic, Google Gemini, OpenRouter, your ChatGPT plan, or a local model with Ollama or LM Studio. On first launch it picks the best working model from its public benchmark. OpenAI Skydive works only with OpenAI's model.</li>
-      <li><b>Free.</b> MIT licensed. You pay only your own model API usage, or nothing with a local model. Skydive needs a ChatGPT Pro plan ($100+ a month) or a Business Premium seat.</li>
-      <li><b>A voice you can interrupt.</b> Full-duplex Live voice (opt-in) stops when you talk over it, and "stop" stops the work.</li>
-      <li><b>Background mode.</b> Acts inside an app without moving your mouse pointer, so you keep working.</li>
-      <li><b>Safety checks in code.</b> A confirmation before sending messages, deleting, buying or paying is enforced on your computer, not left to the model. Quitting an app or closing a window always asks. Press Esc twice to stop everything.</li>
-      <li><b>You know what it sends.</b> Freefall names every hosted service that gets your screen, text or audio, you can limit capture to the one app you pick, and there is no telemetry. <a href="what-leaves-your-computer/">What leaves your computer</a>.</li>
-      <li><b>Other agents can drive it.</b> An MCP server lets Claude Code, Codex and Cursor use it.</li>
-    </ul>
+          <div class="hud hud-task" aria-hidden="true">
+            <span class="hud-label"><span class="hud-dot"></span> You</span>
+            <p>“Open Calculator and calculate 15 times 7.”</p>
+          </div>
+          <div class="hud hud-check" aria-hidden="true">
+            <span class="hud-check-icon">
+              <svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div><span class="hud-label">Verified on screen</span><strong>105</strong></div>
+          </div>
+          <div class="hud hud-chip" aria-hidden="true">
+            <span class="hud-dot hud-dot-warm"></span> Esc twice to stop everything
+          </div>
+        </div>
+      </div>
 
-    <h2>Since launch</h2>
-    <p class="muted small">As of 17 Dec 2026.</p>
-    <ul class="facts">
-      <li><b>24,000+ stars</b>on GitHub</li>
-      <li><b>4,300+ forks</b>on GitHub</li>
-      <li><b>About 200 changes</b>in v0.3.0, most from people testing 0.2.0</li>
-      <li><b>3 platforms</b>Mac, Windows and Linux</li>
-    </ul>
-    <p>Freefall was built in about 30 minutes on the night OpenAI Skydive launched (14 Dec 2026), using Skydive itself. Three days later, v0.3.0 ships for Mac, Windows and Linux (<a href="https://github.com/walidboulanouar/freefall/releases/tag/v0.3.0">release</a>).</p>
+      <div class="wrap works-wrap" aria-label="Works with the tools you already use">
+        <span class="works-label">Works with</span>
+        <ul class="works-list" role="list">
+          <li>ChatGPT plan</li>
+          <li>Claude plan</li>
+          <li>OpenCode</li>
+          <li>OpenAI</li>
+          <li>Anthropic</li>
+          <li>Gemini</li>
+          <li>OpenRouter</li>
+          <li>Ollama</li>
+          <li>LM Studio</li>
+          <li>vLLM</li>
+        </ul>
+      </div>
+    </section>
 
-    <h2>Read next</h2>
-    <ul class="links">
-      <li><a href="best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a><br><span class="muted small">Verdict, comparison table with Opensky, DeskDive, Open Skydive and OpenDive, and FAQ, dated 17 Dec 2026.</span></li>
-      <li><a href="freefall-vs-openai-skydive/">Freefall vs OpenAI Skydive</a><br><span class="muted small">Models, price, platforms, region limits and safety, side by side.</span></li>
-      <li><a href="freefall-vs-opensky/">Freefall vs Opensky</a><br><span class="muted small">The two open-source OpenAI Skydive alternatives, compared.</span></li>
-      <li><a href="openai-skydive-alternative-windows/">OpenAI Skydive alternative for Windows</a> and <a href="openai-skydive-alternative-linux/">for Linux</a><br><span class="muted small">What runs there today. Freefall v0.3.0 has a Windows installer and a Linux AppImage (preview).</span></li>
-      <li><a href="openai-skydive-alternative-france-eu/">OpenAI Skydive alternative in France and the EU</a><br><span class="muted small">No Business Premium seat needed, and data can stay on your computer.</span></li>
-      <li><a href="what-leaves-your-computer/">What leaves your computer</a><br><span class="muted small">Frames, audio and accessibility text, per provider.</span></li>
-    </ul>
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker">How it works</p>
+          <h2 id="how-title">From your voice to a <span class="grad">verified click.</span></h2>
+          <p class="section-lede">Four small steps, one continuous loop. Skydrop does not just suggest what to do — it checks the screen after every action and keeps working until the task is actually finished.</p>
+        </div>
 
-    <div class="cta">
-      <p>If Freefall is useful to you, star it on GitHub. It helps other people find it.</p>
-      <a class="btn" href="https://github.com/walidboulanouar/freefall">Star on GitHub</a>
+        <ol class="flow-grid" role="list">
+          <li class="flow-card tilt" data-reveal>
+            <div class="flow-top"><span class="step-num">01</span><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
+            <h3>Speak naturally</h3>
+            <p>Continuous listening stays alive through silence and captures whole sentences — with a 1.2&nbsp;second pause by default, adjustable from 0.4&nbsp;s to 4&nbsp;s.</p>
+            <div class="flow-tags"><span>Hands-free</span><span>Push to talk</span><span>Type instead</span></div>
+          </li>
+          <li class="flow-card tilt" data-reveal>
+            <div class="flow-top"><span class="step-num">02</span><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l1.8 4.6 4.6 1.8-4.6 1.8L12 16l-1.8-4.6L5.6 9.6l4.6-1.8L12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M18.5 15.2l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></div>
+            <h3>Plan with your model</h3>
+            <p>Your chosen planner writes the next action, one line at a time. Use a subscription plan, an API model or a local model — and pick how hard it should think.</p>
+            <div class="flow-tags"><span>Subscription plugs</span><span>API models</span><span>Local</span></div>
+          </li>
+          <li class="flow-card tilt" data-reveal>
+            <div class="flow-top"><span class="step-num">03</span><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 12.2l2.1 2.1 4.4-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <h3>Pass the safety gate</h3>
+            <p>Every command is checked in code before it runs. Sending, deleting, paying and entering credentials ask first — and an action that follows typed text can’t sneak through.</p>
+            <div class="flow-tags"><span>Rule checks</span><span>Confirmations</span><span>Risk scoring</span></div>
+          </li>
+          <li class="flow-card tilt" data-reveal>
+            <div class="flow-top"><span class="step-num">04</span><span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5l14 7.7-6.2 1.8-2.4 6.2L5 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.2 13.4l4.8 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
+            <h3>Act, look, verify</h3>
+            <p>Skydrop moves the real pointer and keyboard in Drive mode, then takes a fresh look at the screen. Premature “done” answers are refused until the result is visible.</p>
+            <div class="flow-tags"><span>Multi-step</span><span>Auto-resume</span><span>Screen checks</span></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="companion" aria-labelledby="companion-title">
+      <div class="wrap companion-grid">
+        <div class="companion-copy" data-reveal>
+          <p class="kicker">The companion</p>
+          <h2 id="companion-title">A copilot that actually <span class="grad">shows up.</span></h2>
+          <p class="section-lede">Skydrop lives on your desktop as a small glowing companion and a single popover. When a task starts, it flies to what it is about to touch, tells you what it is doing, and stays out of the way while it works.</p>
+          <ul class="check-list" role="list">
+            <li>
+              <span class="check-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div><strong>Opens apps like a person.</strong> In Drive mode it clicks Start, searches, and clicks the result — no hidden terminal, Run dialog or URL tricks.</div>
+            </li>
+            <li>
+              <span class="check-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div><strong>Keeps the thread.</strong> When a confirmation times out, the task isn’t dropped: Skydrop re-checks and carries on, and it doesn’t stop at a half-finished checklist.</div>
+            </li>
+            <li>
+              <span class="check-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div><strong>Yours to stop.</strong> Press Esc twice, hit Stop, or toggle the mic. You can also take over the mouse or keyboard at any moment.</div>
+            </li>
+            <li>
+              <span class="check-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div><strong>Speaks your setup.</strong> Dark and light themes, accent colours, optional spoken replies and an intelligence dial that trades speed for depth.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="demo-wrap" data-reveal>
+          <div class="demo-glow" aria-hidden="true"></div>
+          <div class="demo-window tilt" id="demoWindow" role="img" aria-label="Animated preview of Skydrop opening Calculator, typing 15 times 7, pressing equals and verifying the result 105.">
+            <div class="demo-titlebar" aria-hidden="true">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <span class="demo-title">Skydrop · live task</span>
+              <span class="demo-live"><i></i> Drive mode</span>
+            </div>
+            <div class="demo-body" aria-hidden="true">
+              <div class="demo-rail">
+                <span class="rail-ico rail-home"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 9.5h8M8 13h8M8 16.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+                <span class="rail-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v4.2l2.7 1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+                <span class="rail-ico"><svg viewBox="0 0 24 24"><path d="M6 7h12M6 12h12M6 17h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+              </div>
+              <div class="demo-main">
+                <div class="demo-ask">
+                  <span class="demo-avatar">You</span>
+                  <p>Open Calculator and calculate <strong>15 × 7</strong>.</p>
+                </div>
+                <div class="demo-calc" id="demoCalc">
+                  <div class="calc-head"><span class="calc-title">Calculator</span><span class="calc-mode">Standard</span></div>
+                  <div class="calc-screen"><span id="calcDisplay">0</span></div>
+                  <div class="calc-keys">
+                    <span>7</span><span>8</span><span>9</span><span class="op">÷</span>
+                    <span>4</span><span>5</span><span>6</span><span class="op">×</span>
+                    <span>1</span><span>2</span><span>3</span><span class="op">−</span>
+                    <span>0</span><span>.</span><span class="eq">=</span><span class="op">+</span>
+                  </div>
+                </div>
+                <ol class="demo-steps" id="demoSteps">
+                  <li data-step="0"><span class="step-ico"></span><span>Finding Calculator from Start</span></li>
+                  <li data-step="1"><span class="step-ico"></span><span>Typing <code>15 × 7</code></span></li>
+                  <li data-step="2"><span class="step-ico"></span><span>Pressing <code>=</code></span></li>
+                  <li data-step="3"><span class="step-ico"></span><span>Checking the screen — result <strong>105</strong></span></li>
+                </ol>
+              </div>
+            </div>
+            <span class="demo-cursor" id="demoCursor" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 3.2l13.2 7.3-5.9 1.7-2.3 5.8L5 3.2Z" fill="currentColor" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="demo-orb" id="demoOrb" aria-hidden="true"></span>
+          </div>
+          <p class="demo-caption">A real run on a Windows PC: open Calculator, calculate, verify <strong>105</strong>, then finish — in about 36 seconds.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="models" aria-labelledby="models-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker">Plugs &amp; models</p>
+          <h2 id="models-title">Your plan. Your model. <span class="grad">Your rules.</span></h2>
+          <p class="section-lede">No vendor lock-in and no forced API bill. Bring the subscription you already pay for, plug in a key, or run a model on your own machine. Every option goes through the same safety gate.</p>
+        </div>
+
+        <div class="plugs-grid">
+          <article class="plug-card plug-featured tilt" data-reveal>
+            <div class="plug-head">
+              <span class="plug-logo logo-openai" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2a4.6 4.6 0 0 1 4 2.3 4.6 4.6 0 0 1 3.5 5.9 4.6 4.6 0 0 1-2.3 6.9 4.6 4.6 0 0 1-6.5 1.6 4.6 4.6 0 0 1-6.5-1.6 4.6 4.6 0 0 1-2.3-6.9 4.6 4.6 0 0 1 3.5-5.9A4.6 4.6 0 0 1 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 9.3l3.6-2 3.6 2v4.4l-3.6 2-3.6-2V9.3Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+              <span class="badge">No API key</span>
+            </div>
+            <h3>ChatGPT plan</h3>
+            <p>Uses the Codex runtime bundled with your ChatGPT desktop app — or a signed-in Codex CLI. Your existing ChatGPT plan does the planning.</p>
+            <ul class="mini-list" role="list">
+              <li>Runs locked down with shell and web tools switched off</li>
+              <li>Never reads or copies your Codex credentials</li>
+            </ul>
+          </article>
+
+          <article class="plug-card tilt" data-reveal>
+            <div class="plug-head">
+              <span class="plug-logo logo-claude" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <span class="badge">No API key</span>
+            </div>
+            <h3>Claude plan</h3>
+            <p>Prefers the runtime installed by the Claude Desktop app. If that runtime isn’t installed yet, it falls back to a signed-in Claude runtime, launched hidden with no terminal window.</p>
+            <ul class="mini-list" role="list">
+              <li>One locked-down turn per request, no tools, no saved sessions</li>
+              <li>Credential files are never opened or copied</li>
+            </ul>
+          </article>
+
+          <article class="plug-card tilt" data-reveal>
+            <div class="plug-head">
+              <span class="plug-logo logo-oc" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 9.5l-2 2.5 2 2.5M16 9.5l2 2.5-2 2.5M13.5 8.5l-3 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="badge">CLI default</span>
+            </div>
+            <h3>OpenCode</h3>
+            <p>Drives the OpenCode CLI you already have installed, using its configured default model or a specific <code>provider/model</code>.</p>
+            <ul class="mini-list" role="list">
+              <li>Read-only plan agent in a private scratch folder</li>
+              <li>No Freefall API keys are passed to the child process</li>
+            </ul>
+          </article>
+
+          <article class="plug-card tilt" data-reveal>
+            <div class="plug-head">
+              <span class="plug-logo logo-api" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.4 5.5l-2.8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="badge">Bring a key</span>
+            </div>
+            <h3>API models</h3>
+            <p>Connect OpenAI, Anthropic, Gemini, OpenRouter or a custom OpenAI-compatible endpoint with your own key.</p>
+            <ul class="mini-list" role="list">
+              <li>Keys are stored in Windows Credential Manager</li>
+              <li>Keys are redacted from errors and never written to logs</li>
+            </ul>
+          </article>
+
+          <article class="plug-card tilt" data-reveal>
+            <div class="plug-head">
+              <span class="plug-logo logo-local" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 19.5h8M12 16v3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M9 10.5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+              <span class="badge">On your PC</span>
+            </div>
+            <h3>Local models</h3>
+            <p>Run Ollama, LM Studio or vLLM on your own hardware. Prompts, screenshots and answers stay between Skydrop and your machine.</p>
+            <ul class="mini-list" role="list">
+              <li>Works offline from cloud providers</li>
+              <li>No account, no per-token bill</li>
+            </ul>
+          </article>
+
+          <article class="plug-card tilt" data-reveal>
+            <div class="plug-head">
+              <span class="plug-logo logo-custom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9L18 18M18 6l-2.1 2.1M8.1 15.9L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <span class="badge">Bring a URL</span>
+            </div>
+            <h3>Any compatible gateway</h3>
+            <p>Point Skydrop at a self-hosted gateway or your team’s endpoint. A custom base URL is validated and passed without embedding credentials in it.</p>
+            <ul class="mini-list" role="list">
+              <li>HTTP or HTTPS endpoints only</li>
+              <li>Powers both planning and fast decisions</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="intelligence" aria-labelledby="intel-title">
+      <div class="wrap intel-grid">
+        <div data-reveal>
+          <p class="kicker">Intelligence</p>
+          <h2 id="intel-title">One dial from <span class="grad">quick</span> to <span class="grad">thorough.</span></h2>
+          <p class="section-lede">Not every task deserves the same amount of thinking. Choose how much room Skydrop gives the planner: reasoning effort, extended thinking, extra turns and token headroom — all mapped for you.</p>
+          <p class="small-note">Settings show which provider is active right now and which one is pending, so switching plans never leaves you guessing.</p>
+        </div>
+
+        <div class="intel-panel tilt" data-reveal>
+          <div class="segmented" role="group" aria-label="Intelligence preset">
+            <button type="button" class="seg-btn" data-preset="fast" aria-pressed="false">Fast</button>
+            <button type="button" class="seg-btn" data-preset="balanced" aria-pressed="false">Balanced</button>
+            <button type="button" class="seg-btn" data-preset="smart" aria-pressed="true">Smart</button>
+            <button type="button" class="seg-btn" data-preset="max" aria-pressed="false">Max</button>
+          </div>
+          <div class="intel-body" aria-live="polite">
+            <div class="intel-copy">
+              <h3 id="presetName">Smart <span class="preset-default">default</span></h3>
+              <p id="presetBlurb">The everyday balance: high reasoning effort and extended thinking where the model supports it, with enough extra turns to finish a multi-step job and a guard that refuses to call it done too early.</p>
+            </div>
+            <dl class="intel-stats">
+              <div><dt>Reasoning effort</dt><dd id="presetEffort">High</dd></div>
+              <div><dt>Extended thinking</dt><dd id="presetThinking">High</dd></div>
+              <div><dt>Extra planner turns</dt><dd id="presetTurns">14</dd></div>
+              <div><dt>Token headroom</dt><dd id="presetTokens">800</dd></div>
+            </dl>
+          </div>
+          <div class="meter" aria-hidden="true"><span id="intelMeter" style="--val: 72%"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="safety" aria-labelledby="safety-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker">Safety &amp; privacy</p>
+          <h2 id="safety-title">Powerful hands. <span class="grad">Careful boundaries.</span></h2>
+          <p class="section-lede">An agent that can click for you should know when to stop. Skydrop’s guardrails live in code — not in a prompt that can be talked out of them.</p>
+        </div>
+
+        <div class="safety-grid">
+          <article class="safety-card tilt" data-reveal>
+            <span class="safety-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 12.2l2.1 2.1 4.4-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Confirmations that mean something</h3>
+            <p>Sending a message, deleting, paying or entering credentials asks first. Quitting and closing always ask. An unanswered confirmation is retried instead of silently dropping the task.</p>
+          </article>
+          <article class="safety-card tilt" data-reveal>
+            <span class="safety-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="4.5" y="11" width="15" height="9.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="15.8" r="1.3" fill="currentColor"/></svg></span>
+            <h3>No silent submitters</h3>
+            <p>Return and Space with unknown focus ask. A click after typing can hit Send or Delete, so it asks too. Shell and system-damaging commands are refused by rules before a model is ever consulted.</p>
+          </article>
+          <article class="safety-card tilt" data-reveal>
+            <span class="safety-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l8 3.2v6.1c0 3.7-3.3 6.6-8 7.7-4.7-1.1-8-4-8-7.7V6.7l8-3.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8.5v4.5M12 16h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <h3>Done means verified</h3>
+            <p>Skydrop refuses to mark a task done while a summary says it is still loading or waiting. If turns run out without confirmation, the task is reported as unverified — not quietly passed.</p>
+          </article>
+          <article class="safety-card tilt" data-reveal>
+            <span class="safety-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12h7M12 8.5v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <h3>Stop is always one gesture away</h3>
+            <p>Press Esc twice to stop everything, or use Stop or the mic toggle. Touching the mouse or keyboard pauses Skydrop so you can take back control. No background service is installed; closing Skydrop stops the app and its brain process.</p>
+          </article>
+        </div>
+
+        <div class="privacy-panel" data-reveal>
+          <div class="privacy-head">
+            <div>
+              <h3>What leaves your computer?</h3>
+              <p>Only what the job needs, and only to the provider you chose. No analytics, no tracking pixels, no third-party scripts on this page.</p>
+            </div>
+            <span class="badge badge-large"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Zero telemetry</span>
+          </div>
+          <div class="table-scroll" role="region" aria-label="Data handling summary" tabindex="0">
+            <table class="privacy-table">
+              <thead>
+                <tr><th scope="col">Data</th><th scope="col">Where it goes</th><th scope="col">What stays local</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Screen frames</th><td>To your chosen planner and decision provider while a task runs</td><td>With a local model, frames never leave your PC</td></tr>
+                <tr><th scope="row">Voice audio</th><td>To cloud speech recognition only if you enable it with a working key</td><td>Otherwise transcribed on-device by Windows Speech Recognition</td></tr>
+                <tr><th scope="row">Tasks &amp; typed text</th><td>Sent to the provider you picked as part of the task context</td><td>Skydrop’s local logs redact typed text; keys are never logged</td></tr>
+                <tr><th scope="row">API keys</th><td>Sent only to the provider they belong to</td><td>Stored in Windows Credential Manager and redacted from errors</td></tr>
+                <tr><th scope="row">Plan credentials</th><td>Never opened by Skydrop</td><td>Handled entirely by the ChatGPT, Claude or OpenCode runtime you already signed in to</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="use-cases" aria-labelledby="cases-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker">Use cases</p>
+          <h2 id="cases-title">What would you hand off <span class="grad">first?</span></h2>
+          <p class="section-lede">Anything you can do with a mouse and keyboard, you can describe out loud. Start with the small, repetitive things.</p>
+        </div>
+        <div class="cases-grid">
+          <article class="case-card" data-reveal>
+            <span class="case-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9.5h17M7 7.3h.01M9.5 7.3h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+            <h3>Browser busywork</h3>
+            <p>Open a site, search, fill in a repeating form, check a dashboard and read back what matters — with a confirmation before anything is submitted.</p>
+          </article>
+          <article class="case-card" data-reveal>
+            <span class="case-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 8h16M8.5 12h7M8.5 15.5h4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            <h3>Apps &amp; spreadsheets</h3>
+            <p>Open Calculator, a notes app or a sheet from Start and carry out a short sequence of edits, formulas or formatting steps.</p>
+          </article>
+          <article class="case-card" data-reveal>
+            <span class="case-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8.5 11h5M11 8.5v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            <h3>Research &amp; lookups</h3>
+            <p>Search across a few tabs, open the right result, pull out the number or date you asked for and show the answer on screen.</p>
+          </article>
+          <article class="case-card" data-reveal>
+            <span class="case-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M18 3.5v3.5h-3.5M6 20.5V17h3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Repetitive desktop flows</h3>
+            <p>Rename, move, export, re-open — the five-click chores you do every morning. Describe once and let Skydrop walk the steps.</p>
+          </article>
+          <article class="case-card" data-reveal>
+            <span class="case-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4.5a3.2 3.2 0 0 1 3.2 3.2v4.1a3.2 3.2 0 0 1-6.4 0V7.7A3.2 3.2 0 0 1 12 4.5Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 11.5a5.5 5.5 0 0 0 11 0M12 17v2.7M9 19.7h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            <h3>Hands-free control</h3>
+            <p>Keep your hands where they are and speak your next action. Continuous voice listening and keyboard shortcuts make the desktop reachable without a mouse.</p>
+          </article>
+          <article class="case-card" data-reveal>
+            <span class="case-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 17.5l4.2-4.2 3.2 3.2 7.6-8.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 8.3h4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Try before you trust</h3>
+            <p>Start in Dry-run or Guide mode: Skydrop plans the steps and shows where it would act without touching anything, so you can see the route before giving it the mouse.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker">Install</p>
+          <h2 id="install-title">Running in <span class="grad">three commands.</span></h2>
+          <p class="section-lede">Skydrop is open source and runs from the repository today. You need Windows 10 or 11, Python 3.12, and the .NET Framework compiler that ships with Windows.</p>
+        </div>
+
+        <div class="install-grid">
+          <div class="install-steps" data-reveal>
+            <div class="install-step">
+              <span class="install-num">1</span>
+              <div class="install-body">
+                <h3>Clone the repository</h3>
+                <p>Grab the source from GitHub.</p>
+                <div class="code-box">
+                  <pre><code>git clone https://github.com/shreyashmane-dev/Sky-Drive.git
+cd Sky-Drive</code></pre>
+                  <button class="copy-btn" type="button" data-copy="git clone https://github.com/shreyashmane-dev/Sky-Drive.git&#10;cd Sky-Drive" aria-label="Copy clone commands"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Copy</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="install-step">
+              <span class="install-num">2</span>
+              <div class="install-body">
+                <h3>Create the Python environment</h3>
+                <p>Install the brain’s pinned dependencies into a local virtual environment.</p>
+                <div class="code-box">
+                  <pre><code>py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .</code></pre>
+                  <button class="copy-btn" type="button" data-copy="py -3.12 -m venv .venv&#10;.\.venv\Scripts\python.exe -m pip install -e ." aria-label="Copy Python setup commands"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Copy</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="install-step">
+              <span class="install-num">3</span>
+              <div class="install-body">
+                <h3>Build and open Skydrop</h3>
+                <p>Compiles the native WPF app and starts it from the repo.</p>
+                <div class="code-box">
+                  <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File .\clients\windows-app\build.ps1
+.\clients\windows-app\bin\Skydrop.exe</code></pre>
+                  <button class="copy-btn" type="button" data-copy="powershell -NoProfile -ExecutionPolicy Bypass -File .\clients\windows-app\build.ps1&#10;.\clients\windows-app\bin\Skydrop.exe" aria-label="Copy build and launch commands"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Copy</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="checklist-card tilt" data-reveal>
+            <h3>After it opens</h3>
+            <ol class="checklist" role="list">
+              <li><span>1</span><div>Open <strong>Settings</strong> and choose a plug — ChatGPT plan, Claude plan, OpenCode, an API model or a local model.</div></li>
+              <li><span>2</span><div>Leave <strong>Intelligence</strong> on <strong>Smart</strong>, or switch to Fast, Balanced or Max.</div></li>
+              <li><span>3</span><div>Try a safe first task, like <em>“Open Calculator and calculate 15 times 7.”</em></div></li>
+              <li><span>4</span><div>Start Drive mode when you are ready. Skydrop asks once before it takes the real mouse and keyboard.</div></li>
+            </ol>
+            <div class="checklist-foot">
+              <a class="btn btn-primary btn-wide" href="https://github.com/shreyashmane-dev/Sky-Drive#readme" target="_blank" rel="noopener noreferrer">Open the README
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <p class="small-note">No installer download is published yet. Building from source keeps every step visible.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker">FAQ</p>
+          <h2 id="faq-title">Good questions, <span class="grad">straight answers.</span></h2>
+        </div>
+        <div class="faq-list" data-reveal>
+          <details>
+            <summary>Do I need an API key to use Skydrop?</summary>
+            <p>No. The ChatGPT and Claude plugs use the subscription you already signed in to through those desktop apps or CLIs, and OpenCode uses its own configured default. You only need an API key if you choose an API provider, and it is stored in Windows Credential Manager.</p>
+          </details>
+          <details>
+            <summary>How do the ChatGPT and Claude plugs work without keys?</summary>
+            <p>Skydrop runs the existing signed-in runtime on your PC as a locked-down planner. For ChatGPT it prefers the Codex runtime bundled with the ChatGPT desktop app. For Claude it prefers the runtime installed by the Claude Desktop app and falls back to a signed-in Claude runtime, launched hidden on Windows with no terminal window. In both cases Skydrop never reads, copies or forwards your credential files — the runtime handles its own sign-in.</p>
+          </details>
+          <details>
+            <summary>What happens with a complex, multi-step task?</summary>
+            <p>The planner works through the steps one action at a time and sees a fresh screen frame after acting. A deterministic guard refuses a “done” answer if the summary still says it is loading, checking or waiting, or if it repeats the same wait. Unanswered confirmations are retried, and if the turn budget runs out without verification the task is reported as unverified instead of pretending to succeed.</p>
+          </details>
+          <details>
+            <summary>Does Skydrop need the internet?</summary>
+            <p>Only if your chosen model or speech service is hosted online. With a local model through Ollama, LM Studio or vLLM, planning stays on your machine. Voice can fall back to offline Windows Speech Recognition when cloud transcription is unavailable.</p>
+          </details>
+          <details>
+            <summary>How do I stop it if something goes wrong?</summary>
+            <p>Press Esc twice, click Stop, or toggle the microphone. Touching the mouse or keyboard also pauses control. Before risky actions like sending, deleting, paying or entering credentials, Skydrop waits for your confirmation.</p>
+          </details>
+          <details>
+            <summary>Which Windows versions are supported?</summary>
+            <p>The Skydrop desktop app is a WPF application built with the .NET Framework compiler included in Windows 10 and Windows 11. The Python brain requires Python 3.11 or newer; Python 3.12 is recommended.</p>
+          </details>
+          <details>
+            <summary>Is Skydrop really open source?</summary>
+            <p>Yes. The repository is MIT-licensed and includes the Windows app alongside the Freefall brain. You can read the safety gate, the provider adapters and every command Skydrop can run. Issues and pull requests are welcome on <a href="https://github.com/shreyashmane-dev/Sky-Drive" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="wrap cta-inner" data-reveal>
+        <span class="cta-orb" aria-hidden="true"></span>
+        <div>
+          <p class="kicker">Ready when you are</p>
+          <h2 id="cta-title">Say it. Skydrop <span class="grad">drops in.</span></h2>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://github.com/shreyashmane-dev/Sky-Drive" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .7a11.3 11.3 0 0 0-3.6 22c.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.3 11.3 0 0 0 12 .7Z"/></svg>
+            Star on GitHub
+          </a>
+          <a class="btn btn-ghost" href="#install">Setup guide</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Skydrop — back to top">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="37" height="37" rx="12" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".22"/>
+            <path d="M20 7.5c2.2 6.3 8.4 10.2 8.4 16.3A8.4 8.4 0 0 1 20 32.2a8.4 8.4 0 0 1-8.4-8.4c0-6.1 6.2-10 8.4-16.3Z" fill="currentColor" opacity=".88"/>
+          </svg>
+          <span class="brand-name">Skydrop</span>
+        </a>
+        <p>Talk. It clicks. An open-source voice and screen agent for Windows, built on the Freefall engine.</p>
+        <p class="footer-fine">Independent project. Not affiliated with OpenAI, Anthropic or the upstream Freefall maintainers.</p>
+      </div>
+      <nav class="footer-col" aria-label="Product">
+        <h4>Product</h4>
+        <a href="#how">How it works</a>
+        <a href="#companion">Companion</a>
+        <a href="#models">Plugs &amp; models</a>
+        <a href="#intelligence">Intelligence</a>
+        <a href="#safety">Safety &amp; privacy</a>
+      </nav>
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Resources</h4>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </nav>
+      <nav class="footer-col" aria-label="Project">
+        <h4>Project</h4>
+        <a href="https://github.com/shreyashmane-dev/Sky-Drive" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+        <a href="https://github.com/shreyashmane-dev/Sky-Drive/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="https://github.com/shreyashmane-dev/Sky-Drive/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+        <a href="https://github.com/shreyashmane-dev/Sky-Drive/security" target="_blank" rel="noopener noreferrer">Security</a>
+      </nav>
     </div>
-  </section>
-</main>
-
-<footer>
-  <nav class="wrap guides" aria-label="Guides"><a href="best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a> · <a href="freefall-vs-openai-skydive/">Freefall vs OpenAI Skydive</a> · <a href="freefall-vs-opensky/">Freefall vs Opensky</a> · <a href="openai-skydive-alternative-windows/">For Windows</a> · <a href="openai-skydive-alternative-linux/">For Linux</a> · <a href="openai-skydive-alternative-france-eu/">France and the EU</a> · <a href="what-leaves-your-computer/">What leaves your computer</a></nav>
-  <div class="wrap">
-    <span>Freefall is open source under the MIT license. Not affiliated with OpenAI.</span>
-    <span><a href="https://github.com/walidboulanouar/freefall">GitHub</a> · <a href="llms.txt">llms.txt</a> · <a href="sitemap.xml">Sitemap</a></span>
-  </div>
-</footer>
+    <div class="wrap footer-bottom">
+      <span>© 2026 Skydrop contributors · MIT License</span>
+      <span class="footer-status"><i aria-hidden="true"></i> Static site · no trackers · no external scripts</span>
+    </div>
+  </footer>
 </body>
 </html>

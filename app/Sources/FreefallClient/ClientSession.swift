@@ -913,6 +913,10 @@ public final class ClientSession {
                 overlay?.model.setLabel(Self.shownLabel(l.label, microphoneOpen: microphoneCapturing), detail: l.detail)
                 events.label(l)
             }
+        case EventType.progress:
+            if let p = try? env.payload(ProgressMessage.self), !p.message.isEmpty {
+                overlay?.model.set(state: .working, text: CompanionNotice.fit(p.message, limit: 32))
+            }
         case EventType.commands:
             guard !takeoverPending else { return }  // old commands may still be in flight
             if let c = try? env.payload(CommandsEvent.self) {

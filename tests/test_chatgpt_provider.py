@@ -33,7 +33,8 @@ MSGS = [Message("system", "SYSTEM PROMPT"), Message("user", "Task: open a new Sa
 FRAME = Frame(b"\xff\xd8jpeg", 64, 40, 0.0)
 # Trusting a Codex rests on POSIX owners and mode bits; on Windows none is
 # trusted (test_doctor_without_posix_ownership_checks), and the stub runs by shebang.
-posix_only = pytest.mark.skipif(sys.platform == "win32", reason="no Codex is trusted on Windows yet")
+posix_only = pytest.mark.skipif(sys.platform == "win32", reason="POSIX ownership checks / shebang stub")
+windows_only = pytest.mark.skipif(sys.platform != "win32", reason="Windows Codex discovery")
 
 
 @pytest.fixture(autouse=True)
@@ -118,8 +119,9 @@ def unexpected_status(_):
     pytest.fail("doctor must not probe Codex login status")
 
 
+@posix_only
 def test_doctor_without_posix_ownership_checks(tmp_path, monkeypatch):
-    """Windows has no getuid. Neither discovery nor an explicit path can establish trust."""
+    """POSIX without getuid: neither discovery nor an explicit path can establish trust."""
     exe = make_exe(tmp_path / "bin/codex")
     monkeypatch.delattr(os, "getuid", raising=False)
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
@@ -139,6 +141,64 @@ def test_doctor_without_posix_ownership_checks(tmp_path, monkeypatch):
     assert chatgpt_plan_check(Config(provider="chatgpt:"), status=unexpected_status) == (line, fix)
     with pytest.raises(ProviderError, match="ownership"):
         collect(get_provider("codex:", cfg))
+
+
+@windows_only
+def test_windows_finds_the_codex_bundled_with_the_chatgpt_desktop_app(tmp_path, monkeypatch):
+    home = tmp_path / "home"
+    bin_root = home / "AppData/Local/OpenAI/Codex/bin"
+    older = bin_root / "oldbuild/codex.exe"
+    newer = bin_root / "newbuild/codex.exe"
+    for exe in (older, newer):
+        exe.parent.mkdir(parents=True)
+        exe.write_bytes(b"MZ")
+    import os
+    os.utime(older, (1_000_000, 1_000_000))
+    os.utime(newer, (2_000_000, 2_000_000))
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "elsewhere"))
+    assert chatgpt.ownership_issue() is None
+    assert chatgpt.find_codex(None, env={"PATH": ""}, home=home) == str(newer)
+    assert chatgpt.trusted_executable(newer) == str(newer)
+    # An explicit absolute .exe works; relative paths and non-.exe files are refused.
+    assert chatgpt.find_codex(SimpleNamespace(codex_bin=str(older)), env={}, home=home) == str(older)
+    assert chatgpt.find_codex(SimpleNamespace(codex_bin="codex.exe"), env={}, home=home) is None
+    script = bin_root / "newbuild/codex.cmd"
+    script.write_text("@echo off\n", encoding="utf-8")
+    assert chatgpt.trusted_executable(script) is None
+    # A relative or current-folder PATH entry never picks a planted codex.exe.
+    work = tmp_path / "work"
+    (work / "codex.exe").parent.mkdir()
+    (work / "codex.exe").write_bytes(b"MZ")
+    monkeypatch.chdir(work)
+    assert chatgpt.find_codex(None, env={"PATH": "."}, home=tmp_path / "nobody") is None
+
+
+@windows_only
+def test_windows_plan_check_reports_the_desktop_app_as_signed_in(tmp_path):
+    exe = tmp_path / "codex.exe"
+    exe.write_bytes(b"MZ")
+    line, fix = chatgpt_plan_check(
+        Config(provider="chatgpt:"), find=lambda cfg: str(exe), status=lambda path: "chatgpt"
+    )
+    assert "signed in with ChatGPT" in line and str(exe) in line and fix is None
+    assert "never" not in chatgpt.INSTALL_HINT
+
+
+@windows_only
+def test_windows_child_env_keeps_the_profile_and_system_folders_without_api_keys(tmp_path):
+    exe = tmp_path / "OpenAI/Codex/bin/build/codex.exe"
+    exe.parent.mkdir(parents=True)
+    exe.write_bytes(b"MZ")
+    keys = ("SYSTEMROOT", "SYSTEMDRIVE", "COMSPEC", "PATHEXT", "TEMP", "TMP", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "USERNAME")
+    env = {k: os.environ[k] for k in keys if k in os.environ}
+    env["PATH"] = str(exe.parent)
+    env["OPENAI_API_KEY"] = "sk-secret"
+    env["GEMINI_API_KEY"] = "secret"
+    out = chatgpt.child_env(str(exe), env=env, home=tmp_path)
+    assert "SYSTEMROOT" in out and "USERPROFILE" in out and "LOCALAPPDATA" in out
+    assert "OPENAI_API_KEY" not in out and "GEMINI_API_KEY" not in out
+    assert not any("KEY" in k.upper() or "TOKEN" in k.upper() for k in out)
+    assert str(exe.parent) in out["PATH"].split(os.pathsep)
 
 
 @posix_only

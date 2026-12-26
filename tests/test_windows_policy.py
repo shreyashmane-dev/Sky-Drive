@@ -12,6 +12,7 @@ from freefall.act.events import HeldState, plan_events
 from freefall.brain import prompt
 from freefall.capture import backends
 from freefall.commands import parse_line, quote
+import brain_host
 from freefall.decide.fake import FakeDecider
 from freefall.safety import gate
 
@@ -372,3 +373,72 @@ def test_windows_cannot_disable_live_hooks(monkeypatch, capsys):
     monkeypatch.setattr(cli, "_run_async", lambda *_: pytest.fail("unexpected live input"))
     assert cli.main(["run", "--live", "--yes-live", "--provider", "ollama:test", "--no-tap"]) == 2
     assert "requires the Esc" in capsys.readouterr().out
+
+
+SEND_TASK = "Task: open WhatsApp web app and send message to Phone saying hello who are you"
+
+
+def test_windows_offline_check_does_not_ask_before_every_step_of_a_send_task(monkeypatch):
+    # The Windows Drive client reports no element table or focus, so the
+    # offline keyword check used to score every pixel click, plain typing
+    # and Return 1.00 from the word "send" in the task and ask each time;
+    # auto-denied, the task stalled. On Windows a plain click and one-line
+    # typing run, while the same lines still ask on macOS
+    # (test_safety_tasks_capture). Return keeps asking: it can submit.
+    brain_host.as_brain_host(monkeypatch, "windows")
+    win = gate.SafetyGate(platform="windows")
+    for line in ("click 500 300", 'type "hello there"'):
+        v = asyncio.run(win.check(parse_line(line), None, SEND_TASK))
+        assert v.action == "allow" and v.risk == 1.0 and v.backend == "local", (line, v)
+    v = asyncio.run(win.check(parse_line("press return"), None, SEND_TASK))
+    assert v.action == "confirm", v
+    brain_host.as_brain_host(monkeypatch, "macos")
+    mac = gate.SafetyGate(platform="macos")
+    for line in ("click 500 300", 'type "hello there"', "press return"):
+        assert asyncio.run(mac.check(parse_line(line), None, SEND_TASK)).action == "confirm", line
+
+
+def test_windows_click_after_typed_text_still_asks_to_submit(monkeypatch):
+    # Once text is typed, a click can hit Send/Post/Delete: keep asking on
+    # Windows offline instead of treating it as ordinary navigation.
+    brain_host.as_brain_host(monkeypatch, "windows")
+    win = gate.SafetyGate(platform="windows")
+    v = asyncio.run(win.check(parse_line('type "hello there"'), None, SEND_TASK))
+    assert v.action == "allow", v
+    v = asyncio.run(win.check(parse_line("click 500 300"), None, SEND_TASK))
+    assert v.action == "confirm", v
+    v = asyncio.run(win.check(parse_line("press return"), None, SEND_TASK))
+    assert v.action == "confirm", v
+
+
+def test_windows_typed_line_break_tab_and_focus_keys_still_ask(monkeypatch):
+    # A line break or Tab in typed text can press/submit, and Space/Return act
+    # on whatever has focus: those keep asking on Windows offline.
+    brain_host.as_brain_host(monkeypatch, "windows")
+    win = gate.SafetyGate(platform="windows")
+    for line in (r'type "hello\nworld"', r'type "hello\tworld"', "press space", "press return"):
+        assert asyncio.run(win.check(parse_line(line), None, SEND_TASK)).action == "confirm", line
+
+
+def test_windows_risky_typed_text_and_send_combos_still_ask(monkeypatch):
+    brain_host.as_brain_host(monkeypatch, "windows")
+    win = gate.SafetyGate(platform="windows")
+    for line in ('type "send it now"', 'type "my password is hunter2"', 'type "pay now"', "press ctrl+enter"):
+        assert asyncio.run(win.check(parse_line(line), None, SEND_TASK)).action == "confirm", line
+
+
+def test_windows_a_seeing_decider_still_asks_on_its_score(monkeypatch):
+    # Only the offline check's task-word score is relaxed; a decider that
+    # answered from the screen (here the fake) keeps its verdict.
+    brain_host.as_brain_host(monkeypatch, "windows")
+    win = gate.SafetyGate(FakeDecider({"risk": 4}), platform="windows")
+    v = asyncio.run(win.check(parse_line("click 500 300"), None, SEND_TASK))
+    assert v.action == "confirm" and v.risk == 1.0
+
+
+def test_windows_return_in_a_known_chat_field_still_asks(monkeypatch):
+    brain_host.as_brain_host(monkeypatch, "windows")
+    win = gate.SafetyGate(platform="windows")
+    field = {"role": "AXTextArea", "title": "Message", "x": 0, "y": 0, "w": 10, "h": 10}
+    v = asyncio.run(win.assess(parse_line("press return"), targets=[field]))
+    assert v.action == "confirm" and "where Return may send" in v.reason

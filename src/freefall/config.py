@@ -54,6 +54,10 @@ DEFAULT_BASE_URLS: dict[str, str] = {
     "lmstudio": "http://localhost:1234/v1",
     "vllm": "http://localhost:8000/v1",
     "openai-compatible": "http://localhost:8000/v1",
+    # Any server the user names by URL (provider "custom:<model>" plus
+    # FREEFALL_CUSTOM_BASE_URL or [base_urls] custom = "..."): an
+    # OpenAI-compatible endpoint they run themselves.
+    "custom": "http://localhost:8000/v1",
     # Local Whisper server for speech-to-text (README: Voice that stays on your Mac). Loopback only:
     # audio/stt.py refuses any other host.
     "whisper-local": "http://127.0.0.1:8178/v1",
@@ -100,6 +104,8 @@ CWD_CONFIG_UNTRUSTED = frozenset(
         "dexter_url",
         "dexter_allow_cleartext",
         "codex_bin",
+        "claude_bin",
+        "opencode_bin",
         # Where the screen and the voice go: a cloned repo must not pick
         # another company than the one the user chose.
         "provider",
@@ -274,16 +280,31 @@ class Config:
     # installed or downloaded by Freefall, and never set by ./freefall.toml.
     codex_bin: str = ""
     codex_effort: str = "low"  # reasoning effort per planner turn; "" = the model's default
+    # Claude plan (provider "claudecode:"): runs the Claude runtime that the
+    # Claude Desktop app installs in its own data folder, or falls back to a
+    # signed-in `claude` runtime. Off unless that provider is picked. "" =
+    # discover it; else an absolute path. Never installed or downloaded by
+    # Freefall, and never set by ./freefall.toml.
+    claude_bin: str = ""
+    # OpenCode plan (provider "opencode:"): runs the user's own OpenCode
+    # CLI. Off unless that provider is picked. "" = find `opencode` on PATH
+    # or in the usual install folders; else an absolute path. Never
+    # installed or downloaded by Freefall, and never set by ./freefall.toml.
+    opencode_bin: str = ""
 
     # Ollama: thinking is off by default so thinking models
     # answer with command lines fast. [ollama] think = true keeps it on for
     # every model; think = ["qwen3-vl:8b"] keeps it on for those models only.
     ollama: dict[str, Any] = field(default_factory=dict)
     # OpenAI-compatible servers (openai-compatible, lmstudio, vllm, and
-    # ollama with thinking kept on): sent as `reasoning_effort` when set, e.g.
-    # "none" to turn thinking off on a server that thinks by default. "" =
-    # not sent. OpenRouter, DeepSeek and Vercel never send it.
+    # ollama with thinking kept on) and OpenAI Responses (reasoning.effort):
+    # sent when set, e.g. "none" to turn thinking off on a server that thinks
+    # by default. "" = not sent. OpenRouter, DeepSeek and Vercel never send it.
     reasoning_effort: str = ""
+    # Gemini thinking/reasoning effort: "auto" (lowest-latency per-model
+    # default), "off", "minimal", "low", "medium" or "high". Higher levels
+    # think longer and answer harder tasks more reliably.
+    gemini_thinking: str = "auto"
 
     # storage
     runs_dir: str = "runs"
@@ -612,6 +633,13 @@ def load_config(
             f"stt_early must be auto, on or off, not {cfg.stt_early!r} (check FREEFALL_STT_EARLY or the config file)"
         )
     cfg.stt_early = early
+    thinking = str(cfg.gemini_thinking or "auto").strip().lower()
+    if thinking not in ("auto", "off", "minimal", "low", "medium", "high"):
+        raise ConfigError(
+            f"gemini_thinking must be auto, off, minimal, low, medium or high, not {cfg.gemini_thinking!r} "
+            "(check FREEFALL_GEMINI_THINKING or the config file)"
+        )
+    cfg.gemini_thinking = thinking
     # public #1220: a planner on this computer keeps the safety check and
     # speech-to-text on it too, unless the user named a hosted one.
     from .safety.egress import keep_local

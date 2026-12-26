@@ -1,5 +1,6 @@
 """Per-run bridge from the streaming planner to an acknowledging client."""
 
+import asyncio
 import base64
 import math
 import os
@@ -141,6 +142,10 @@ class WireGate(SafetyGate):
 
         self.held = session.held
         self.line = session.typed_line
+        # True only while the last confirm ask ended unanswered (client
+        # countdown expired, no Allow/Deny click): the planner gets feedback
+        # and retries. An explicit Deny leaves this False and stops the task.
+        self.unanswered = False
 
     def reported_held(self) -> set[str]:
         """Keys the client says are down (client.state `held`), named as the
@@ -168,6 +173,7 @@ class WireGate(SafetyGate):
     async def ask(self, cmd, verdict):
         s = self.s
         key = uuid.uuid4().hex
+        self.unanswered = False
         await s.label("Waiting for you")
         # A floor on the target names what the line lands on: `press space
         # (button "Delete selected")`, `press #2 (button "OK" in dialog ...)`.
@@ -187,10 +193,14 @@ class WireGate(SafetyGate):
             countdown_s=60,
         )
         await s.label("Working")
+        # None: nobody answered (the client's countdown expired, or the
+        # request timed out). False: the user clicked Deny/Cancel.
+        self.unanswered = approved is None
         return approved is True
 
     async def finalize(self, cmd, v):
         v = self.ordered_verdict(cmd, v)
+        self.unanswered = False  # a rule deny never asked: not an unanswered confirm
         s = self.s
         await s.emit(
             "computer.safety.finished",
@@ -418,9 +428,53 @@ class SessionBrain(Brain):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self._progress_tasks: set[asyncio.Task] = set()
         if isinstance(self.executor, WireSink):
             self.executor.stopping = self._stopping
             self.executor.releasing = lambda: self._releasing
+
+    def progress(self, message: str) -> None:
+        """Tell the client what the model is doing during a slow/retried call."""
+        s = self.executor.s if isinstance(self.executor, WireSink) else None
+        if s is None or not message:
+            return
+        try:
+            loop = asyncio.get_running_loop()
+        except RuntimeError:
+            return
+        task = loop.create_task(s.emit("computer.progress", message=message[:120]))
+        self._progress_tasks.add(task)
+        task.add_done_callback(self._progress_tasks.discard)
+
+    def _log(self, type_: str, **fields) -> None:
+        super()._log(type_, **fields)
+        if type_ != "turn_retry":
+            return
+        err = str(fields.get("error") or "").lower()
+        wait = fields.get("wait_s")
+        if "unreadable" in err or "could not be read" in err:
+            msg = "Model reply unreadable - trying once more"
+        else:
+            if "429" in err or "rate limit" in err:
+                what = "Model is busy"
+            elif "timeout" in err or "timed out" in err:
+                what = "Model timed out"
+            elif any(code in err for code in ("500", "502", "503", "504")) or "overload" in err or "high demand" in err:
+                what = "Model server is busy"
+            else:
+                what = "Model call failed"
+            suffix = f" - retrying in {float(wait):g}s" if isinstance(wait, (int, float)) else " - trying once more"
+            msg = what + suffix
+        self.progress(msg)
+
+    async def _slow_notice(self) -> None:
+        try:
+            await asyncio.sleep(14)
+            self.progress("Still working - waiting for the model")
+            await asyncio.sleep(22)
+            self.progress("Taking longer than usual - still waiting")
+        except asyncio.CancelledError:
+            pass
 
     def frontmost_app(self):
         """The client's last report (client.state); None in Private mode when
@@ -568,6 +622,17 @@ class SessionBrain(Brain):
                 # planner why and let it try another way on the next turn.
                 self._recoveries += 1
                 self.feedback.append(f"{cmd.raw} did not run ({error.split(':')[0]}): {hint}")
+            elif not error and getattr(self.gate, "unanswered", False) and self._recoveries < MAX_RECOVERIES:
+                # The confirm pill expired with no Allow/Deny click (the user
+                # was elsewhere, the popover was hidden). Nothing was acted on
+                # and the user did not say no: tell the planner so it can ask
+                # with say or try a plainer step. An explicit Deny leaves
+                # gate.unanswered False and stops the task, as before.
+                self._recoveries += 1
+                self.feedback.append(
+                    f"{cmd.raw} did not run: the confirmation was not answered in time, so nothing happened. "
+                    "Retry the step once; if it still needs approval, say what you need from the user with say."
+                )
             else:
                 self.killswitch.trigger("command failed or denied")
         elif cmd.verb == "note":
@@ -644,7 +709,13 @@ class SessionBrain(Brain):
                 t.extra["reported"] = (t.app_response_t, t.feedback_t)
 
     async def _turn(self, turn):
-        result = await super()._turn(turn)
+        slow = asyncio.create_task(self._slow_notice())
+        try:
+            result = await super()._turn(turn)
+        finally:
+            slow.cancel()
+            with suppress(asyncio.CancelledError):
+                await slow
         await self.report_updates()
         return result
 
