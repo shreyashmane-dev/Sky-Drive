@@ -1053,128 +1053,153 @@
   </section>
 
   <section class="make" data-section="S11" id="make" aria-labelledby="make-title">
-    <div class="make-in">
-      <div class="make-head">
-        <p class="eyebrow">MAKE IT YOURS</p>
-        <h2 id="make-title">Your Skydrop, your settings</h2>
-        <p class="lead">Everything is in the companion app's <b>Settings</b> window. Open it from the gear in the popover or the footer's <b>Settings</b> link, choose a look, connect a plan or local model, and tune safety, voice and the companion drop. Click <b>Save Settings</b> when you are done.</p>
-        <ol class="make-steps" aria-label="How to change a setting">
-          <li><span aria-hidden="true">1</span><p><b>Open Settings</b> from the gear in the popover.</p></li>
-          <li><span aria-hidden="true">2</span><p><b>Choose a provider or plug.</b> Click <b>Use</b> on a card or type a provider.</p></li>
-          <li><span aria-hidden="true">3</span><p><b>Save Settings.</b> The <b>CURRENTLY USING</b> banner shows what tasks use.</p></li>
-        </ol>
-      </div>
+    <div class="sec-head make-head">
+      <p class="eyebrow">MAKE IT YOURS</p>
+      <h2 id="make-title">Your Skydrop, your settings</h2>
+      <p class="lead">Open <strong>Settings</strong> in the companion app to pick a look, connect a plan or local model, and tune how Skydrop watches, listens and acts. Click <strong>Save Settings</strong> to apply your changes.</p>
+      <ol class="make-steps" aria-label="How to change a setting">
+        <li><span aria-hidden="true">1</span><p><strong>Open Settings</strong> from the gear in the popover or the footer's Settings link.</p></li>
+        <li><span aria-hidden="true">2</span><p><strong>Choose a plug or edit a field.</strong> The CURRENTLY USING banner shows what tasks use right now.</p></li>
+        <li><span aria-hidden="true">3</span><p><strong>Click Save Settings.</strong> A gold note warns you when a selected plug is not saved yet.</p></li>
+      </ol>
+    </div>
 
-      <div class="make-grid">
-        <article class="make-card make-customize">
-          <div class="make-card-head">
-            <span class="make-icon"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></span>
-            <div>
-              <p class="make-kicker">SETTINGS · LOOK &amp; BEHAVIOR</p>
-              <h3>Customize the app</h3>
-            </div>
+    <div class="make-stack">
+      <article class="make-card make-customize" aria-labelledby="make-customize-title">
+        <header class="make-card-head">
+          <span class="make-icon" aria-hidden="true"><svg class="ic"><use href="#i-palette"/></svg></span>
+          <div>
+            <h3 id="make-customize-title">Customize the app</h3>
+            <p>Five groups in Settings cover how Skydrop looks, thinks, sees, listens and moves.</p>
           </div>
-          <dl class="make-list">
+        </header>
+        <ul class="make-settings">
+          <li>
+            <span class="make-setting-ic" aria-hidden="true"><svg class="ic"><use href="#i-sun"/></svg></span>
+            <h4>Appearance</h4>
+            <p><strong>Theme:</strong> Dark or White. <strong>Accent color:</strong> Orange, Sky, Green, Purple or Pink. Saving restarts Skydrop to apply them.</p>
+          </li>
+          <li>
+            <span class="make-setting-ic" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span>
+            <h4>Intelligence</h4>
+            <p><strong>How hard Skydrop thinks:</strong> Fast, Balanced, Smart (recommended) or Maximum. Higher levels get more reasoning and turns.</p>
+          </li>
+          <li>
+            <span class="make-setting-ic" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span>
+            <h4>Capture &amp; safety</h4>
+            <p>Max edge, FPS and JPEG quality. Risk check (mutating or off), confirmation before risky actions, and spoken replies (on by default).</p>
+          </li>
+          <li>
+            <span class="make-setting-ic" aria-hidden="true"><svg class="ic"><use href="#i-mic"/></svg></span>
+            <h4>Voice input</h4>
+            <p>Pause after speaking and transcribe timeout for cloud speech-to-text. Without a valid Gemini key it falls back to offline Windows Speech Recognition.</p>
+          </li>
+          <li>
+            <span class="make-setting-ic" aria-hidden="true"><svg class="ic"><use href="#i-cursor"/></svg></span>
+            <h4>Companion drop</h4>
+            <p>Drop size: Small (0.8x), Normal (1.0x), Large (1.25x) or Extra large (1.5x). Breathing animation at rest on or off.</p>
+          </li>
+        </ul>
+      </article>
+
+      <article class="make-card make-plugs" aria-labelledby="make-plugs-title">
+        <header class="make-card-head">
+          <span class="make-icon" aria-hidden="true"><svg class="ic"><use href="#i-grid"/></svg></span>
+          <div>
+            <p class="make-kicker">AI PLUGS — NO API KEY NEEDED</p>
+            <h3 id="make-plugs-title">Pick a plan, a plug or your own server</h3>
+            <p>Six built-in cards in Settings. Click Use, then Save Settings. The active card is marked IN USE; a gold note warns you when a selection is not saved yet.</p>
+          </div>
+        </header>
+        <ul class="make-plug-grid">
+          <li class="make-plug">
+            <div class="make-plug-head"><h4>ChatGPT plan (desktop app / Codex CLI)</h4><span class="make-tag">Plan · no key</span></div>
+            <p>Uses your ChatGPT plan through the ChatGPT desktop app's Codex or the Codex CLI. The card checks the runtime and sign-in status.</p>
+            <div class="make-plug-foot"><span>Sign in once · no key or URL</span></div>
+          </li>
+          <li class="make-plug">
+            <div class="make-plug-head"><h4>Claude Desktop plan</h4><span class="make-tag">Plan · no key</span></div>
+            <p>Uses your Claude plan through the Claude Desktop app's runtime, falling back to a signed-in runtime with no terminal window. The card checks for the app or CLI.</p>
+            <div class="make-plug-foot"><span>Sign in once · no key or URL</span></div>
+          </li>
+          <li class="make-plug">
+            <div class="make-plug-head"><h4>OpenCode</h4><span class="make-tag">CLI · no key</span></div>
+            <p>Uses OpenCode's configured default model, or its free no-key model. Install it from opencode.ai and the card shows when it is ready.</p>
+            <div class="make-plug-foot"><span>No key needed</span></div>
+          </li>
+          <li class="make-plug">
+            <div class="make-plug-head"><h4>Ollama (local, no key)</h4><span class="make-tag">Local · no key</span></div>
+            <p>Stays on this PC. Start Ollama and pull the model, or edit Planner provider under MODEL.</p>
+            <div class="make-plug-foot"><code>ollama:qwen3-vl:8b</code><code>http://127.0.0.1:11434/v1</code></div>
+          </li>
+          <li class="make-plug">
+            <div class="make-plug-head"><h4>LM Studio (local, no key)</h4><span class="make-tag">Local · no key</span></div>
+            <p>Stays on this PC. Start the LM Studio local server on port 1234.</p>
+            <div class="make-plug-foot"><code>lmstudio:qwen2.5-vl-7b</code><code>http://127.0.0.1:1234/v1</code></div>
+          </li>
+          <li class="make-plug">
+            <div class="make-plug-head"><h4>Any OpenAI-compatible URL (custom)</h4><span class="make-tag">Custom · no key</span></div>
+            <p>For vLLM or your own server. After clicking Use, edit the base URL and model under MODEL.</p>
+            <div class="make-plug-foot"><code>custom:my-model</code><code>http://127.0.0.1:8000/v1</code></div>
+          </li>
+        </ul>
+        <div class="make-presets">
+          <span class="make-presets-ic" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span>
+          <p><strong>Quick presets — cloud API models:</strong> Gemini Flash (smart), Gemini Lite (fast), OpenAI Luna, OpenRouter Haiku, Claude API and Offline Demo. A preset fills provider, base URL and safety decider in one click, and the Gemini presets also set intelligence. Click Save Settings to switch. Offline Demo (<code>fake:demo</code>) needs no key.</p>
+        </div>
+      </article>
+
+      <div class="make-cols">
+        <article class="make-card make-local" aria-labelledby="make-local-title">
+          <header class="make-card-head">
+            <span class="make-icon" aria-hidden="true"><svg class="ic"><use href="#i-terminal"/></svg></span>
             <div>
-              <dt><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Appearance</dt>
-              <dd><b>Theme:</b> Dark or White. <b>Accent color:</b> Orange, Sky, Green, Purple or Pink. Theme and accent apply the moment you save — Skydrop restarts itself.</dd>
+              <h3 id="make-local-title">Run it on your own PC</h3>
+              <p>Ollama, LM Studio or any OpenAI-compatible server. Prompts and screen frames stay on this PC.</p>
+            </div>
+          </header>
+          <ol class="make-local-steps">
+            <li><span aria-hidden="true">1</span><p><strong>Start the server.</strong> Ollama: run <code>ollama pull qwen3-vl:8b</code> and start the app. LM Studio: start its local server on port <code>1234</code>. For vLLM or another server, note its base URL.</p></li>
+            <li><span aria-hidden="true">2</span><p><strong>Click Use in Settings → AI PLUGS.</strong> The Ollama and LM Studio cards fill in provider and base URL. The custom card starts at <code>custom:my-model</code> and <code>http://127.0.0.1:8000/v1</code> until you edit it.</p></li>
+            <li><span aria-hidden="true">3</span><p><strong>Check the MODEL fields.</strong> Edit Planner provider and Provider base URL if your server or model differs. Local cards set Safety decider to <code>local</code>.</p></li>
+            <li><span aria-hidden="true">4</span><p><strong>Click Save Settings.</strong> The CURRENTLY USING banner should show the provider and intelligence level.</p></li>
+          </ol>
+        </article>
+
+        <article class="make-card make-keys" aria-labelledby="make-keys-title">
+          <header class="make-card-head">
+            <span class="make-icon" aria-hidden="true"><svg class="ic"><use href="#i-lock"/></svg></span>
+            <div>
+              <h3 id="make-keys-title">Keys stay in Windows Credential Manager</h3>
+              <p>Cloud API keys are saved with Windows, never written to config.toml.</p>
+            </div>
+          </header>
+          <dl class="make-facts">
+            <div>
+              <dt><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>API keys</dt>
+              <dd><code>GEMINI_API_KEY</code>, <code>OPENAI_API_KEY</code>, <code>OPENROUTER_API_KEY</code> and <code>ANTHROPIC_API_KEY</code> are stored in Windows Credential Manager, never in <code>config.toml</code>.</dd>
             </div>
             <div>
-              <dt><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>Intelligence</dt>
-              <dd><b>How hard Skydrop thinks before acting:</b> Fast, Balanced, Smart (recommended) or Maximum. Higher levels get a larger reasoning and turn budget for multi-step tasks.</dd>
+              <dt><svg class="ic" aria-hidden="true"><use href="#i-keyboard"/></svg>No-key plugs</dt>
+              <dd>The ChatGPT plan, Claude Desktop plan and OpenCode plugs need no key and no URL — sign in once in the app itself.</dd>
             </div>
             <div>
-              <dt><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Capture &amp; safety</dt>
-              <dd><b>Max edge (px), FPS, JPEG quality</b> and <b>Risk check</b> (mutating or off). Toggle <b>Ask for confirmation before risky actions</b> and <b>Speak replies aloud (Windows voice, on by default)</b>.</dd>
-            </div>
-            <div>
-              <dt><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg>Voice input</dt>
-              <dd>Cloud speech-to-text controls: <b>Pause after speaking (ms)</b> and <b>Transcribe timeout (ms)</b>. Voice records the whole sentence, then sends it when you pause. Without a valid Gemini key it falls back to offline Windows Speech Recognition.</dd>
-            </div>
-            <div>
-              <dt><svg class="ic" aria-hidden="true"><use href="#i-cursor"/></svg>Companion drop</dt>
-              <dd><b>Drop size:</b> Small (0.8x), Normal (1.0x), Large (1.25x) or Extra large (1.5x). <b>At rest:</b> breathing animation on or off.</dd>
+              <dt><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>Files</dt>
+              <dd>Config: <code>%USERPROFILE%\.config\skydrop\config.toml</code>. Local app data, preferences, notes and history: <code>%USERPROFILE%\.skydrop</code>.</dd>
             </div>
           </dl>
         </article>
+      </div>
 
-        <article class="make-card make-plugs">
-          <div class="make-card-head">
-            <span class="make-icon"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg></span>
-            <div>
-              <p class="make-kicker">AI PLUGS — NO API KEY NEEDED</p>
-              <h3>Pick a plan, a plug or your own server</h3>
-            </div>
-          </div>
-          <p class="make-note">Skydrop ships with six built-in AI plug cards. Click <b>Use</b>, then <b>Save Settings</b>. The active card is marked <b>IN USE</b>; a gold note warns you when a selection is not saved yet.</p>
-          <ul class="plug-list">
-            <li>
-              <div class="plug-head"><b>ChatGPT plan (desktop app / Codex CLI)</b><span class="plug-tag">Plan · no key</span></div>
-              <p>Uses your ChatGPT plan through the ChatGPT desktop app's Codex or the Codex CLI. Sign in first; the card checks the runtime and sign-in status.</p>
-            </li>
-            <li>
-              <div class="plug-head"><b>Claude Desktop plan</b><span class="plug-tag">Plan · no key</span></div>
-              <p>Uses your Claude plan through the Claude Desktop app's runtime, falling back to a signed-in runtime with no terminal window. The card checks for the app or CLI.</p>
-            </li>
-            <li>
-              <div class="plug-head"><b>OpenCode</b><span class="plug-tag">CLI · no key</span></div>
-              <p>Uses OpenCode's configured default model, or its free no-key model. Install it from opencode.ai and the card shows when it is ready.</p>
-            </li>
-            <li>
-              <div class="plug-head"><b>Ollama (local, no key)</b><span class="plug-tag">Local · no key</span></div>
-              <p>Stays on this PC. Start Ollama and pull the model, or edit the model below. Defaults to <code>ollama:qwen3-vl:8b</code> at <code>http://127.0.0.1:11434/v1</code>.</p>
-            </li>
-            <li>
-              <div class="plug-head"><b>LM Studio (local, no key)</b><span class="plug-tag">Local · no key</span></div>
-              <p>Stays on this PC. Start the LM Studio local server on port 1234. Defaults to <code>lmstudio:qwen2.5-vl-7b</code> at <code>http://127.0.0.1:1234/v1</code>.</p>
-            </li>
-            <li>
-              <div class="plug-head"><b>Any OpenAI-compatible URL (custom)</b><span class="plug-tag">Custom · no key</span></div>
-              <p>For your own server. After clicking Use, edit the base URL and model below. Defaults to <code>custom:my-model</code> at <code>http://127.0.0.1:8000/v1</code>.</p>
-            </li>
-          </ul>
-          <p class="make-note make-note-foot"><b>Quick presets — cloud API models:</b> Gemini Flash (smart), Gemini Lite (fast), OpenAI Luna, OpenRouter Haiku, Claude API and Offline Demo. They fill in provider, base URL and safety decider in one click, plus intelligence for the Gemini presets. Offline Demo (<code>fake:demo</code>) needs no key.</p>
-        </article>
-
-        <article class="make-card make-local">
-          <div class="make-card-head">
-            <span class="make-icon"><svg class="ic" aria-hidden="true"><use href="#i-terminal"/></svg></span>
-            <div>
-              <p class="make-kicker">LOCAL MODELS · STAYS ON YOUR PC</p>
-              <h3>Run Ollama, LM Studio or any compatible server</h3>
-            </div>
-          </div>
-          <ol class="make-steps make-steps-col">
-            <li><span aria-hidden="true">1</span><p><b>Start the local server.</b> For Ollama, start the app and pull the default vision model with <code>ollama pull qwen3-vl:8b</code>. For LM Studio, start its local server on port <code>1234</code>. For vLLM or another OpenAI-compatible server, note its base URL.</p></li>
-            <li><span aria-hidden="true">2</span><p><b>Click Use in Settings → AI PLUGS.</b> Ollama and LM Studio fill in their provider and base URL. Any OpenAI-compatible URL starts as <code>custom:my-model</code> at <code>http://127.0.0.1:8000/v1</code> until you edit it.</p></li>
-            <li><span aria-hidden="true">3</span><p><b>Check the MODEL fields.</b> Edit <b>Planner provider</b> (the model name) and <b>Provider base URL</b> if your server or model differs. The plug cards set <b>Safety decider</b> to <code>local</code>; you can edit it here too.</p></li>
-            <li><span aria-hidden="true">4</span><p><b>Click Save Settings.</b> The <b>CURRENTLY USING</b> banner should show the provider and intelligence level. With a local model, prompts and screen frames stay on your PC.</p></li>
-          </ol>
-          <div class="make-endpoints">
-            <p class="make-endpoints-title">PLUG CARD DEFAULTS</p>
-            <ul aria-label="Default local provider strings and base URLs">
-              <li><b>Ollama</b><span><code>ollama:qwen3-vl:8b</code><code>http://127.0.0.1:11434/v1</code></span></li>
-              <li><b>LM Studio</b><span><code>lmstudio:qwen2.5-vl-7b</code><code>http://127.0.0.1:1234/v1</code></span></li>
-              <li><b>Custom / vLLM</b><span><code>custom:my-model</code><code>http://127.0.0.1:8000/v1</code></span></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="make-card make-files">
-          <div class="make-card-head">
-            <span class="make-icon"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span>
-            <div>
-              <p class="make-kicker">API KEYS · FILES · PROJECT</p>
-              <h3>Keys stay in Windows Credential Manager</h3>
-            </div>
-          </div>
-          <div class="make-files-body">
-            <p><b>API keys:</b> <code>GEMINI_API_KEY</code>, <code>OPENAI_API_KEY</code>, <code>OPENROUTER_API_KEY</code> and <code>ANTHROPIC_API_KEY</code> are stored in Windows Credential Manager, never in <code>config.toml</code>. Cloud APIs use these keys; the ChatGPT plan, Claude Desktop plan and OpenCode plugs need no key and no URL — sign in once in the app itself.</p>
-            <p><b>Files:</b> the config file is <code>%USERPROFILE%\.config\skydrop\config.toml</code>. Local app data, preferences, notes and history live under <code>%USERPROFILE%\.skydrop</code>.</p>
-            <p><b>Project:</b> Skydrop is MIT licensed, built from a Python brain, a native C# WPF companion and a Rust Windows client. Windows 10 and 11. No telemetry. The portable ZIP works today; a signed installer is next.</p>
-            <p class="make-note">The AI plugs above are built into the app — there is no separate third-party plug-in store. Read the code on <a href="https://github.com/shreyashmane-dev/Sky-Drive" target="_blank" rel="noopener">GitHub</a>, the <a href="https://github.com/shreyashmane-dev/Sky-Drive#readme" target="_blank" rel="noopener">README</a> or the <a href="https://github.com/shreyashmane-dev/Sky-Drive/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a>.</p>
-          </div>
-        </article>
+      <div class="make-foot">
+        <div>
+          <h3>Built in the open</h3>
+          <p>Skydrop is MIT licensed, built from a Python brain, a native C# WPF companion and a Rust Windows client. Windows 10 and 11. No telemetry. The portable ZIP works today; a signed installer is next.</p>
+        </div>
+        <div>
+          <h3>Built-in plugs, no store</h3>
+          <p>The AI plugs above are built into the app — there is no separate third-party plug-in store. Read the <a href="https://github.com/shreyashmane-dev/Sky-Drive" target="_blank" rel="noopener">code on GitHub</a>, the <a href="https://github.com/shreyashmane-dev/Sky-Drive#readme" target="_blank" rel="noopener">README</a> or the <a href="https://github.com/shreyashmane-dev/Sky-Drive/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a>.</p>
+        </div>
       </div>
     </div>
   </section>
