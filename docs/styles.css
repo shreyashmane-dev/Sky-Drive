@@ -2732,3 +2732,176 @@ html[data-theme="dark"] .foot-panel {
   .look-swatch { font-size: 10.5px; }
   .look-swatch i { width: 22px; height: 22px; }
 }
+
+/* ---------- S11 make it yours ---------- */
+.make { padding: 112px 0 104px; }
+.make-in { margin: 0 96px; }
+.make-head {
+  max-width: 780px; margin: 0 auto; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+.make-head h2 {
+  font-size: 48px; line-height: 1.08; font-weight: 600; letter-spacing: -.03em;
+  color: var(--ink); text-wrap: balance;
+}
+.make-head .lead { max-width: 680px; color: var(--ink-2); text-wrap: balance; }
+.make-head .lead b { color: var(--ink); font-weight: 700; }
+.make-steps {
+  width: 100%; max-width: 860px; margin: 14px 0 0; padding: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; text-align: left;
+}
+.make-steps li {
+  min-width: 0; display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px;
+  border-radius: 16px; background: var(--card); border: 1px solid var(--line);
+  box-shadow: 0 10px 24px -22px rgba(10, 26, 51, .35);
+  font-size: 13px; line-height: 1.45; color: var(--ink-2);
+}
+.make-steps li > span {
+  flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent-1);
+  font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+}
+.make-steps li p { margin: 0; min-width: 0; }
+.make-steps li b { color: var(--ink); font-weight: 700; }
+
+.make code {
+  padding: 1px 5px; border: 1px solid var(--line); border-radius: 5px;
+  background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: .86em;
+  overflow-wrap: anywhere; word-break: break-word;
+}
+
+.make-grid {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px;
+  margin-top: 38px; align-items: stretch;
+}
+.make-card {
+  min-width: 0; display: flex; flex-direction: column; padding: 26px;
+  border-radius: 28px; background: var(--card); border: 1px solid var(--line);
+  box-shadow: 0 28px 56px -44px rgba(10, 26, 51, .4);
+}
+.make-customize { grid-column: span 4; }
+.make-plugs {
+  grid-column: span 8;
+  background: linear-gradient(165deg, var(--card) 55%, var(--accent-soft) 185%);
+}
+.make-local { grid-column: span 7; }
+.make-files { grid-column: span 5; }
+.make-card-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+.make-icon {
+  flex: none; width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center;
+  color: var(--accent-1); background: linear-gradient(150deg, var(--accent-soft), var(--accent-soft-2));
+}
+.make-icon .ic { width: 20px; height: 20px; }
+.make-card-head > div { min-width: 0; }
+.make-kicker {
+  font-family: var(--mono); font-size: 10.5px; line-height: 1.4; font-weight: 600;
+  letter-spacing: .07em; text-transform: uppercase; color: var(--accent-1);
+}
+.make-card-head h3 {
+  margin-top: 3px; font-size: 22px; line-height: 1.22; font-weight: 700;
+  letter-spacing: -.02em; color: var(--ink); text-wrap: balance;
+}
+
+.make-list { margin: 0; display: flex; flex-direction: column; gap: 13px; }
+.make-list > div { padding-top: 13px; border-top: 1px solid var(--line); }
+.make-list > div:first-child { padding-top: 0; border-top: 0; }
+.make-list dt {
+  display: flex; align-items: center; gap: 7px; font-size: 13px; line-height: 1.35;
+  font-weight: 700; color: var(--ink);
+}
+.make-list dt .ic { width: 15px; height: 15px; flex: none; color: var(--accent-1); }
+.make-list dd { margin: 5px 0 0 22px; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
+.make-list dd b { color: var(--ink); font-weight: 600; }
+
+.make-note { font-size: 13px; line-height: 1.55; color: var(--ink-2); }
+.make-note b { color: var(--ink); font-weight: 700; }
+.make-plugs > .make-note:not(.make-note-foot) { margin-bottom: 14px; }
+.make-note-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+.plug-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.plug-list li {
+  min-width: 0; padding: 12px 14px; border-radius: 16px;
+  background: var(--bg); border: 1px solid var(--line);
+}
+.plug-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 6px 8px; }
+.plug-head b { min-width: 0; font-size: 13.5px; line-height: 1.35; font-weight: 700; color: var(--ink); }
+.plug-tag {
+  flex: none; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-1);
+  font-family: var(--mono); font-size: 9.5px; line-height: 1.3; font-weight: 600;
+  letter-spacing: .02em; white-space: nowrap;
+}
+.plug-list p { margin-top: 6px; font-size: 12.8px; line-height: 1.5; color: var(--ink-2); }
+.plug-list code { background: var(--card); }
+
+.make-steps-col { display: flex; flex-direction: column; gap: 9px; max-width: none; margin: 0 0 16px; }
+.make-steps-col li { padding: 11px 13px; background: var(--bg); box-shadow: none; }
+.make-local .make-steps code { background: var(--card); }
+.make-endpoints {
+  margin-top: auto; padding: 14px; border-radius: 16px; background: #0a1a33; color: #e9f1ff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+}
+.make-endpoints-title {
+  margin: 0 0 10px; font-family: var(--mono); font-size: 9.5px; line-height: 1.4;
+  font-weight: 600; letter-spacing: .08em; color: #93c5fd;
+}
+.make-endpoints ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.make-endpoints li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px; align-items: start; }
+.make-endpoints li b { padding-top: 2px; font-size: 12px; line-height: 1.3; font-weight: 700; color: #f8fafc; }
+.make-endpoints li > span { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+.make-endpoints code {
+  margin: 0; padding: 3px 7px; border: 0; border-radius: 6px;
+  background: rgba(255, 255, 255, .1); color: #dbeafe;
+  font-family: var(--mono); font-size: 10.5px; line-height: 1.35;
+  overflow-wrap: anywhere; word-break: break-word;
+}
+
+.make-files-body { display: flex; flex-direction: column; gap: 12px; }
+.make-files-body p { font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
+.make-files-body b { color: var(--ink); font-weight: 700; }
+.make-files-body a {
+  color: var(--ink); font-weight: 600; text-decoration: underline;
+  text-decoration-thickness: 1px; text-underline-offset: 2px;
+}
+.make-files-body a:hover { color: var(--accent-1); }
+.make-files-body .make-note { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+
+html[data-theme="dark"] .make-card { box-shadow: 0 28px 56px -42px rgba(0, 0, 0, .75); }
+html[data-theme="dark"] .make-plugs {
+  background: linear-gradient(165deg, var(--card) 55%, var(--accent-soft) 185%);
+}
+html[data-theme="dark"] .make-steps li { box-shadow: none; }
+html[data-theme="dark"] .make-endpoints { background: #050e1b; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+html[data-theme="dark"] .make-endpoints-title { color: var(--accent-1); }
+
+@media (max-width: 1400px) {
+  .make-in { margin: 0 56px; }
+}
+@media (max-width: 1024px) {
+  .make-in { margin: 0 32px; }
+  .make-customize, .make-plugs, .make-local, .make-files { grid-column: span 12; }
+}
+@media (max-width: 860px) {
+  .make { padding: 88px 0 80px; }
+  .make-in { margin: 0 22px; }
+  .make-head h2 { font-size: 38px; }
+  .make-card { padding: 22px; border-radius: 24px; }
+  .make-card-head h3 { font-size: 21px; }
+}
+@media (max-width: 700px) {
+  .make { padding: 72px 0 68px; }
+  .make-in { margin: 0 16px; }
+  .make-head { gap: 12px; }
+  .make-head h2 { font-size: 32px; line-height: 1.15; }
+  .make-head .lead { font-size: 16px; }
+  .make-steps { grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
+  .make-steps li { padding: 10px 12px; }
+  .make-grid { margin-top: 26px; gap: 12px; }
+  .make-card { padding: 18px; border-radius: 22px; }
+  .make-card-head h3 { font-size: 20px; }
+  .plug-list { grid-template-columns: 1fr; gap: 8px; }
+  .make-endpoints li { grid-template-columns: 74px minmax(0, 1fr); }
+  .make-endpoints code { font-size: 10px; }
+}
+@media (max-width: 380px) {
+  .make-card { padding: 15px; }
+  .make-list dd { margin-left: 0; }
+}

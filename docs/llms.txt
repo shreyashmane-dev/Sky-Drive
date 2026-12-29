@@ -18,6 +18,26 @@ Status: Portable Windows download and source build are available today. A signed
 - Offline options: Windows speech recognition and Dry-run work without a key. Local models keep prompts and screen frames on your PC.
 - Free and open source: no subscription and no telemetry. You pay only for the model you choose, or nothing with a local model.
 
+## Settings and customization
+
+- Open Settings from the gear in the popover or the footer's Settings link. Click Save Settings to apply changes. The CURRENTLY USING banner shows the active provider and intelligence level; a gold note warns when a selection is not saved yet. Theme and accent changes restart Skydrop.
+- Appearance: Dark or White theme and five accent colours (Orange, Sky, Green, Purple, Pink).
+- Intelligence: Fast, Balanced, Smart (recommended) or Maximum reasoning and turn budget.
+- Capture and safety: Max edge (px), FPS, JPEG quality, Risk check (mutating or off), Ask for confirmation before risky actions, and Speak replies aloud (Windows voice, on by default).
+- Voice input (cloud speech-to-text): Pause after speaking (ms) and Transcribe timeout (ms). Voice records the whole sentence and sends after you pause; without a valid Gemini key it falls back to offline Windows Speech Recognition.
+- Companion drop: Drop size Small (0.8x), Normal (1.0x), Large (1.25x) or Extra large (1.5x), plus an at-rest Breathing animation toggle.
+- API keys (GEMINI_API_KEY, OPENAI_API_KEY, OPENROUTER_API_KEY, ANTHROPIC_API_KEY) are stored in Windows Credential Manager, never config.toml.
+- Config file: %USERPROFILE%\.config\skydrop\config.toml. Local app data, preferences, notes and history: %USERPROFILE%\.skydrop.
+
+## AI plugs and local models
+
+- AI PLUGS — NO API KEY NEEDED cards: ChatGPT plan (desktop app / Codex CLI), Claude Desktop plan, OpenCode, Ollama (local), LM Studio (local) and Any OpenAI-compatible URL (custom). Click Use, then Save Settings.
+- Ollama defaults: ollama:qwen3-vl:8b at http://127.0.0.1:11434/v1. Start Ollama and pull the model (for example ollama pull qwen3-vl:8b).
+- LM Studio defaults: lmstudio:qwen2.5-vl-7b at http://127.0.0.1:1234/v1. Start the LM Studio local server on port 1234.
+- Custom / vLLM default: custom:my-model at http://127.0.0.1:8000/v1. Edit Provider base URL and the model under MODEL after clicking Use.
+- QUICK PRESETS — CLOUD API MODELS: Gemini Flash (smart), Gemini Lite (fast), OpenAI Luna, OpenRouter Haiku, Claude API and Offline Demo (fake:demo, no key). Clicking a preset fills provider, base URL and safety decider, plus intelligence for the Gemini presets; click Save Settings to switch.
+- Skydrop ships with these built-in plugs; there is no separate third-party plug-in store. With a local model, prompts and screen frames stay on your PC.
+
 ## Safety and privacy
 
 - The safety gate runs locally on your PC. Before sending, deleting, paying or entering a password it stops or pauses and shows a short timer with Now and Cancel.
@@ -27,7 +47,7 @@ Status: Portable Windows download and source build are available today. A signed
 
 ## Pages
 
-- [Home](https://shreyashmane-dev.github.io/Sky-Drive/): how it works, the companion states, everyday tasks, accessibility, a comparison with OpenAI Skydive, the open-source repository, FAQ, install steps and architecture.
+- [Home](https://shreyashmane-dev.github.io/Sky-Drive/): how it works, the companion states, everyday tasks, accessibility, a comparison with OpenAI Skydive, the open-source repository, Settings customization, AI plugs, local model setup, FAQ, install steps and architecture.
 - [GitHub repository](https://github.com/shreyashmane-dev/Sky-Drive): source, issues and README.
 - [MIT License](https://github.com/shreyashmane-dev/Sky-Drive/blob/main/LICENSE)
 

@@ -39,7 +39,7 @@
 | **Three acting modes** | **Dry-run** shows every step without clicking or typing. **Background** works inside the chosen window while your pointer stays put. **Drive** moves the pointer and drives apps directly. **Guide mode** points to the control and explains it aloud — it never clicks. |
 | **Bring your own model** | Use a ChatGPT plan, a Claude plan, OpenCode, API keys for OpenAI, Anthropic, Gemini, OpenRouter or any OpenAI-compatible endpoint, or a local model with Ollama, LM Studio or vLLM. Offline Windows speech recognition and Dry-run work without a key. |
 | **Safety gate** | Before sending, deleting, paying or entering a password, Skydrop pauses with a short timer and **Now / Cancel**. Press `Esc` twice to halt everything. In Drive mode, touching the mouse or keyboard cancels the task. Password fields are never read or sent. |
-| **Make it yours** | Open **Settings → Appearance** to switch between **Dark** and **White**, pick one of five accent colours — **Orange, Sky, Green, Purple, Pink** — and tune intelligence, planner provider, base URL, safety decider, spoken replies, continuous listening and Guide mode. |
+| **Make it yours** | Open **Settings** for **Dark** or **White** themes, five accent colours — **Orange, Sky, Green, Purple, Pink** — Intelligence levels, capture and safety controls, voice timing, companion drop size, built-in AI plugs and cloud API presets. |
 | **Private by design** | No telemetry, no analytics, no accounts. Frames and voice go only to the provider you choose while a task runs; local logs redact typed text. |
 | **Native Windows companion** | A C# WPF tray app with a Python brain behind it. Builds with the .NET Framework compiler included in Windows — no Visual Studio required. |
 
@@ -128,10 +128,30 @@ On first launch, open **Settings** to pick a planner (your ChatGPT or Claude pla
 
 ## Make it yours
 
-- **Appearance** — In the app, open **Settings → Appearance** for **Dark** or **White** and five accent colours: **Orange, Sky, Green, Purple, Pink**. The website's **Look** button previews the same themes and accent colours and remembers your choice on that device.
-- **Models and plans** — Switch planner provider, base URL or reasoning effort at any time from Settings.
-- **Safety and speech** — Change the safety decider, turn spoken replies or continuous listening on or off, and enable Guide mode or the assistive pointer.
-- **Fork it** — The code is MIT licensed. Add your own provider, tools or interface.
+Open **Settings** from the gear in the popover and click **Save Settings** to apply changes. The **CURRENTLY USING** banner shows the active provider and intelligence level; a gold note warns when a new card is selected but not yet saved.
+
+### Appearance and behavior
+
+- **Appearance** — Choose **Dark** or **White**, then one of five accent colours: **Orange, Sky, Green, Purple, Pink**. Theme and accent apply the moment you save — Skydrop restarts itself. The website's **Look** button previews the same themes and accent colours and remembers your choice on that device.
+- **Intelligence** — **How hard Skydrop thinks before acting**: **Fast**, **Balanced**, **Smart (recommended)** or **Maximum**. Higher levels get a larger reasoning and turn budget for multi-step work.
+- **Capture & safety** — Set **Max edge (px)**, **FPS**, **JPEG quality** and **Risk check** (`mutating` or `off`), and toggle **Ask for confirmation before risky actions** and **Speak replies aloud (Windows voice, on by default)**.
+- **Voice input (cloud speech-to-text)** — Tune **Pause after speaking (ms)** and **Transcribe timeout (ms)**. Voice records the whole sentence and sends it after you pause; without a valid Gemini key it falls back to offline Windows Speech Recognition.
+- **Companion drop** — Pick **Small (0.8x)**, **Normal (1.0x)**, **Large (1.25x)** or **Extra large (1.5x)**, and turn the at-rest **Breathing animation** on or off.
+
+### AI plugs and local models
+
+Skydrop ships with six built-in plug cards under **AI PLUGS — NO API KEY NEEDED**. Click **Use** on a card, then **Save Settings**.
+
+- **ChatGPT plan (desktop app / Codex CLI)** — Uses your ChatGPT plan through the ChatGPT desktop app's Codex or the Codex CLI. Sign in first; the card checks the runtime and sign-in status.
+- **Claude Desktop plan** — Uses your Claude plan through the Claude Desktop app's runtime (falling back to a signed-in runtime with no terminal window).
+- **OpenCode** — Uses OpenCode's configured default model, or its free no-key model.
+- **Ollama (local, no key)** — Stays on this PC. Start Ollama and pull the model with `ollama pull qwen3-vl:8b`; defaults to `ollama:qwen3-vl:8b` at `http://127.0.0.1:11434/v1`.
+- **LM Studio (local, no key)** — Stays on this PC. Start the LM Studio local server on port 1234; defaults to `lmstudio:qwen2.5-vl-7b` at `http://127.0.0.1:1234/v1`.
+- **Any OpenAI-compatible URL (custom)** — For vLLM or your own server. Defaults to `custom:my-model` at `http://127.0.0.1:8000/v1`; edit **Provider base URL** and the model name under **MODEL** after clicking Use.
+
+**Quick presets — cloud API models** (Gemini Flash, Gemini Lite, OpenAI Luna, OpenRouter Haiku, Claude API and Offline Demo) fill in provider, base URL and safety decider in one click, plus intelligence for the Gemini presets; click **Save Settings** to switch. **Offline Demo** (`fake:demo`) needs no key. Cloud API keys go under **API KEYS (WINDOWS CREDENTIAL MANAGER, NEVER CONFIG.TOML)** and are stored in Windows Credential Manager, never in `config.toml`.
+
+The config file lives at `%USERPROFILE%\.config\skydrop\config.toml`; local app data, preferences, notes and history live under `%USERPROFILE%\.skydrop`. The built-in plugs above are part of the app — there is no separate third-party plug-in store. The code is MIT licensed: fork it and add your own provider, tools or interface.
 
 ## Testing
 

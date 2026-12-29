@@ -119,7 +119,7 @@ def test_home_page_metadata_matches_the_sky_drive_repository():
 
 def test_home_page_sections_are_present():
     text = (SITE / "index.html").read_text(encoding="utf-8")
-    for n in range(1, 15):
+    for n in range(1, 16):
         assert f'data-section="S{n:02d}"' in text, f"missing section S{n:02d}"
     for anchor in [
         "how",
@@ -128,6 +128,7 @@ def test_home_page_sections_are_present():
         "accessibility",
         "compare",
         "open-source",
+        "make",
         "faq",
         "install",
         "stack",
@@ -169,6 +170,38 @@ def test_home_page_describes_skydrop_without_invented_proof():
     ]:
         assert stale.lower() not in lowered, stale
     assert "customers" not in lowered
+
+
+def test_home_page_documents_settings_local_models_and_ai_plugs():
+    text = (SITE / "index.html").read_text(encoding="utf-8")
+    lowered = text.lower()
+    for needle in [
+        "CURRENTLY USING",
+        "AI PLUGS — NO API KEY NEEDED",
+        "ChatGPT plan (desktop app / Codex CLI)",
+        "Claude Desktop plan",
+        "OpenCode",
+        "Ollama (local, no key)",
+        "LM Studio (local, no key)",
+        "Any OpenAI-compatible URL (custom)",
+        "ollama:qwen3-vl:8b",
+        "lmstudio:qwen2.5-vl-7b",
+        "custom:my-model",
+        "http://127.0.0.1:11434/v1",
+        "http://127.0.0.1:1234/v1",
+        "http://127.0.0.1:8000/v1",
+        "Quick presets — cloud API models",
+        "Windows Credential Manager",
+        "GEMINI_API_KEY",
+        "OPENAI_API_KEY",
+        "OPENROUTER_API_KEY",
+        "ANTHROPIC_API_KEY",
+        "config.toml",
+        "%USERPROFILE%\\.config\\skydrop\\config.toml",
+        "%USERPROFILE%\\.skydrop",
+        "no separate third-party plug-in store",
+    ]:
+        assert needle.lower() in lowered, needle
 
 
 def test_every_image_has_alt_text_and_fonts_are_self_hosted():
@@ -231,6 +264,17 @@ def test_llms_txt_describes_skydrop_honestly():
     assert "speech recognition" in text.lower()
     assert "Dry-run" in text
     assert "Skydive" in text
+    for needle in [
+        "CURRENTLY USING",
+        "AI plugs",
+        "Ollama",
+        "LM Studio",
+        "http://127.0.0.1:11434/v1",
+        "http://127.0.0.1:1234/v1",
+        "Windows Credential Manager",
+        "config.toml",
+    ]:
+        assert needle in text, needle
     assert (
         "https://github.com/shreyashmane-dev/Sky-Drive/releases/latest/download/Skydrop-Windows-x64.zip"
         in text
@@ -294,6 +338,16 @@ def test_readme_is_skydrop_with_animated_svg_and_no_upstream_leftovers():
         in readme
     )
     assert "portable" in lowered and "unsigned" in lowered and "smartscreen" in lowered
+    for needle in [
+        "AI plugs and local models",
+        "ChatGPT plan (desktop app / Codex CLI)",
+        "Ollama (local, no key)",
+        "LM Studio (local, no key)",
+        "http://127.0.0.1:11434/v1",
+        "http://127.0.0.1:1234/v1",
+        "Windows Credential Manager",
+    ]:
+        assert needle.lower() in lowered, needle
     for banned in ["walidboulanouar", "looot", "homebrew", "install.sh", "download for mac", "macos"]:
         assert banned not in lowered, banned
     for old_asset in ["freefall-readme", "freefall-logo", "freefall-feature", "freefall-app", "freefall-hook"]:
