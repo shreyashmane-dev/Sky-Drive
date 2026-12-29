@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="sqClip">
+      <path d="M 263.94,56.00 L 760.06,56.00 C 851.56,56.00 968.00,172.44 968.00,263.94 L 968.00,760.06 C 968.00,851.56 851.56,968.00 760.06,968.00 L 263.94,968.00 C 172.44,968.00 56.00,851.56 56.00,760.06 L 56.00,263.94 C 56.00,172.44 172.44,56.00 263.94,56.00 Z"/>
+    </clipPath>
+
+    <!-- Rich obsidian-graphite tile gradient -->
+    <linearGradient id="bgGrad" x1="0.12" y1="0.02" x2="0.88" y2="1">
+      <stop offset="0%" stop-color="#282D3B"/>
+      <stop offset="46%" stop-color="#171A23"/>
+      <stop offset="100%" stop-color="#0C0E14"/>
+    </linearGradient>
+
+    <!-- Soft top studio glass sheen across the tile -->
+    <radialGradient id="topLight" cx="0.30" cy="0.05" r="0.72">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Warm ambient coral aura behind the hero mark -->
+    <radialGradient id="coralAura" cx="0.52" cy="0.54" r="0.44">
+      <stop offset="0%" stop-color="#FF6B42" stop-opacity="0.36"/>
+      <stop offset="48%" stop-color="#E8452A" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#E8452A" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Subtle voice-ring stroke gradient -->
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF9A68"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#FF6B42" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Squircle rim highlight -->
+    <linearGradient id="rimGrad" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.07"/>
+      <stop offset="82%" stop-color="#FF8C66" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FF6B42" stop-opacity="0.22"/>
+    </linearGradient>
+
+    <!-- Hero teardrop sculpted coral-to-vermilion body -->
+    <linearGradient id="dropGrad" x1="0.12" y1="0.06" x2="0.88" y2="0.96">
+      <stop offset="0%" stop-color="#FFB07C"/>
+      <stop offset="28%" stop-color="#FF784B"/>
+      <stop offset="68%" stop-color="#EA492C"/>
+      <stop offset="100%" stop-color="#B92618"/>
+    </linearGradient>
+
+    <!-- Subtle secondary radial highlight inside drop -->
+    <radialGradient id="dropVol" cx="0.34" cy="0.32" r="0.68">
+      <stop offset="0%" stop-color="#FFD4B3" stop-opacity="0.42"/>
+      <stop offset="50%" stop-color="#FF6B40" stop-opacity="0.0"/>
+      <stop offset="100%" stop-color="#6B0F0A" stop-opacity="0.32"/>
+    </radialGradient>
+
+    <!-- Iconic glossy specular pill gradient -->
+    <linearGradient id="shineGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FFF5EE" stop-opacity="0.82"/>
+      <stop offset="48%" stop-color="#FFCBB0" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FF9B72" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <!-- Crisp edge light hugging the upper curve of the drop -->
+    <linearGradient id="dropRim" x1="0.0" y1="0.0" x2="0.95" y2="0.95">
+      <stop offset="0%" stop-color="#FFEAD9" stop-opacity="0.82"/>
+      <stop offset="40%" stop-color="#FFAA82" stop-opacity="0.26"/>
+      <stop offset="78%" stop-color="#FF7A52" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#FFB48E" stop-opacity="0.22"/>
+    </linearGradient>
+
+    <!-- Grounded shadow for the floating drop -->
+    <filter id="dropShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="28" stdDeviation="32" flood-color="#05060A" flood-opacity="0.72"/>
+      <feDropShadow dx="0" dy="10" stdDeviation="20" flood-color="#E8452A" flood-opacity="0.34"/>
+    </filter>
+
+    <filter id="tileShadow" x="-12%" y="-12%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.38"/>
+    </filter>
+
+    <clipPath id="dropClip">
+      <path d="M 266.95,290.58 L 319.40,593.57 A 232.00,232.00 0 1 0 592.31,326.27 L 290.48,267.54 Q 262.00,262.00 266.95,290.58 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Subtle outer shadow under squircle -->
+  <path d="M 263.94,56.00 L 760.06,56.00 C 851.56,56.00 968.00,172.44 968.00,263.94 L 968.00,760.06 C 968.00,851.56 851.56,968.00 760.06,968.00 L 263.94,968.00 C 172.44,968.00 56.00,851.56 56.00,760.06 L 56.00,263.94 C 56.00,172.44 172.44,56.00 263.94,56.00 Z" fill="#0E1016" filter="url(#tileShadow)"/>
+
+  <!-- Base squircle fill -->
+  <path d="M 263.94,56.00 L 760.06,56.00 C 851.56,56.00 968.00,172.44 968.00,263.94 L 968.00,760.06 C 968.00,851.56 851.56,968.00 760.06,968.00 L 263.94,968.00 C 172.44,968.00 56.00,851.56 56.00,760.06 L 56.00,263.94 C 56.00,172.44 172.44,56.00 263.94,56.00 Z" fill="url(#bgGrad)"/>
+
+  <!-- Lighting layers clipped inside squircle -->
+  <g clip-path="url(#sqClip)">
+    <rect x="0" y="0" width="1024" height="1024" fill="url(#coralAura)"/>
+    <rect x="0" y="0" width="1024" height="1024" fill="url(#topLight)"/>
+  </g>
+
+    <g clip-path="url(#sqClip)" opacity="0.9">
+      <circle cx="512" cy="512" r="310" fill="none" stroke="url(#ringGrad)" stroke-width="2" opacity="0.22"/>
+      <circle cx="512" cy="512" r="405" fill="none" stroke="url(#ringGrad)" stroke-width="1.5" opacity="0.12"/>
+    </g>
+
+  <!-- Hero sculpted coral teardrop-pointer -->
+  <g filter="url(#dropShadow)">
+    <path d="M 266.95,290.58 L 319.40,593.57 A 232.00,232.00 0 1 0 592.31,326.27 L 290.48,267.54 Q 262.00,262.00 266.95,290.58 Z" fill="url(#dropGrad)"/>
+    <path d="M 266.95,290.58 L 319.40,593.57 A 232.00,232.00 0 1 0 592.31,326.27 L 290.48,267.54 Q 262.00,262.00 266.95,290.58 Z" fill="url(#dropVol)"/>
+
+    <!-- Glossy inner specular pill (Skydrop/Skydrop signature) -->
+    <g clip-path="url(#dropClip)">
+      <ellipse cx="468" cy="486" rx="104" ry="52"
+               transform="rotate(-45 468 486)"
+               fill="url(#shineGrad)"/>
+      <!-- Soft inner crescent highlight along rim (bounce light) -->
+      <path d="M 266.95,290.58 L 319.40,593.57 A 232.00,232.00 0 1 0 592.31,326.27 L 290.48,267.54 Q 262.00,262.00 266.95,290.58 Z" fill="none" stroke="url(#dropRim)" stroke-width="14" opacity="0.85"/>
+    </g>
+
+    <!-- Razor-crisp outer light edge on the drop -->
+    <path d="M 266.95,290.58 L 319.40,593.57 A 232.00,232.00 0 1 0 592.31,326.27 L 290.48,267.54 Q 262.00,262.00 266.95,290.58 Z" fill="none" stroke="url(#dropRim)" stroke-width="3.5"/>
+  </g>
+
+  <!-- Inner hairline rim on the squircle -->
+  <path d="M 263.94,56.00 L 760.06,56.00 C 851.56,56.00 968.00,172.44 968.00,263.94 L 968.00,760.06 C 968.00,851.56 851.56,968.00 760.06,968.00 L 263.94,968.00 C 172.44,968.00 56.00,851.56 56.00,760.06 L 56.00,263.94 C 56.00,172.44 172.44,56.00 263.94,56.00 Z" fill="none" stroke="url(#rimGrad)" stroke-width="4" clip-path="url(#sqClip)"/>
+</svg>

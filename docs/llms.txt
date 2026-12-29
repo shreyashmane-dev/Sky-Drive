@@ -1,0 +1,36 @@
+# Skydrop
+
+> Skydrop is an open-source (MIT) voice and screen agent for Windows 10 and 11, with a Python brain and a native C# WPF companion app. Say a task and Skydrop looks at the screen, clicks, types and verifies multi-step work until it is finished.
+
+Repository: https://github.com/shreyashmane-dev/Sky-Drive
+Website: https://shreyashmane-dev.github.io/Sky-Drive/
+License: MIT
+Platform: Windows 10 and Windows 11 (Python brain + native C# WPF companion)
+Download: https://github.com/shreyashmane-dev/Sky-Drive/releases/latest/download/Skydrop-Windows-x64.zip (portable Windows x64 ZIP; unsigned, so Windows SmartScreen may ask you to confirm)
+Status: Portable Windows download and source build are available today. A signed installer is next.
+
+## What it does
+
+- Voice-first: hold Ctrl+Space and say what you need, or type it in the popover. Skydrop acts inside the chosen window in Background mode, or moves the pointer itself in Drive mode.
+- Sees the screen: fresh screen snapshots go only to the model you choose, and only when something changes.
+- Acts in real apps: the model writes one command at a time and runs each at once, then checks the result.
+- Works with the plan or model you already use: a ChatGPT plan, a Claude plan, OpenCode, API keys for OpenAI, Anthropic, Gemini, OpenRouter or a custom OpenAI-compatible endpoint, or a local model through Ollama, LM Studio or vLLM.
+- Offline options: Windows speech recognition and Dry-run work without a key. Local models keep prompts and screen frames on your PC.
+- Free and open source: no subscription and no telemetry. You pay only for the model you choose, or nothing with a local model.
+
+## Safety and privacy
+
+- The safety gate runs locally on your PC. Before sending, deleting, paying or entering a password it stops or pauses and shows a short timer with Now and Cancel.
+- Press Esc twice to halt everything. In Drive mode, touching the mouse or keyboard cancels the task.
+- No telemetry. Screen frames and your voice go only to the model provider you choose while a task runs; nothing leaves your PC with a local model. Local logs redact typed text.
+- Open source under the MIT license, with an offline test suite that runs without a network connection or real mouse and keyboard input.
+
+## Pages
+
+- [Home](https://shreyashmane-dev.github.io/Sky-Drive/): how it works, the companion states, everyday tasks, accessibility, a comparison with OpenAI Skydive, the open-source repository, FAQ, install steps and architecture.
+- [GitHub repository](https://github.com/shreyashmane-dev/Sky-Drive): source, issues and README.
+- [MIT License](https://github.com/shreyashmane-dev/Sky-Drive/blob/main/LICENSE)
+
+## Notes
+
+Skydrop is an independent project. It is not affiliated with OpenAI, Anthropic or Google. Product names are used only to describe compatibility or to compare public plans.

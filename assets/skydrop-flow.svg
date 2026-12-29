@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 190" width="1000" height="190" role="img" aria-labelledby="flowTitle flowDesc">
+  <title id="flowTitle">How Skydrop works</title>
+  <desc id="flowDesc">Four steps: speak a task, Skydrop looks at the screen, acts step by step, then verifies the result.</desc>
+  <defs>
+    <linearGradient id="fBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#081729"/>
+      <stop offset="1" stop-color="#0b1d39"/>
+    </linearGradient>
+    <linearGradient id="fPill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#79edff"/>
+      <stop offset=".52" stop-color="#6c8dff"/>
+      <stop offset="1" stop-color="#a37dff"/>
+    </linearGradient>
+    <linearGradient id="fLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38a6ff"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="fGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <radialGradient id="fGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 30) scale(420 200)">
+      <stop offset="0" stop-color="#38a6ff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#38a6ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fGlow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(820 170) scale(380 190)">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="fShadow" x="-30%" y="-40%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#020814" flood-opacity=".5"/>
+    </filter>
+    <clipPath id="fClip"><rect width="1000" height="190" rx="24"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#fClip)">
+    <rect width="1000" height="190" fill="url(#fBg)"/>
+    <rect width="1000" height="190" fill="url(#fGlow)"/>
+    <rect width="1000" height="190" fill="url(#fGlow2)"/>
+
+    <!-- connectors -->
+    <g stroke="url(#fLine)" stroke-width="2" stroke-opacity=".5" stroke-dasharray="4 7" stroke-linecap="round" fill="none">
+      <path d="M252 102H276"/>
+      <path d="M488 102H512"/>
+      <path d="M724 102H748"/>
+    </g>
+    <!-- travelling pulses -->
+    <g fill="#7dd3fc">
+      <circle r="3.5">
+        <animateMotion path="M252 102H276" dur="1.8s" repeatCount="indefinite" begin="0s"/>
+        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="1.8s" repeatCount="indefinite" begin="0s"/>
+      </circle>
+      <circle r="3.5" fill="#a5b4fc">
+        <animateMotion path="M488 102H512" dur="1.8s" repeatCount="indefinite" begin=".6s"/>
+        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="1.8s" repeatCount="indefinite" begin=".6s"/>
+      </circle>
+      <circle r="3.5" fill="#c4b5fd">
+        <animateMotion path="M724 102H748" dur="1.8s" repeatCount="indefinite" begin="1.2s"/>
+        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="1.8s" repeatCount="indefinite" begin="1.2s"/>
+      </circle>
+    </g>
+
+    <!-- step 1 -->
+    <g filter="url(#fShadow)">
+      <rect x="40" y="50" width="212" height="104" rx="18" fill="#0f223e" stroke="#ffffff" stroke-opacity=".12"/>
+    </g>
+    <circle cx="76" cy="102" r="21" fill="url(#fPill)"/>
+    <g stroke="#071528" stroke-width="2.2" stroke-linecap="round" fill="none">
+      <rect x="71" y="90" width="10" height="15" rx="5" fill="#071528" stroke="none"/>
+      <path d="M67 101a9 9 0 0 0 18 0M76 110v5M71.5 115h9"/>
+    </g>
+    <text x="110" y="96" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#f1f5fd">Speak</text>
+    <text x="110" y="117" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#9fb2cc">Hold Ctrl+Space</text>
+    <text x="110" y="133" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#9fb2cc">or type it</text>
+
+    <!-- step 2 -->
+    <g filter="url(#fShadow)">
+      <rect x="276" y="50" width="212" height="104" rx="18" fill="#0f223e" stroke="#ffffff" stroke-opacity=".12"/>
+    </g>
+    <circle cx="312" cy="102" r="21" fill="#13294a" stroke="#7dd3fc" stroke-opacity=".55"/>
+    <g stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M300 102c4-7 8-10 12-10s8 3 12 10c-4 7-8 10-12 10s-8-3-12-10Z"/>
+      <circle cx="312" cy="102" r="3.6" fill="#7dd3fc" stroke="none">
+        <animate attributeName="r" values="3.2;4.2;3.2" dur="2.4s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+    <text x="346" y="96" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#f1f5fd">See</text>
+    <text x="346" y="117" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#9fb2cc">Fresh screen frames,</text>
+    <text x="346" y="133" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#9fb2cc">only when needed</text>
+
+    <!-- step 3 -->
+    <g filter="url(#fShadow)">
+      <rect x="512" y="50" width="212" height="104" rx="18" fill="#0f223e" stroke="#ffffff" stroke-opacity=".12"/>
+    </g>
+    <circle cx="548" cy="102" r="21" fill="#13294a" stroke="#a5b4fc" stroke-opacity=".6"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0;4 2;0 0" dur="3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+      <path d="M541 92l3.4 15 3.4-5.6 6.8 1z" fill="#c4b5fd"/>
+    </g>
+    <text x="582" y="96" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#f1f5fd">Act</text>
+    <text x="582" y="117" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#9fb2cc">Clicks, types, one</text>
+    <text x="582" y="133" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#9fb2cc">step at a time</text>
+
+    <!-- step 4 -->
+    <g filter="url(#fShadow)">
+      <rect x="748" y="50" width="212" height="104" rx="18" fill="#0f223e" stroke="#34d399" stroke-opacity=".4"/>
+    </g>
+    <circle cx="784" cy="102" r="21" fill="url(#fGreen)"/>
+    <path d="M775 102.5l6 6 12-13" fill="none" stroke="#062018" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="818" y="96" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#f1f5fd">Verify</text>
+    <text x="818" y="117" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#9fb2cc">Checks the result,</text>
+    <text x="818" y="133" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#9fb2cc">then stops</text>
+    <circle cx="938" cy="66" r="5" fill="#34d399">
+      <animate attributeName="opacity" values="1;.25;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <rect x=".75" y=".75" width="998.5" height="188.5" rx="23.25" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1.5"/>
+</svg>

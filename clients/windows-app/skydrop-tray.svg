@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="dropGrad" x1="0.1" y1="0.06" x2="0.9" y2="0.96">
+      <stop offset="0%" stop-color="#FFA974"/>
+      <stop offset="40%" stop-color="#FF6D40"/>
+      <stop offset="100%" stop-color="#D63620"/>
+    </linearGradient>
+    <linearGradient id="shineGrad" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#FFF5EE" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#FFB28E" stop-opacity="0.05"/>
+    </linearGradient>
+    <clipPath id="dropClip"><path d="M 146.86,181.23 L 279.10,667.00 A 316.00,316.00 0 1 0 667.00,279.10 L 181.23,146.86 Q 134.00,134.00 146.86,181.23 Z"/></clipPath>
+  </defs>
+  <!-- Crisp dark halo under white rim so it reads cleanly on bright taskbars too -->
+  <path d="M 146.86,181.23 L 279.10,667.00 A 316.00,316.00 0 1 0 667.00,279.10 L 181.23,146.86 Q 134.00,134.00 146.86,181.23 Z" fill="none" stroke="#181A1F" stroke-width="76" stroke-linejoin="round" opacity="0.55"/>
+  <path d="M 146.86,181.23 L 279.10,667.00 A 316.00,316.00 0 1 0 667.00,279.10 L 181.23,146.86 Q 134.00,134.00 146.86,181.23 Z" fill="url(#dropGrad)" stroke="#FFFFFF" stroke-width="48" stroke-linejoin="round"/>
+  <g clip-path="url(#dropClip)">
+    <ellipse cx="486" cy="496" rx="134" ry="70" transform="rotate(-45 486 496)" fill="url(#shineGrad)"/>
+  </g>
+</svg>

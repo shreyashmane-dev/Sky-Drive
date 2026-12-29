@@ -1,0 +1,1396 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="sky">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skydrop — Speak. It finishes.</title>
+<meta name="description" content="Skydrop is the open-source voice and screen agent for Windows. Say a task and Skydrop looks, clicks, types and verifies the work. MIT licensed.">
+<meta name="theme-color" content="#f8fafc">
+<link rel="canonical" href="https://shreyashmane-dev.github.io/Sky-Drive/">
+<meta property="og:url" content="https://shreyashmane-dev.github.io/Sky-Drive/">
+<meta property="og:site_name" content="Skydrop">
+<meta property="og:image" content="https://shreyashmane-dev.github.io/Sky-Drive/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Skydrop — Speak. It finishes.">
+<meta name="twitter:description" content="The open-source voice and screen agent for Windows. Say a task and Skydrop looks, clicks, types and verifies the work.">
+<meta name="twitter:image" content="https://shreyashmane-dev.github.io/Sky-Drive/og.png">
+<meta property="og:title" content="Skydrop — Speak. It finishes.">
+<meta property="og:description" content="The open-source voice and screen agent for Windows. Say a task and Skydrop looks, clicks, types and verifies the work.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="dropGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#79edff"/><stop offset=".52" stop-color="#6c8dff"/><stop offset="1" stop-color="#a37dff"/></linearGradient>
+  </defs>
+  <symbol id="i-drop" viewBox="0 0 64 64"><path d="M32 5.5c3.9 10.9 14.6 17.7 14.6 28.2A14.6 14.6 0 0 1 32 48.3a14.6 14.6 0 0 1-14.6-14.6C17.4 23.2 28.1 16.4 32 5.5Z" fill="url(#dropGrad)"/><path d="M24.8 33.6c.3 4 3 6.7 6.7 7.2" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.3L12 17.1 6.4 20.1l1.1-6.3L2.9 9.4l6.3-.9L12 2.8Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11.5m0 0 4.3-4.3M12 15l-4.3-4.3M4.5 19.5h15"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-chev-left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+  <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+  <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m5 9.5 7 7 7-7"/></symbol>
+  <symbol id="i-command" viewBox="0 0 24 24"><path d="M9 9V6.5a2.5 2.5 0 1 0-2.5 2.5H9Zm0 0h6m-6 0v6m6-6V6.5A2.5 2.5 0 1 1 17.5 9H15Zm0 0v6m0 0h2.5a2.5 2.5 0 1 1-2.5 2.5V15Zm0 0H9m0 0v2.5A2.5 2.5 0 1 1 6.5 15H9Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L19.5 6.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3.5 13.5 6 5.5h12l2.5 8v5a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18.5v-5Z"/><path d="M3.5 13.5H8l1.5 2.5h5L16 13.5h4.5"/></symbol>
+  <symbol id="i-reply" viewBox="0 0 24 24"><path d="M9 8 4 12.5 9 17"/><path d="M4.5 12.5H14a5.5 5.5 0 0 1 5.5 5.5v1"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3.5 10.5l7 3 3 7L21 3Z"/><path d="m10.5 13.5 4-4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7m-8 0 1 12.5h9l1-12.5M10 11v5.5M14 11v5.5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3.5 19 10l-6 2.5L10.5 19 5 3.5Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.2 3 7.4 7 9 4-1.6 7-4.8 7-9V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7 14h10"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2.5h7A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-10Z"/></symbol>
+  <symbol id="i-folder-open" viewBox="0 0 24 24"><path d="M3 8V6.5A2 2 0 0 1 5 4.5h4l2 2.5h7a2 2 0 0 1 2 2V11"/><path d="M3.5 11h18l-2 7.5a1.5 1.5 0 0 1-1.5 1H5a1.5 1.5 0 0 1-1.5-1.2L3.5 11Z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h7.5L18.5 8v10A2.5 2.5 0 0 1 16 20.5H6A2.5 2.5 0 0 1 3.5 18V6A2.5 2.5 0 0 1 6 3.5Z"/><path d="M13.5 3.5V8h5"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-5 4v-4A2.5 2.5 0 0 1 4 14.5v-8Z"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="14" height="13" rx="2.5"/><path d="m16.5 10.5 5-3v9l-5-3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="12" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="7" cy="5.5" r="2.2"/><circle cx="7" cy="18.5" r="2.2"/><circle cx="17" cy="8" r="2.2"/><path d="M7 7.7v8.6M17 10.2v1.3a4 4 0 0 1-4 4H7"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2 2 0 0 1 6 3.5h13v15H6a2 2 0 0 0-2 2v-15ZM4 18.5a2 2 0 0 1 2-2h13v4H6a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3.5 5.5 10.5 4.5v7H3.5v-6ZM12 4.2l8.5-1.2v8.5H12V4.2ZM3.5 12.5h7v7l-7-1v-6ZM12 12.5h8.5V21L12 19.8v-7.3Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.7 5.3 2.2 6.8 7.5 7.5-5.3.7-6.8 2.2-7.5 7.5-.7-5.3-2.2-6.8-7.5-7.5 5.3-.7 6.8-2.2 7.5-7.5ZM19 16c.3 2.1.9 2.7 3 3-2.1.3-2.7.9-3 3-.3-2.1-.9-2.7-3-3 2.1-.3 2.7-.9 3-3Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.8 5.4 3.8 8.5s-1.3 5.9-3.8 8.5c-2.5-2.6-3.8-5.4-3.8-8.5S9.5 6.1 12 3.5Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.6-3.2 3-5 6-5s5.4 1.8 6 5M16 5.6a3.2 3.2 0 0 1 0 6M18 14.8c1.6.6 2.8 2.2 3.2 4.7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5L8 5.5Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="2.4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="m7 9.5 3 2.5-3 2.5M12.5 15H17"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 11.5V5A1.5 1.5 0 0 1 5 3.5h6.5l9 9-8 8-9-9Z"/><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="4.5" rx="1.5"/><path d="M5 9v8.5A2 2 0 0 0 7 19.5h10a2 2 0 0 0 2-2V9M10 12.5h4"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.5-1.2 1-1.2 2M12 17h.01"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h5M17 5v14m0 0-3.5-3.5M17 19l3.5-3.5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16m0 4v-4h-4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 17 10 11l4 4 6.5-7.5M15 7.5h5.5V13"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.8 14.6A8.2 8.2 0 0 1 9.4 4.2a8.4 8.4 0 1 0 10.4 10.4Z"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12.5" rx="2.2"/><path d="M8.5 20h7M12 17v3"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 1 0 0 17.6c1.3 0 2.1-.8 2.1-1.8 0-1.4-1-1.7-1-2.8 0-.9.8-1.6 1.8-1.6h1.5a4.4 4.4 0 0 0 4.4-4.4c0-3.8-3.7-7-8.8-7Z"/><circle cx="7.6" cy="11.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="10.6" cy="7.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="8.1" r="1.1" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="topbar" data-section="S01" id="topbar">
+  <div class="topbar-in">
+    <p class="tb-text">
+      <svg class="tb-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-drop"/></svg><span class="tb-kicker">MIT licensed</span><span class="tb-sep" aria-hidden="true">·</span><span class="tb-strong">and open source</span><span class="tb-sep tb-mid" aria-hidden="true">·</span><span class="tb-mid">Skydrop is built in public on GitHub.</span><a class="tb-link" href="https://github.com/shreyashmane-dev/Sky-Drive" target="_blank" rel="noopener">Read the code <svg class="ic tb-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </p>
+    <button class="tb-hide" type="button" aria-label="Hide this bar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+</div>
+
+<header class="nav" data-section="S02" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Skydrop home">
+      <svg class="brand-drop" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-drop"/></svg>
+      <span class="brand-word">Skydrop</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a href="#use-cases">Use cases</a>
+      <a href="#accessibility">Who it's for</a>
+      <a href="#compare">Compare</a>
+      <a href="#faq">FAQ</a>
+      <a href="#install">Install</a>
+    </nav>
+    <div class="nav-right">
+      <button class="btn-ghost nav-look" type="button" id="lookBtn" aria-expanded="false" aria-controls="lookPanel" aria-haspopup="dialog" aria-label="Customize appearance">
+        <svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg><span class="look-btn-label">Look</span><span class="look-dot" aria-hidden="true"></span>
+      </button>
+      <a class="btn-ghost nav-star" href="https://github.com/shreyashmane-dev/Sky-Drive" target="_blank" rel="noopener">
+        <svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span>Star on GitHub</span>
+      </a>
+      <a class="btn-dark nav-cta" href="https://github.com/shreyashmane-dev/Sky-Drive/releases/latest/download/Skydrop-Windows-x64.zip" target="_blank" rel="noopener">
+        <svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Download</span>
+      </a>
+      <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navDrawer">
+        <svg class="ic ic-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="ic ic-close" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="look-panel" id="lookPanel" role="dialog" aria-label="Customize Skydrop appearance" hidden>
+    <div class="look-head">
+      <div>
+        <p class="look-kicker">Make it yours</p>
+        <p class="look-title" id="lookTitle">Theme and accent</p>
+      </div>
+      <button class="look-close" type="button" id="lookClose" aria-label="Close appearance panel"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <p class="look-note">Skydrop for Windows ships with Dark and White themes and five accent colours. Try the same choices here.</p>
+    <div class="look-group">
+      <span class="look-label" id="lookThemeLabel">Theme</span>
+      <div class="look-seg" role="group" aria-labelledby="lookThemeLabel">
+        <button type="button" class="look-seg-btn" data-set-theme="light" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><span>Light</span></button>
+        <button type="button" class="look-seg-btn" data-set-theme="dark" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span>Dark</span></button>
+        <button type="button" class="look-seg-btn" data-set-theme="system" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg><span>System</span></button>
+      </div>
+    </div>
+    <div class="look-group">
+      <span class="look-label" id="lookAccentLabel">Accent colour</span>
+      <div class="look-swatches" role="group" aria-labelledby="lookAccentLabel">
+        <button type="button" class="look-swatch" data-set-accent="orange" aria-pressed="false" aria-label="Orange accent"><i style="--sw:#F06A42"></i><span>Orange</span></button>
+        <button type="button" class="look-swatch" data-set-accent="sky" aria-pressed="true" aria-label="Sky accent"><i style="--sw:#3B82F6"></i><span>Sky</span></button>
+        <button type="button" class="look-swatch" data-set-accent="green" aria-pressed="false" aria-label="Green accent"><i style="--sw:#22C55E"></i><span>Green</span></button>
+        <button type="button" class="look-swatch" data-set-accent="purple" aria-pressed="false" aria-label="Purple accent"><i style="--sw:#8B5CF6"></i><span>Purple</span></button>
+        <button type="button" class="look-swatch" data-set-accent="pink" aria-pressed="false" aria-label="Pink accent"><i style="--sw:#EC4899"></i><span>Pink</span></button>
+      </div>
+    </div>
+    <p class="look-foot">Saved on this device only. In the app, open Settings → Appearance.</p>
+  </div>
+  <div class="nav-drawer" id="navDrawer" hidden>
+    <a href="#how">How it works</a>
+    <a href="#use-cases">Use cases</a>
+    <a href="#accessibility">Who it's for</a>
+    <a href="#compare">Compare</a>
+    <a href="#faq">FAQ</a>
+    <a href="#install">Install</a>
+    <a class="drawer-star" href="https://github.com/shreyashmane-dev/Sky-Drive" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span>Star on GitHub</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" data-section="S03" id="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 235 198" class="hero-art-svg">
+        <defs>
+          <radialGradient id="artGlow" cx="50%" cy="46%" r="55%"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset=".55" stop-color="#cfe4ff" stop-opacity=".45"/><stop offset="1" stop-color="#cfe4ff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="artDrop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8af1ff"/><stop offset=".52" stop-color="#6c9bff"/><stop offset="1" stop-color="#b08cff"/></linearGradient>
+        </defs>
+        <circle cx="118" cy="96" r="92" fill="url(#artGlow)"/>
+        <circle cx="118" cy="98" r="66" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="1.4" stroke-dasharray="3 7"/>
+        <circle cx="118" cy="98" r="48" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.4"/>
+        <path d="M118 42c11 24 36 39 36 66a36 36 0 0 1-72 0c0-27 25-42 36-66Z" fill="url(#artDrop)"/>
+        <path d="M97 108c2 12 10 20 22 21" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="42" cy="142" r="5" fill="#ffffff" fill-opacity=".85"/>
+        <circle cx="196" cy="60" r="4" fill="#ffffff" fill-opacity=".8"/>
+        <circle cx="190" cy="152" r="7" fill="#ffffff" fill-opacity=".6"/>
+      </svg>
+    </div>
+    <div class="hero-copy">
+      <h1 id="hero-title">Speak. It finishes.</h1>
+      <p>The open-source voice and screen agent for Windows. Say a task and Skydrop looks, clicks, types and verifies the work.</p>
+      <a class="btn-dark btn-lg" href="https://github.com/shreyashmane-dev/Sky-Drive/releases/latest/download/Skydrop-Windows-x64.zip" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Download for Windows</span></a>
+      <p class="dl-note">Portable ZIP · Unsigned for now · No Python needed</p>
+    </div>
+
+    <figure class="hero-figure">
+      <div class="hero-window">
+        <div class="hero-menubar">
+          <b>Skydrop</b>
+          <span class="hm-menus"><span>File</span><span>Edit</span><span>View</span><span>Tools</span><span>Window</span><span>Help</span></span>
+          <span class="hm-status"><span class="hm-chip"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-drop"/></svg></span><span>Screen → OpenAI</span><span class="hm-date">Sat 26 Dec 9:41</span></span>
+        </div>
+
+        <div class="hero-stage">
+          <div class="mock-app hero-app" id="heroApp">
+            <div class="app-titlebar">
+              <span class="tl-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="tb-ic"><svg class="ic" aria-hidden="true"><use href="#i-chev-left"/></svg></span>
+              <span class="tb-ic"><svg class="ic" aria-hidden="true"><use href="#i-chev-right"/></svg></span>
+              <span class="tb-ic tb-dim"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span>
+              <span class="app-url"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span>inbox.example</span></span>
+              <span class="tb-right"><span class="tb-ic"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></span><span class="tb-ic"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg></span></span>
+            </div>
+            <div class="app-body" id="heroAppBody">
+              <div class="app-top">
+                <span class="app-burger"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></span>
+                <span class="app-word">Inbox</span>
+                <span class="app-search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span>Search mail</span></span>
+                <span class="app-topright"><span class="tb-ic"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg></span><span class="tb-ic"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="avatar">S</span></span>
+              </div>
+              <div class="app-main">
+                <aside class="app-side">
+                  <span class="compose"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Compose</span>
+                  <span class="nav-item is-on"><svg class="ic" aria-hidden="true"><use href="#i-inbox"/></svg>Inbox<b>2</b></span>
+                  <span class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Starred</span>
+                  <span class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Snoozed</span>
+                  <span class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Sent</span>
+                  <span class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Drafts</span>
+                </aside>
+                <section class="app-pane">
+                  <div class="pane-tools"><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg><svg class="ic" aria-hidden="true"><use href="#i-archive"/></svg><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg></div>
+                  <div class="pane-subject">Follow-up visit <span class="inbox-tag">Inbox</span></div>
+                  <div class="pane-sender"><span class="avatar">PN</span><div><b>Priya Nair</b> <span class="muted">&lt;priya@northwind.example&gt;</span><small>to me · 9:12 AM</small></div></div>
+                  <div class="pane-msg"><p>Hi Sam,</p><p>Thursday at 3:30 is open. Shall I book that for you?</p><p>Priya, Northwind Physio</p></div>
+                  <div class="pane-reply">
+                    <span class="reply-chip"><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg>Priya Nair</span>
+                    <p class="typed">Thursday at 3:30 works. See you then.<span class="caret"></span></p>
+                    <div class="reply-actions"><span class="send">Send</span><span class="ra-ic"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><span class="ra-ic"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg></span><span class="ra-ic"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></span><span class="ra-ic"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></span></div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+
+          <div class="companion-panel" id="heroPanel" aria-label="Skydrop demo panel">
+            <div class="cp-head">
+              <svg class="cp-drop" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-drop"/></svg>
+              <b>Skydrop</b>
+              <i class="cp-dot" aria-hidden="true"></i>
+              <span class="cp-status" id="cpStatus">Working</span>
+              <span class="cp-slot" aria-hidden="true"><svg class="ic"><use href="#i-command"/></svg></span>
+            </div>
+            <div class="cp-input">
+              <span class="cp-mic" aria-hidden="true"><svg class="ic"><use href="#i-mic"/></svg></span>
+              <span class="cp-ph" id="cpPrompt">Ask Skydrop to do something</span>
+              <kbd>Ctrl Space</kbd>
+            </div>
+            <div class="cp-seg" role="group" aria-label="Mode">
+              <button type="button" data-mode="dry">Dry-run</button>
+              <button type="button" class="is-on" data-mode="background" aria-pressed="true">Background</button>
+              <button type="button" data-mode="drive">Drive</button>
+            </div>
+            <p class="cp-cap" id="cpModeCap">Acts inside the chosen window, so your pointer never moves.</p>
+            <div class="cp-nowrow"><span>Now</span><span class="cp-timer" id="cpTimer">0:00</span></div>
+            <div class="cp-task">
+              <div class="cp-task-head"><b id="cpTask">Reply to Priya</b><button type="button" class="cp-stop" id="cpStop"><svg class="ic" aria-hidden="true"><use href="#i-stop"/></svg><span>Stop</span></button></div>
+              <ol class="cp-steps" id="cpSteps"></ol>
+              <div class="confirm-pop" id="confirmPop" hidden>
+                <span class="cpop-num" id="cpopNum">3</span>
+                <span class="cpop-label"><b id="cpopAction">Press Send</b><small id="cpopIn">in 3 s</small></span>
+                <button type="button" class="cpop-cancel" id="cpopCancel">Cancel</button>
+                <button type="button" class="cpop-now" id="cpopNow">Now</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="voice-pill" id="voicePill">
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="vt" id="voiceText">Reply to Priya at Northwind. Thursday at 3:30 works.</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>Made-up example: Skydrop replies to an email, finds a video, opens a recipe and fills in a booking form.</figcaption>
+    </figure>
+  </div>
+
+  <div class="hero-phone">
+    <div class="hp-copy">
+      <h1>Speak. It finishes.</h1>
+      <p>The open-source voice agent for Windows. Say it, and Skydrop finishes the work.</p>
+      <a class="btn-dark hp-btn" href="https://github.com/shreyashmane-dev/Sky-Drive/releases/latest/download/Skydrop-Windows-x64.zip" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Download for PC</span></a>
+      <p class="dl-note">Portable ZIP · Unsigned for now</p>
+    </div>
+    <figure class="hp-figure">
+      <div class="hp-window">
+        <div class="hp-safari">
+          <b>Skydrop</b>
+          <span class="hp-sf-right"><span class="hp-chip"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-drop"/></svg></span><span>Screen → OpenAI</span></span>
+        </div>
+        <div class="hp-mail">
+          <div class="hp-titlebar">
+            <span class="hp-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="hp-tbic"><svg class="ic" aria-hidden="true"><use href="#i-chev-left"/></svg></span>
+            <span class="hp-tbic"><svg class="ic" aria-hidden="true"><use href="#i-chev-right"/></svg></span>
+            <span class="hp-tbic hp-dim"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span>
+            <span class="hp-url"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span>inbox.example</span></span>
+          </div>
+          <div class="hp-gbar">
+            <span class="hp-gbic"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></span>
+            <svg class="hp-gmark" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-drop"/></svg>
+            <span class="hp-gword">Inbox</span>
+            <span class="hp-gsearch"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span>
+            <span class="hp-avatar">S</span>
+          </div>
+          <div class="hp-thread">
+            <h4>Your follow-up visit <span class="hp-tag">Inbox</span></h4>
+            <div class="hp-sender">
+              <img class="hp-sender-pic" src="assets/img/person-1.webp" alt="" width="32" height="32">
+              <div><b>Priya Nair</b><span>to me</span></div>
+            </div>
+            <div class="hp-msg">
+              <div class="hp-chiprow"><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg><span class="hp-namechip">Priya Nair</span></div>
+              <p>Thursday</p>
+              <div class="hp-actions"><span class="hp-send">Send</span></div>
+            </div>
+          </div>
+        </div>
+        <span class="ff-drop" aria-hidden="true"><span>3</span></span>
+        <div class="hp-voice">
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="hp-vt">Reply to Priya at Northwind. Thursday at 3:30 works.</span>
+        </div>
+        <div class="hp-comp">
+          <div class="hp-comp-head">
+            <svg class="hp-cdrop" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-drop"/></svg>
+            <b>Skydrop</b>
+            <i class="hp-dot" aria-hidden="true"></i>
+            <span class="hp-status">Working</span>
+            <svg class="hp-gear ic" aria-hidden="true"><use href="#i-settings"/></svg>
+          </div>
+          <div class="hp-prompt">
+            <span class="hp-mic"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span>
+            <span class="hp-ph">Ask Skydrop to do something</span>
+            <kbd>Ctrl+Space</kbd>
+          </div>
+          <div class="hp-seg"><span>Dry-run</span><span class="is-on">Background</span><span>Drive</span></div>
+          <p class="hp-cap">Acts inside the chosen window. Your pointer never moves.</p>
+          <p class="hp-now">Now</p>
+          <div class="hp-log">
+            <div class="hp-log-head">
+              <b>Reply to Priya</b>
+              <span class="hp-timer">0:06</span>
+              <span class="hp-stop"><i></i><span>Stop</span></span>
+            </div>
+            <ol class="hp-steps">
+              <li class="done"><span class="hp-st-ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Heard “reply to Priya”</span><span class="hp-tm">0.9 s</span></li>
+              <li class="done"><span class="hp-st-ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Opened the email</span><span class="hp-tm">0.6 s</span></li>
+              <li class="done"><span class="hp-st-ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Clicked Reply</span><span class="hp-tm">0.4 s</span></li>
+              <li class="active"><span class="hp-st-ic"></span><span>Typed the reply</span></li>
+              <li class="pending"><span class="hp-st-ic"></span><span>Press Send</span><span class="hp-tm hp-in">in 1 s</span></li>
+              <li class="pending"><span class="hp-st-ic"></span><span>Checked it was sent</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <figcaption>Made-up example: Skydrop replies to an email, finds a video, opens a recipe and fills in a booking form.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="frame">
+  <section class="trust" data-section="S04" id="models" aria-labelledby="trust-title">
+    <span class="corner corner-tl" aria-hidden="true"></span><span class="corner corner-tr" aria-hidden="true"></span>
+    <div class="trust-in">
+      <h2 id="trust-title">Bring the plan or model you already trust</h2>
+      <ul class="trust-row" aria-label="Supported model providers">
+        <li><svg class="tm tm-1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l7 4v8l-7 4-7-4v-8l7-4Z" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="10.8" r="2.5" fill="#fff"/></svg>OpenAI</li>
+        <li><svg class="tm tm-2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L11 6h2.2l5 12h-2.4l-1-2.7H9.5L8.5 18H6Zm4.1-4.7h4l-2-5.2-2 5.2Z" fill="#fff"/></svg>Anthropic</li>
+        <li><svg class="tm tm-3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6c.9 5.2 3.8 8.1 9 9-5.2.9-8.1 3.8-9 9-.9-5.2-3.8-8.1-9-9 5.2-.9 8.1-3.8 9-9Z" fill="#fff"/></svg>Gemini</li>
+        <li><svg class="tm tm-4" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5l7 7 7-7M12 3v9" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>OpenRouter</li>
+        <li><svg class="tm tm-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2c3.6 0 5.8 2.9 5.8 6.7 0 4-2.6 6.6-5.8 6.6s-5.8-2.6-5.8-6.6c0-3.8 2.2-6.7 5.8-6.7Z" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="9.9" cy="11" r="1.2" fill="#fff"/><circle cx="14.1" cy="11" r="1.2" fill="#fff"/></svg>Ollama</li>
+        <li><svg class="tm tm-6" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12M6 12h9M6 16h12" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/></svg>LM Studio</li>
+        <li><svg class="tm tm-7" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6l7.5 12 7.5-12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="17.6" r="1.5" fill="#fff"/></svg>vLLM</li>
+      </ul>
+    </div>
+  </section>
+  <section class="how" data-section="S05" id="how" aria-labelledby="how-title">
+    <div class="how-panel">
+      <div class="sec-head">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">From your voice to finished work</h2>
+        <p class="lead">Talk naturally. Skydrop watches the screen, acts inside your apps, and pauses for your OK before anything you can't undo.</p>
+        <a class="btn-dark btn-lg" href="https://github.com/shreyashmane-dev/Sky-Drive" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg><span>View it on GitHub</span></a>
+      </div>
+
+      <div class="how-cards" id="howCards">
+        <article class="how-card is-active" data-card="0">
+          <h3><button type="button" aria-expanded="true">Speak</button></h3>
+          <p class="how-desc">Hold Ctrl+Space and say what you need. Or type it in the popover.</p>
+          <ul class="how-steps">
+            <li><span class="st st-1"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span><span>Hold Ctrl+Space</span></li>
+            <li><span class="st st-2"><svg class="ic" aria-hidden="true"><use href="#i-keyboard"/></svg></span><span>Say what you need</span></li>
+            <li><span class="st st-3"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span><span>It starts when your sentence is complete</span></li>
+          </ul>
+          <div class="how-art art-1" aria-hidden="true">
+                <svg class="how-art-svg" viewBox="0 0 420 230" preserveAspectRatio="xMidYMax slice" focusable="false">
+                  <defs>
+                    <linearGradient id="haBg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7db1ff"/><stop offset=".55" stop-color="#a9c2ff"/><stop offset="1" stop-color="#ffc9b0"/></linearGradient>
+                    <linearGradient id="haDrop1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8af1ff"/><stop offset=".55" stop-color="#6c8dff"/><stop offset="1" stop-color="#9d7bff"/></linearGradient>
+                  </defs>
+                  <rect width="420" height="230" fill="url(#haBg1)"/>
+                  <circle cx="286" cy="46" r="112" fill="#fff" opacity=".2"/>
+                  <circle cx="286" cy="58" r="62" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.6" stroke-dasharray="3 8"/>
+                  <circle cx="286" cy="58" r="40" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/>
+                  <g transform="translate(246 8)">
+                    <path d="M40 6c11 22 34 36 34 62a34 34 0 0 1-68 0c0-26 23-40 34-62Z" fill="url(#haDrop1)"/>
+                    <path d="M23 72c2 12 10 20 22 21" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="96" cy="86" r="5" fill="#fff" fill-opacity=".85"/>
+                    <circle cx="-14" cy="28" r="4" fill="#fff" fill-opacity=".8"/>
+                    <circle cx="54" cy="142" r="7" fill="#fff" fill-opacity=".55"/>
+                  </g>
+                  <rect x="34" y="150" width="262" height="56" rx="18" fill="#fff" opacity=".96"/>
+                  <rect x="34" y="150" width="262" height="56" rx="18" fill="none" stroke="#fff" stroke-opacity=".8"/>
+                  <circle cx="66" cy="178" r="17" fill="#eef7ff" stroke="#0b8ee6" stroke-opacity=".55" stroke-width="1.5"/>
+                  <g stroke="#0b8ee6" stroke-width="1.9" stroke-linecap="round" fill="none">
+                    <rect x="61" y="168" width="10" height="15" rx="5"/>
+                    <path d="M58 178c0 5 3 8 8 8s8-3 8-8M66 186v4"/>
+                  </g>
+                  <g fill="#e0664a">
+                    <rect x="94" y="173" width="3" height="10" rx="1.5"/><rect x="101" y="166" width="3" height="24" rx="1.5"/><rect x="108" y="170" width="3" height="16" rx="1.5"/><rect x="115" y="164" width="3" height="28" rx="1.5"/><rect x="122" y="172" width="3" height="12" rx="1.5"/><rect x="129" y="168" width="3" height="20" rx="1.5"/>
+                  </g>
+                  <rect x="148" y="170" width="120" height="7" rx="3.5" fill="#0a1a33" opacity=".78"/>
+                  <rect x="148" y="183" width="76" height="7" rx="3.5" fill="#0a1a33" opacity=".22"/>
+                  <rect x="276" y="164" width="58" height="28" rx="8" fill="#f2f4f8" stroke="#dfe4ec"/>
+                  <rect x="284" y="175" width="42" height="4" rx="2" fill="#0a1a33" opacity=".35"/>
+                </svg>
+              </div>
+            </article>
+
+        <article class="how-card" data-card="1">
+          <h3><button type="button" aria-expanded="false">It sees</button></h3>
+          <p class="how-desc">Fresh snapshots of your screen go to the model you chose, and only when something changes.</p>
+          <ul class="how-steps">
+            <li><span class="st st-1"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span><span>Streams your screen while working</span></li>
+            <li><span class="st st-2"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg></span><span>Uploads only what changed</span></li>
+            <li><span class="st st-3"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span><span>Straight to your chosen model</span></li>
+          </ul>
+          <div class="how-art art-2" aria-hidden="true">
+                <div class="mini-see">
+                  <div class="ms-top">
+                    <span class="ms-chip"><svg viewBox="0 0 64 64"><use href="#i-drop"/></svg></span>
+                    <span class="ms-title">Screen → OpenAI</span>
+                    <time>9:41</time>
+                  </div>
+                  <div class="ms-row">
+                    <span class="ms-thumb"><i></i><i class="on"></i><i></i></span>
+                    <div class="ms-mid"><b>Typed into search box</b><span class="ms-tm">09:41:06.12</span></div>
+                    <span class="ms-pill ms-sent">Sent</span>
+                  </div>
+                  <div class="ms-row ms-dim">
+                    <span class="ms-thumb"><i></i><i></i><i></i></span>
+                    <div class="ms-mid"><b>Frame unchanged</b><span class="ms-tm">09:41:06.61</span></div>
+                    <span class="ms-pill ms-skip">Skipped</span>
+                  </div>
+                </div>
+                <svg class="how-art-svg" viewBox="0 0 420 230" preserveAspectRatio="xMidYMax slice" focusable="false">
+                  <defs>
+                    <linearGradient id="haBg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef2ff"/><stop offset=".55" stop-color="#dfe6fd"/><stop offset="1" stop-color="#ffe0cf"/></linearGradient>
+                    <linearGradient id="haShot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfd3ff"/><stop offset="1" stop-color="#e4c9ff"/></linearGradient>
+                  </defs>
+                  <rect width="420" height="230" fill="url(#haBg2)"/>
+                  <circle cx="70" cy="210" r="120" fill="#fff" opacity=".45"/>
+                  <circle cx="360" cy="220" r="130" fill="#ffd2bc" opacity=".55"/>
+                  <g transform="rotate(-6 150 130)">
+                    <rect x="52" y="62" width="176" height="124" rx="16" fill="#fff" opacity=".72"/>
+                    <rect x="64" y="74" width="152" height="60" rx="10" fill="#d7e0f8"/>
+                    <rect x="64" y="142" width="100" height="8" rx="4" fill="#0a1a33" opacity=".28"/>
+                    <rect x="64" y="157" width="66" height="8" rx="4" fill="#0a1a33" opacity=".15"/>
+                  </g>
+                  <g transform="rotate(4 268 128)">
+                    <rect x="176" y="46" width="196" height="136" rx="18" fill="#fff"/>
+                    <rect x="188" y="58" width="172" height="72" rx="12" fill="url(#haShot)"/>
+                    <circle cx="226" cy="94" r="18" fill="#fff" opacity=".7"/>
+                    <path d="M266 112l22-24 16 16 12-12 22 24v14h-72v-18Z" fill="#6c8dff" opacity=".55"/>
+                    <g fill="none" stroke="#5b6df0" stroke-width="2.4" stroke-linecap="round">
+                      <path d="M196 66v10M196 66h10"/><path d="M352 66h-10M352 66v10"/><path d="M196 122v-10M196 122h10"/><path d="M352 122h-10M352 122v-10"/>
+                    </g>
+                    <rect x="188" y="142" width="118" height="8" rx="4" fill="#0a1a33" opacity=".5"/>
+                    <rect x="188" y="157" width="76" height="8" rx="4" fill="#0a1a33" opacity=".18"/>
+                    <rect x="318" y="146" width="42" height="20" rx="10" fill="#d9f2e6"/>
+                    <path d="M331 156l4 4 8-9" fill="none" stroke="#0b8f68" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                  <g fill="none" stroke="#5b6df0" stroke-width="1.8" stroke-dasharray="3 7" stroke-linecap="round">
+                    <path d="M104 40c40-16 104-12 150 6"/>
+                  </g>
+                  <circle cx="104" cy="40" r="5" fill="#5b6df0"/>
+                  <circle cx="356" cy="206" r="22" fill="#fff" opacity=".85"/>
+                  <path d="M345 206h22M356 195v22" stroke="#0b8ee6" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </article>
+
+        <article class="how-card" data-card="2">
+          <h3><button type="button" aria-expanded="false">It acts</button></h3>
+          <p class="how-desc">The model writes one command at a time and runs each at once.</p>
+          <ul class="how-steps">
+            <li><span class="st st-1"><svg class="ic" aria-hidden="true"><use href="#i-cursor"/></svg></span><span>Clicks, typing, scrolling, keys</span></li>
+            <li><span class="st st-2"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span><span>The first click runs while the plan is still forming</span></li>
+            <li><span class="st st-3"><svg class="ic" aria-hidden="true"><use href="#i-terminal"/></svg></span><span>Each action lands in the log</span></li>
+          </ul>
+          <div class="how-art art-3" aria-hidden="true">
+                <svg class="how-art-svg" viewBox="0 0 420 230" preserveAspectRatio="xMidYMax slice" focusable="false">
+                  <defs>
+                    <linearGradient id="haBg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6d6"/><stop offset=".5" stop-color="#f6d9e6"/><stop offset="1" stop-color="#dfe4ff"/></linearGradient>
+                    <linearGradient id="haBar3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b8ee6"/><stop offset=".55" stop-color="#5b6df0"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+                  </defs>
+                  <rect width="420" height="230" fill="url(#haBg3)"/>
+                  <circle cx="50" cy="30" r="120" fill="#fff" opacity=".4"/>
+                  <circle cx="390" cy="220" r="130" fill="#c9d4ff" opacity=".5"/>
+                  <rect x="44" y="34" width="236" height="164" rx="18" fill="#fff" opacity=".96"/>
+                  <rect x="44" y="34" width="236" height="34" rx="18" fill="#f2f4f8"/>
+                  <circle cx="64" cy="51" r="4" fill="#ff5f57"/><circle cx="76" cy="51" r="4" fill="#febc2e"/><circle cx="88" cy="51" r="4" fill="#28c840"/>
+                  <rect x="62" y="86" width="112" height="9" rx="4.5" fill="#0a1a33" opacity=".62"/>
+                  <rect x="62" y="112" width="186" height="9" rx="4.5" fill="#0a1a33" opacity=".16"/>
+                  <rect x="62" y="132" width="150" height="9" rx="4.5" fill="#0a1a33" opacity=".16"/>
+                  <rect x="62" y="160" width="86" height="22" rx="11" fill="url(#haBar3)"/>
+                  <rect x="156" y="160" width="66" height="22" rx="11" fill="#eef1f6"/>
+                  <g transform="translate(266 128)">
+                    <circle cx="28" cy="34" r="30" fill="none" stroke="#5b6df0" stroke-opacity=".28" stroke-width="3"/>
+                    <circle cx="28" cy="34" r="18" fill="none" stroke="#5b6df0" stroke-opacity=".5" stroke-width="2.4"/>
+                    <circle cx="28" cy="34" r="7" fill="#5b6df0"/>
+                    <path d="M28 34l24 26 9-9 12 26-26-12 9-9-24-24Z" fill="#0a1a33" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+                  </g>
+                  <g transform="translate(292 36)">
+                    <rect width="98" height="62" rx="14" fill="#fff" opacity=".95"/>
+                    <circle cx="20" cy="20" r="8" fill="#e8eeff"/>
+                    <path d="M16 20l4 4 7-8" fill="none" stroke="#5b6df0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="36" y="14" width="46" height="7" rx="3.5" fill="#0a1a33" opacity=".55"/>
+                    <rect x="14" y="38" width="68" height="7" rx="3.5" fill="#0a1a33" opacity=".16"/>
+                  </g>
+                  <g fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 7">
+                    <path d="M282 74c-22 6-40 18-52 34"/>
+                  </g>
+                </svg>
+              </div>
+            </article>
+
+        <article class="how-card" data-card="3">
+          <h3><button type="button" aria-expanded="false">You stay in charge</button></h3>
+          <p class="how-desc">Before a send, delete, payment or password it stops to ask you.</p>
+          <ul class="how-steps">
+            <li><span class="st st-1"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><span>A short timer with Now and Cancel</span></li>
+            <li><span class="st st-2"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span><span>Pressing Esc twice halts everything</span></li>
+            <li><span class="st st-3"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></span><span>Touch the mouse and Drive mode yields</span></li>
+          </ul>
+          <div class="how-art art-4" aria-hidden="true">
+                <svg class="how-art-svg" viewBox="0 0 420 230" preserveAspectRatio="xMidYMax slice" focusable="false">
+                  <defs>
+                    <linearGradient id="haBg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6ecff"/><stop offset=".55" stop-color="#f3e3ef"/><stop offset="1" stop-color="#ffe2d2"/></linearGradient>
+                    <linearGradient id="haShield4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b8ee6"/><stop offset=".55" stop-color="#5b6df0"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+                  </defs>
+                  <rect width="420" height="230" fill="url(#haBg4)"/>
+                  <circle cx="360" cy="40" r="120" fill="#fff" opacity=".4"/>
+                  <circle cx="60" cy="220" r="130" fill="#cfd9ff" opacity=".5"/>
+                  <g transform="translate(62 38)">
+                    <rect width="184" height="164" rx="26" fill="#fff" opacity=".68"/>
+                    <circle cx="92" cy="60" r="30" fill="none" stroke="#0a1a33" stroke-opacity=".1" stroke-width="8"/>
+                    <circle cx="92" cy="60" r="30" fill="none" stroke="#c98214" stroke-width="8" stroke-linecap="round" stroke-dasharray="132 190" transform="rotate(-90 92 60)"/>
+                    <path d="M86 44l12 0v22l-6 6-6-6V44Z" fill="#c98214"/>
+                    <rect x="76" y="40" width="32" height="7" rx="3.5" fill="#c98214"/>
+                    <path d="M92 56v12M92 74v2" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+                    <rect x="44" y="112" width="64" height="26" rx="13" fill="#eef1f6"/>
+                    <rect x="116" y="112" width="52" height="26" rx="13" fill="#c98214"/>
+                    <rect x="56" y="123" width="40" height="4" rx="2" fill="#0a1a33" opacity=".45"/>
+                    <rect x="128" y="123" width="28" height="4" rx="2" fill="#fff" opacity=".95"/>
+                  </g>
+                  <g transform="translate(262 40)">
+                    <rect width="118" height="156" rx="24" fill="#fff" opacity=".96"/>
+                    <path d="M59 26l32 12v30c0 24-14 42-32 50-18-8-32-26-32-50V38l32-12Z" fill="url(#haShield4)"/>
+                    <path d="M44 72l11 11 20-22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="26" y="120" width="66" height="8" rx="4" fill="#0a1a33" opacity=".45"/>
+                    <rect x="38" y="135" width="42" height="7" rx="3.5" fill="#0a1a33" opacity=".16"/>
+                  </g>
+                  <g fill="#fff">
+                    <circle cx="30" cy="96" r="6" opacity=".8"/><circle cx="398" cy="118" r="7" opacity=".7"/><circle cx="246" cy="18" r="4" opacity=".8"/>
+                  </g>
+                </svg>
+              </div>
+            </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="comp" data-section="S06" id="companion" aria-labelledby="comp-title">
+    <div class="sec-head">
+      <p class="eyebrow">The companion</p>
+      <h2 id="comp-title">A companion that shows its work</h2>
+      <p class="lead">The Skydrop drop is your on-screen companion. It glides to the exact spot where it is about to act, and its shape and colour tell you what is happening at a glance.</p>
+    </div>
+    <div class="comp-grid">
+      <div class="comp-stage" id="compStage" data-state="idle" role="img" aria-label="Skydrop companion in the Idle state: Hovers by cursor">
+        <div class="cs-orbit" aria-hidden="true"></div>
+        <div class="cs-drop-wrap" aria-hidden="true">
+          <span class="ripple rp1"></span><span class="ripple rp2"></span><span class="ripple rp3"></span>
+          <div class="cs-drop">
+            <svg viewBox="0 0 200 200" class="drop-svg">
+              <defs>
+                <radialGradient id="dropBody" cx="38%" cy="34%" r="78%"><stop offset="0" stop-color="#a4f4ff"/><stop offset=".42" stop-color="#6c9bff"/><stop offset="1" stop-color="#7b5cf0"/></radialGradient>
+                <linearGradient id="dropShimmer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".75"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+                <clipPath id="dropClip"><path d="M100 16c14 37 55 59 55 101a55 55 0 0 1-110 0c0-42 41-64 55-101Z"/></clipPath>
+              </defs>
+              <path class="drop-body" d="M100 16c14 37 55 59 55 101a55 55 0 0 1-110 0c0-42 41-64 55-101Z" fill="url(#dropBody)"/>
+              <g clip-path="url(#dropClip)"><rect class="drop-shimmer" x="10" y="10" width="180" height="180" fill="url(#dropShimmer)"/></g>
+              <ellipse cx="80" cy="88" rx="13" ry="24" fill="#fff" opacity=".28" transform="rotate(-36 80 88)"/>
+              <path d="M70 116c3 20 18 34 38 36" fill="none" stroke="#fff" stroke-opacity=".78" stroke-width="7" stroke-linecap="round"/>
+            </svg>
+            <span class="cs-check"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <span class="cs-bang"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span>
+          </div>
+          <span class="cs-target"><i></i><i></i></span>
+        </div>
+        <div class="cs-glow" aria-hidden="true"></div>
+        <p class="cs-pill"><i aria-hidden="true"></i><span><b id="compName">Idle</b> <span id="compSub">Hovers by cursor</span></span></p>
+      </div>
+
+      <div class="comp-list" role="group" aria-label="Companion states">
+        <button type="button" class="dl-btn is-on" data-state="idle" aria-pressed="true"><span class="dl-tile dl-idle"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5.5c4.4 10 13 15.6 13 24.2a13 13 0 0 1-26 0c0-8.6 8.6-14.2 13-24.2Z" fill="currentColor"/><circle cx="24" cy="31" r="3.6" fill="#fff" opacity=".9"/></svg></span><span class="dl-text"><b>Idle</b><span>Hovers by cursor</span></span></button>
+        <button type="button" class="dl-btn" data-state="listening" aria-pressed="false"><span class="dl-tile dl-listening"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5.5c4.4 10 13 15.6 13 24.2a13 13 0 0 1-26 0c0-8.6 8.6-14.2 13-24.2Z" fill="currentColor"/><circle cx="24" cy="31" r="3.6" fill="#fff" opacity=".9"/></svg></span><span class="dl-text"><b>Listening</b><span>Ripples follow your voice</span></span></button>
+        <button type="button" class="dl-btn" data-state="thinking" aria-pressed="false"><span class="dl-tile dl-thinking"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5.5c4.4 10 13 15.6 13 24.2a13 13 0 0 1-26 0c0-8.6 8.6-14.2 13-24.2Z" fill="currentColor"/><circle cx="24" cy="31" r="3.6" fill="#fff" opacity=".9"/></svg></span><span class="dl-text"><b>Thinking</b><span>Gleams as it plans</span></span></button>
+        <button type="button" class="dl-btn" data-state="working" aria-pressed="false"><span class="dl-tile dl-working"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5.5c4.4 10 13 15.6 13 24.2a13 13 0 0 1-26 0c0-8.6 8.6-14.2 13-24.2Z" fill="currentColor"/><circle cx="24" cy="31" r="3.6" fill="#fff" opacity=".9"/></svg></span><span class="dl-text"><b>Working</b><span>Glides to the target and acts</span></span></button>
+        <button type="button" class="dl-btn" data-state="paused" aria-pressed="false"><span class="dl-tile dl-paused"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5.5c4.4 10 13 15.6 13 24.2a13 13 0 0 1-26 0c0-8.6 8.6-14.2 13-24.2Z" fill="currentColor"/><rect x="20" y="26" width="3" height="9" rx="1.4" fill="#fff"/><rect x="25.2" y="26" width="3" height="9" rx="1.4" fill="#fff"/></svg></span><span class="dl-text"><b>Paused</b><span>Amber and still. You have control</span></span></button>
+        <button type="button" class="dl-btn" data-state="error" aria-pressed="false"><span class="dl-tile dl-error"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5.5c4.4 10 13 15.6 13 24.2a13 13 0 0 1-26 0c0-8.6 8.6-14.2 13-24.2Z" fill="currentColor"/><path d="M24 24.5v8M24 36.2v.2" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></span><span class="dl-text"><b>Error</b><span>One shake and a plain message</span></span></button>
+        <button type="button" class="dl-btn" data-state="done" aria-pressed="false"><span class="dl-tile dl-done"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5.5c4.4 10 13 15.6 13 24.2a13 13 0 0 1-26 0c0-8.6 8.6-14.2 13-24.2Z" fill="currentColor"/><path d="m18 30.5 4.4 4.4 8.3-9.2" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dl-text"><b>Done</b><span>Landed and verified</span></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="uc" data-section="S07" id="use-cases" aria-labelledby="uc-title">
+      <div class="sec-head">
+        <p class="eyebrow">Use cases</p>
+        <h2 id="uc-title">Everyday tasks you can hand off</h2>
+        <p class="lead">Real work in the apps already on your PC. Every name and example on this page is made up.</p>
+      </div>
+      <div class="uc-grid">
+        <ol class="uc-list" id="ucList">
+          <li class="is-open">
+            <button type="button" aria-expanded="true" data-uc="0"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Reply to email</span></button>
+            <div class="uc-body"><p>Say who to answer and what to say. It drafts the reply and asks before sending.</p></div>
+          </li>
+          <li>
+            <button type="button" aria-expanded="false" data-uc="1"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg><span>Find a video or guide</span></button>
+            <div class="uc-body"><p>Describe what you want to watch. It searches and opens the right result.</p></div>
+          </li>
+          <li>
+            <button type="button" aria-expanded="false" data-uc="2"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span>Book an appointment</span></button>
+            <div class="uc-body"><p>Pick a day and time. It fills in the booking form and leaves the final step to you.</p></div>
+          </li>
+          <li>
+            <button type="button" aria-expanded="false" data-uc="3"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Add a calendar event</span></button>
+            <div class="uc-body"><p>Give the day and time. It opens Calendar and creates the entry.</p></div>
+          </li>
+          <li>
+            <button type="button" aria-expanded="false" data-uc="4"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span>Sort files into folders</span></button>
+            <div class="uc-body"><p>Say where things belong. It selects and moves them in File Explorer.</p></div>
+          </li>
+          <li>
+            <button type="button" aria-expanded="false" data-uc="5"><svg class="ic" aria-hidden="true"><use href="#i-cursor"/></svg><span>Learn where a setting lives</span></button>
+            <div class="uc-body"><p>In Guide mode it points to the control and explains it aloud. It never clicks.</p></div>
+          </li>
+          <li>
+            <button type="button" aria-expanded="false" data-uc="6"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg><span>Send a message to someone</span></button>
+            <div class="uc-body"><p>Dictate the note. It types it in Messages and waits for your OK before sending.</p></div>
+          </li>
+        </ol>
+
+        <div class="uc-panel" id="ucPanel">
+          <div class="uc-stage" id="ucStage">
+            <svg class="uc-bg" viewBox="0 0 666 523" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="ucBgA" x1="0" y1="0" x2=".65" y2="1"><stop offset="0" stop-color="#9dbdee"/><stop offset=".6" stop-color="#c9d3ea"/><stop offset="1" stop-color="#eef2fa"/></linearGradient>
+                <radialGradient id="ucBgB" cx="1" cy="1" r=".7"><stop offset="0" stop-color="#f6c9a8" stop-opacity=".75"/><stop offset=".7" stop-color="#f6c9a8" stop-opacity="0"/></radialGradient>
+              </defs>
+              <rect width="666" height="523" fill="url(#ucBgA)"/>
+              <rect width="666" height="523" fill="url(#ucBgB)"/>
+            </svg>
+            <div class="uc-toast" id="ucToast"><span class="uc-toast-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#i-drop"/></svg></span><b id="ucChipTop">Reply to Maya: Sunday works, see you at 6.</b></div>
+            <div class="uc-win-wrap" id="ucWinWrap">
+              <div class="uc-window gm-window" id="ucWindow">
+                <div class="gm-chrome">
+                  <span class="gm-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="gm-nav" aria-hidden="true"><svg class="ic"><use href="#i-chev-left"/></svg><svg class="ic"><use href="#i-chev-right"/></svg><svg class="ic"><use href="#i-refresh"/></svg></span>
+                  <span class="gm-url"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span>mail.google.com</span></span>
+                  <span class="gm-tools" aria-hidden="true"><svg class="ic"><use href="#i-download"/></svg><svg class="ic"><use href="#i-plus"/></svg><svg class="ic"><use href="#i-more"/></svg></span>
+                </div>
+                <div class="gm-app">
+                  <div class="gm-top">
+                    <span class="gm-burger" aria-hidden="true"><svg class="ic"><use href="#i-menu"/></svg></span>
+                    <svg class="gm-m" viewBox="0 0 24 18" aria-hidden="true"><path d="M2 16V4.4l10 7.4 10-7.4V16h-3.6V9.4L12 14 5.6 9.4V16H2Z" fill="#ea4335"/><path d="M2 4.4L12 11.8 22 4.4V2L12 9 2 2v2.4Z" fill="#4285f4"/><path d="M2 4.4V2l10 7.4L22 2v2.4L12 11.8 2 4.4Z" fill="#34a853" opacity=".0"/></svg>
+                    <span class="gm-name">Gmail</span>
+                    <span class="gm-search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span>Search mail</span></span>
+                    <span class="gm-top-r" aria-hidden="true"><svg class="ic"><use href="#i-help"/></svg><svg class="ic"><use href="#i-settings"/></svg></span>
+                    <span class="gm-av">S</span>
+                  </div>
+                  <div class="gm-body">
+                    <aside class="gm-side">
+                      <span class="gm-compose"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Compose</span>
+                      <span class="gm-nav-item is-on"><svg class="ic" aria-hidden="true"><use href="#i-inbox"/></svg><span>Inbox</span><b>2</b></span>
+                      <span class="gm-nav-item"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span>Starred</span></span>
+                      <span class="gm-nav-item"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Snoozed</span></span>
+                      <span class="gm-nav-item"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg><span>Sent</span></span>
+                      <span class="gm-nav-item"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span>Drafts</span></span>
+                    </aside>
+                    <section class="gm-main">
+                      <div class="gm-tabs">
+                        <span class="is-on"><svg class="ic" aria-hidden="true"><use href="#i-inbox"/></svg>Primary</span>
+                        <span><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>Promotions</span>
+                        <span><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Social</span>
+                      </div>
+                      <div class="gm-row">
+                        <img src="assets/img/person-1.webp" alt="" width="24" height="24">
+                        <span class="gm-from">Eli Turner</span>
+                        <span class="gm-subj"><b>Saturday?</b> - Are we still set for</span>
+                        <time>10:24 AM</time>
+                      </div>
+                      <div class="gm-row">
+                        <img src="assets/img/person-2.webp" alt="" width="24" height="24">
+                        <span class="gm-from">Mei Lin</span>
+                        <span class="gm-subj"><b>Book swap</b> - Next month we meet</span>
+                        <time>9:51 AM</time>
+                      </div>
+                      <div class="gm-row is-hi is-read">
+                        <img src="assets/img/person-3.webp" alt="" width="24" height="24">
+                        <span class="gm-from">Maya Okafor</span>
+                        <span class="gm-subj">Follow-up visit - We have two options</span>
+                        <time>9:12 AM</time>
+                      </div>
+                      <div class="gm-row is-read">
+                        <img src="assets/img/person-4.webp" alt="" width="24" height="24">
+                        <span class="gm-from">Ana Carter</span>
+                        <span class="gm-subj">Sunday lunch - Bring the green bowl.</span>
+                        <time>8:40 AM</time>
+                      </div>
+                      <div class="gm-row is-read">
+                        <span class="gm-av-sm">L</span>
+                        <span class="gm-from">City Library</span>
+                        <span class="gm-subj">Your book is waiting - Collect it within 7 days.</span>
+                        <time>Mon</time>
+                      </div>
+                      <div class="gm-row is-read">
+                        <img src="assets/img/person-5.webp" alt="" width="24" height="24">
+                        <span class="gm-from">Kofi Mensah</span>
+                        <span class="gm-subj">Game night - We need one more player now team.</span>
+                        <time>Sat</time>
+                      </div>
+                      <div class="gm-confirm" aria-hidden="true"><span class="gm-num">3</span><b>Press Send</b><small>in 3 s</small><em>Cancel</em><em class="is-now">Now</em></div>
+                      <span class="gm-cursor" aria-hidden="true"></span>
+                      <span class="gm-ring" aria-hidden="true"></span>
+                    </section>
+                  </div>
+                </div>
+                <div class="uc-alt" id="ucScene" hidden></div>
+              </div>
+            </div>
+            <div class="uc-bot" id="ucPillBottom"><img class="uc-drop" src="assets/favicon.svg" alt=""><b id="ucChipBot">Listening</b><span class="uc-count" id="ucCount">1 of 6</span></div>
+          </div>
+        </div>
+      </div>
+      </section>
+</div>
+<div class="frame">
+  <section class="acc" data-section="S08" id="accessibility" aria-labelledby="acc-title">
+    <div class="acc-head">
+      <p class="eyebrow">WHO IT'S FOR</p>
+      <h2 id="acc-title">A PC you can drive with your voice</h2>
+      <p class="lead">A mouse and keyboard are not the only way into a computer. Skydrop lets you tell Windows what to do and watch it happen, so you decide what gets done and when.</p>
+    </div>
+
+    <div class="acc-stage" id="accStage" role="region" aria-roledescription="carousel" aria-label="Ways people use Skydrop">
+      <span class="acc-bridge b1" aria-hidden="true"></span>
+      <span class="acc-bridge b2" aria-hidden="true"></span>
+      <span class="acc-bridge b3" aria-hidden="true"></span>
+      <span class="acc-bridge b4" aria-hidden="true"></span>
+
+      <article class="acc-card is-active" data-i="0" aria-label="Scenario 1 of 6">
+        <div class="acc-text">
+          <h3>Reply to email without typing</h3>
+          <p class="acc-body">For limited hand mobility, chronic pain or a spinal cord injury. Say who to answer and what to say; Skydrop opens the message, types it and waits for your OK before sending.</p>
+          <p class="acc-quote">“Say it once. Skydrop handles the clicking.”</p>
+          <ul class="acc-tags"><li>Voice input</li><li>Confirms before sending</li><li>Background mode</li></ul>
+        </div>
+        <div class="acc-img"><img src="assets/img/person-1.webp" alt="A person typing on a laptop at a desk" width="720" height="960" loading="lazy"></div>
+      </article>
+
+      <article class="acc-card" data-i="1" aria-label="Scenario 2 of 6">
+        <div class="acc-text">
+          <h3>Browse with your voice</h3>
+          <p class="acc-body">For limb loss or limb difference. “Move down”, “switch tabs” and “open Edge” run instantly, with no model and no key. For bigger jobs, describe the task and Skydrop does the clicks.</p>
+          <p class="acc-quote">“Just say ‘switch tabs’. It happens at once.”</p>
+          <ul class="acc-tags"><li>Instant commands</li><li>Voice input</li></ul>
+        </div>
+        <div class="acc-img"><img src="assets/img/person-2.webp" alt="A person standing in a bright room" width="720" height="960" loading="lazy"></div>
+      </article>
+
+      <article class="acc-card" data-i="2" aria-label="Scenario 3 of 6">
+        <div class="acc-text">
+          <h3>Book appointments out loud</h3>
+          <p class="acc-body">Ask for the slot you want. Skydrop opens the booking page or Calendar, picks the day and time and fills in your details. Turn on Speak replies and every answer is read aloud.</p>
+          <p class="acc-quote">“Name a day and a time. Hear it confirmed.”</p>
+          <ul class="acc-tags"><li>Voice input</li><li>Spoken replies</li></ul>
+        </div>
+        <div class="acc-img"><img src="assets/img/person-3.webp" alt="A person seated by a window looking at the camera" width="720" height="960" loading="lazy"></div>
+      </article>
+
+      <article class="acc-card" data-i="3" aria-label="Scenario 4 of 6">
+        <div class="acc-text">
+          <h3>Fill in forms when typing hurts</h3>
+          <p class="acc-body">When typing is painful or your hands don't work, say what goes in each field. Skydrop clicks the field and types it in. Try Dry-run first to see every step with no clicks.</p>
+          <p class="acc-quote">“You give the details. Skydrop types them in.”</p>
+          <ul class="acc-tags"><li>Voice input</li><li>Dry-run</li></ul>
+        </div>
+        <div class="acc-img"><img src="assets/img/person-4.webp" alt="Hands typing on a laptop beside a cup of coffee" width="720" height="960" loading="lazy"></div>
+      </article>
+
+      <article class="acc-card" data-i="4" aria-label="Scenario 5 of 6">
+        <div class="acc-text">
+          <h3>Steer with a head tracker</h3>
+          <p class="acc-body">Move the pointer with your head and let Skydrop do the clicking. Set pointer tolerance to Assistive, and small drift no longer counts as taking over. A deliberate move or click still does.</p>
+          <p class="acc-quote">“Aim the cursor with your head. Then just speak.”</p>
+          <ul class="acc-tags"><li>Assistive pointer</li><li>Voice input</li></ul>
+        </div>
+        <div class="acc-img"><img src="assets/img/person-5.webp" alt="An older person in glasses seated by a window" width="720" height="960" loading="lazy"></div>
+      </article>
+
+      <article class="acc-card" data-i="5" aria-label="Scenario 6 of 6">
+        <div class="acc-text">
+          <h3>Speak without pressing a shortcut</h3>
+          <p class="acc-body">Continuous listening keeps the microphone open between sentences, so you can speak naturally without reaching for Ctrl+Space each time. Pressing Esc twice halts everything.</p>
+          <p class="acc-quote">“Just talk. Skydrop keeps listening.”</p>
+          <ul class="acc-tags"><li>Continuous listening</li><li>Spoken replies</li></ul>
+        </div>
+        <div class="acc-img"><img src="assets/img/person-6.webp" alt="A person in a white shirt standing outdoors" width="720" height="960" loading="lazy"></div>
+      </article>
+    </div>
+
+    <div class="acc-dots" role="tablist" aria-label="Scenarios">
+      <button type="button" class="acc-dot is-on" role="tab" aria-selected="true" aria-label="Scenario 1" data-i="0"><i></i></button>
+      <button type="button" class="acc-dot" role="tab" aria-selected="false" aria-label="Scenario 2" data-i="1"><i></i></button>
+      <button type="button" class="acc-dot" role="tab" aria-selected="false" aria-label="Scenario 3" data-i="2"><i></i></button>
+      <button type="button" class="acc-dot" role="tab" aria-selected="false" aria-label="Scenario 4" data-i="3"><i></i></button>
+      <button type="button" class="acc-dot" role="tab" aria-selected="false" aria-label="Scenario 5" data-i="4"><i></i></button>
+      <button type="button" class="acc-dot" role="tab" aria-selected="false" aria-label="Scenario 6" data-i="5"><i></i></button>
+    </div>
+  </section>
+
+  <section class="cmp" data-section="S09" id="compare" aria-labelledby="cmp-title">
+    <div class="cmp-in">
+      <div class="cmp-head">
+        <div class="sec-head cmp-copy">
+          <p class="eyebrow">COMPARE</p>
+          <h2 id="cmp-title">Skydrop or OpenAI Skydive?</h2>
+          <p class="lead">Both let you talk to your PC and have it act inside your apps. Here is how they differ.</p>
+        </div>
+        <figure class="chart" aria-labelledby="chart-title">
+          <div class="chart-head">
+            <span id="chart-title" class="chart-title">What you pay before you start</span>
+            <span class="chart-unit">US dollars a month</span>
+          </div>
+          <div class="chart-body">
+            <div class="bar-row">
+              <span class="bar-label"><svg class="bar-ic bar-drop" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-drop"/></svg>Skydrop</span>
+              <span class="bar-track"><i class="bar bar-free" style="--w:6px;--wm:6px"></i><b class="bar-val bar-val-free">$0</b></span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label"><svg class="bar-ic bar-spark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>Pro 100</span>
+              <span class="bar-track"><i class="bar" style="--w:69.4px;--wm:30px"></i><b class="bar-val">$100</b></span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label"><svg class="bar-ic bar-spark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>Pro 200</span>
+              <span class="bar-track"><i class="bar" style="--w:138.8px;--wm:60px"></i><b class="bar-val">$200</b></span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label"><svg class="bar-ic bar-spark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>Pro 500</span>
+              <span class="bar-track"><i class="bar" style="--w:347px;--wm:150px"></i><b class="bar-val">$500</b></span>
+            </div>
+          </div>
+          <div class="chart-axis" aria-hidden="true">
+            <span></span>
+            <div class="axis">
+              <span>$0</span><span class="tick-1">$100</span><span class="tick-2">$200</span><span class="tick-3">$300</span><span class="tick-4">$400</span><span>$500</span>
+            </div>
+          </div>
+          <figcaption class="chart-note">Skydive needs a ChatGPT Pro plan ($100, $200 or $500 a month) or a Business seat from $100 a user billed yearly. Skydrop is free and open source: you pay only your model.</figcaption>
+        </figure>
+      </div>
+
+      <div class="cmp-table-wrap">
+        <table class="cmp-table">
+          <caption class="sr-only">Skydrop compared with OpenAI Skydive</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="topic topic-h">Topic</th>
+              <th scope="col" class="sky sky-h">
+                <span class="th-in"><svg class="th-drop" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-drop"/></svg><span><b>Skydrop</b><small>Open source</small></span><em>Free</em></span>
+              </th>
+              <th scope="col" class="other-h">
+                <span class="th-in"><span class="th-spark" aria-hidden="true">✦</span><span><b>Skydive</b><small>In ChatGPT</small></span></span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="topic"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span>What it is</span></th>
+              <td class="sky" data-col="Skydrop"><span class="m-lab"><svg class="m-ic m-dic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-drop"/></svg><span>Skydrop</span></span><span class="cell">Open-source Windows app</span></td>
+              <td class="other" data-col="Skydive"><span class="m-lab"><svg class="m-ic m-sic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><span>Skydive</span></span><span class="cell">A mode inside the ChatGPT desktop app</span></td>
+            </tr>
+            <tr>
+              <th scope="row" class="topic"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><span>Price</span></th>
+              <td class="sky" data-col="Skydrop"><span class="m-lab"><svg class="m-ic m-dic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-drop"/></svg><span>Skydrop</span></span><span class="cell">Free. You pay only your model provider, or nothing with a local model</span></td>
+              <td class="other" data-col="Skydive"><span class="m-lab"><svg class="m-ic m-sic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><span>Skydive</span></span><span class="cell">Bundled with ChatGPT Pro at $100, $200 or $500 a month, or a Business Premium seat from $100 per user each month when billed yearly<span class="ph-q">, prices set by OpenAI</span></span></td>
+            </tr>
+            <tr>
+              <th scope="row" class="topic"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg><span>What your plan lets you run</span></th>
+              <td class="sky" data-col="Skydrop"><span class="m-lab"><svg class="m-ic m-dic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-drop"/></svg><span>Skydrop</span></span><span class="cell">Limited only by your model provider</span></td>
+              <td class="other" data-col="Skydive"><span class="m-lab"><svg class="m-ic m-sic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><span>Skydive</span></span><span class="cell">Counts against ChatGPT and Codex limits. OpenAI publishes weekly estimates for Pro 100, Pro 200 and Pro 500 tiers</span></td>
+            </tr>
+            <tr>
+              <th scope="row" class="topic"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span>Models</span></th>
+              <td class="sky" data-col="Skydrop"><span class="m-lab"><svg class="m-ic m-dic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-drop"/></svg><span>Skydrop</span></span><span class="cell">Your ChatGPT plan, Claude plan, OpenCode, API models, or local models (Ollama, LM Studio, vLLM)</span></td>
+              <td class="other" data-col="Skydive"><span class="m-lab"><svg class="m-ic m-sic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><span>Skydive</span></span><span class="cell">OpenAI's GPT models</span></td>
+            </tr>
+            <tr>
+              <th scope="row" class="topic"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg><span>Source code</span></th>
+              <td class="sky" data-col="Skydrop"><span class="m-lab"><svg class="m-ic m-dic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-drop"/></svg><span>Skydrop</span></span><span class="cell has-ic"><i class="cell-ic ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></i><span>Open, MIT licence</span></span></td>
+              <td class="other" data-col="Skydive"><span class="m-lab"><svg class="m-ic m-sic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><span>Skydive</span></span><span class="cell has-ic"><i class="cell-ic no"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></i><span>Closed</span></span></td>
+            </tr>
+            <tr>
+              <th scope="row" class="topic"><svg class="ic" aria-hidden="true"><use href="#i-windows"/></svg><span>Platforms</span></th>
+              <td class="sky" data-col="Skydrop"><span class="m-lab"><svg class="m-ic m-dic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-drop"/></svg><span>Skydrop</span></span><span class="cell">Windows 10 and 11. The Python brain runs anywhere</span></td>
+              <td class="other" data-col="Skydive"><span class="m-lab"><svg class="m-ic m-sic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><span>Skydive</span></span><span class="cell">macOS. Windows announced as coming</span></td>
+            </tr>
+            <tr>
+              <th scope="row" class="topic"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span>EU, UK, Switzerland</span></th>
+              <td class="sky" data-col="Skydrop"><span class="m-lab"><svg class="m-ic m-dic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-drop"/></svg><span>Skydrop</span></span><span class="cell has-ic"><i class="cell-ic ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></i><span>No plan or seat needed</span></span></td>
+              <td class="other" data-col="Skydive"><span class="m-lab"><svg class="m-ic m-sic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><span>Skydive</span></span><span class="cell has-ic"><i class="cell-ic na"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></i><span>At launch, Business Premium only; Pro plans left out</span></span></td>
+            </tr>
+            <tr>
+              <th scope="row" class="topic"><svg class="ic" aria-hidden="true"><use href="#i-cursor"/></svg><span>Works while your pointer rests</span></th>
+              <td class="sky" data-col="Skydrop"><span class="m-lab"><svg class="m-ic m-dic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-drop"/></svg><span>Skydrop</span></span><span class="cell has-ic"><i class="cell-ic ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></i><span>Yes, Background mode</span></span></td>
+              <td class="other" data-col="Skydive"><span class="m-lab"><svg class="m-ic m-sic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><span>Skydive</span></span><span class="cell has-ic"><i class="cell-ic na"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></i><span>Not documented publicly</span></span></td>
+            </tr>
+            <tr>
+              <th scope="row" class="topic"><svg class="ic" aria-hidden="true"><use href="#i-stop"/></svg><span>Stop it</span></th>
+              <td class="sky" data-col="Skydrop"><span class="m-lab"><svg class="m-ic m-dic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-drop"/></svg><span>Skydrop</span></span><span class="cell">Esc pressed twice; or your own input in Drive mode</span></td>
+              <td class="other" data-col="Skydive"><span class="m-lab"><svg class="m-ic m-sic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><span>Skydive</span></span><span class="cell">On-screen stop button, the shortcut, or two presses of Esc</span></td>
+            </tr>
+            <tr>
+              <th scope="row" class="topic"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>What is kept</span></th>
+              <td class="sky" data-col="Skydrop"><span class="m-lab"><svg class="m-ic m-dic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-drop"/></svg><span>Skydrop</span></span><span class="cell">No telemetry. Frames go only to the model you choose</span></td>
+              <td class="other" data-col="Skydive"><span class="m-lab"><svg class="m-ic m-sic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><span>Skydive</span></span><span class="cell">Screen, video and audio are not kept; transcripts and action logs may be kept for safety review</span></td>
+            </tr>
+            <tr>
+              <th scope="row" class="topic"><svg class="ic" aria-hidden="true"><use href="#i-terminal"/></svg><span>Setup</span></th>
+              <td class="sky" data-col="Skydrop"><span class="m-lab"><svg class="m-ic m-dic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-drop"/></svg><span>Skydrop</span></span><span class="cell">Three commands from source today; a packaged installer is next</span></td>
+              <td class="other" data-col="Skydive"><span class="m-lab"><svg class="m-ic m-sic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><span>Skydive</span></span><span class="cell">Built into the ChatGPT app</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="oss" data-section="S10" id="open-source" aria-labelledby="oss-title">
+    <div class="oss-panel">
+      <div class="oss-top">
+        <div class="sec-head oss-copy">
+          <p class="eyebrow">OPEN SOURCE</p>
+          <h2 id="oss-title">Everything is in the open</h2>
+          <p class="lead">Skydrop is MIT licensed. Read every line, change what you want, and run it on your own terms. The safety checks live in code on your PC, where you can inspect them.</p>
+          <div class="oss-btns">
+            <a class="btn-pill btn-dark" href="https://github.com/shreyashmane-dev/Sky-Drive" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span>Star on GitHub</span></a>
+            <a class="btn-pill btn-white" href="https://github.com/shreyashmane-dev/Sky-Drive/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute</a>
+          </div>
+        </div>
+
+        <div class="repo-shell">
+          <div class="repo-card">
+            <div class="repo-bar">
+              <span class="tl-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="repo-url"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span>github.com/shreyashmane-dev/Sky-Drive</span></span>
+              <span class="repo-bar-ic" aria-hidden="true"><svg class="ic"><use href="#i-refresh"/></svg></span>
+            </div>
+            <div class="repo-body">
+              <div class="repo-meta">
+                <span class="repo-name"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span><span class="repo-owner">shreyashmane-dev /</span> <b>Sky-Drive</b></span></span>
+                <span class="repo-pub">Public</span>
+                <a class="repo-star" href="https://github.com/shreyashmane-dev/Sky-Drive" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span>Star</span></a>
+              </div>
+              <p class="repo-desc">Open-source voice and screen agent for Windows. Speak a task and it sees, clicks, types and verifies the work.</p>
+              <ul class="repo-tags" aria-label="Repository topics">
+                <li>computer-use</li><li>windows</li><li>voice-assistant</li><li>mcp</li><li>open-source</li>
+              </ul>
+              <div class="repo-files">
+                <div class="repo-branch">
+                  <span class="branch-pill"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg>main</span>
+                  <span class="branch-note">Python brain, C# app, MIT licence</span>
+                </div>
+                <div class="repo-row"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span>clients/windows-app</span><em>C# WPF companion</em></div>
+                <div class="repo-row"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span>Python brain</span><em>Planner, gate, providers</em></div>
+                <div class="repo-row"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span>tests</span><em>Offline tests, no real input</em></div>
+                <div class="repo-row"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span>README.md</span><em>Install, models, safety</em></div>
+              </div>
+              <div class="repo-lang">
+                <ul class="lang-legend" aria-label="Built with Python, C# WPF and Rust">
+                  <li><i style="background:#3572a5"></i>Python brain</li>
+                  <li><i style="background:#178600"></i>C# WPF companion</li>
+                  <li><i style="background:#dea584"></i>Rust Windows client</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="oss-cards">
+        <a class="oss-card" href="https://github.com/shreyashmane-dev/Sky-Drive" target="_blank" rel="noopener">
+          <span class="oc-top"><span class="oc-icon"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></span><span class="oc-arrow"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></span>
+          <h3>Read the code</h3>
+          <p>Python brain, C# app, all on GitHub.</p>
+        </a>
+        <a class="oss-card" href="https://github.com/shreyashmane-dev/Sky-Drive/tree/main/tests" target="_blank" rel="noopener">
+          <span class="oc-top"><span class="oc-icon"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span class="oc-arrow"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></span>
+          <h3>Offline test suite</h3>
+          <p>Checks run without a network connection or real mouse and keyboard input.</p>
+        </a>
+        <a class="oss-card" href="https://github.com/shreyashmane-dev/Sky-Drive/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">
+          <span class="oc-top"><span class="oc-icon"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg></span><span class="oc-arrow"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></span>
+          <h3>Make it yours</h3>
+          <p>Fork it, swap models, pick a theme and accent, add your own tools.</p>
+        </a>
+      </div>
+
+      <p class="oss-bottom">Skydrop is free and MIT licensed. Built with open tools.<a class="oss-sp" href="https://github.com/shreyashmane-dev/Sky-Drive" target="_blank" rel="noopener" aria-label="Skydrop on GitHub"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg></a></p>
+    </div>
+  </section>
+
+  <section class="faq" data-section="S11" id="faq" aria-labelledby="faq-title">
+    <div class="faq-in">
+      <div class="faq-side">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Straight answers</h2>
+        <p class="lead">Still wondering about something?</p>
+        <a class="faq-link" href="https://github.com/shreyashmane-dev/Sky-Drive/issues" target="_blank" rel="noopener"><span>Report a problem on GitHub</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item is-open">
+          <h3><button type="button" aria-expanded="true" aria-controls="faq-a1" id="faq-q1"><span>Is Skydrop really free?</span><span class="faq-ic" aria-hidden="true"><svg class="ic ic-plus"><use href="#i-plus"/></svg><svg class="ic ic-minus"><use href="#i-minus"/></svg></span></button></h3>
+          <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div class="faq-a-in"><p>Yes. The app is MIT licensed and free to use. You pay only for the model you choose, through your own plan or key. With a local model through Ollama, LM Studio or vLLM you pay nothing at all.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2"><span>Do I need an API key?</span><span class="faq-ic" aria-hidden="true"><svg class="ic ic-plus"><use href="#i-plus"/></svg><svg class="ic ic-minus"><use href="#i-minus"/></svg></span></button></h3>
+          <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2" inert><div class="faq-a-in"><p>Not always. You can bring your ChatGPT plan, a Claude plan, OpenCode, or a key for another provider. Offline, Windows speech recognition and Dry-run work with no key, and a local model needs none either.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3"><span>What leaves my PC?</span><span class="faq-ic" aria-hidden="true"><svg class="ic ic-plus"><use href="#i-plus"/></svg><svg class="ic ic-minus"><use href="#i-minus"/></svg></span></button></h3>
+          <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3" inert><div class="faq-a-in"><p>Only what you send to the model you pick. Skydrop has no telemetry. Screen frames and your voice go to that provider while a task runs, and nothing goes anywhere with a local model. Local logs redact typed text.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4"><span>Will it move my mouse on its own?</span><span class="faq-ic" aria-hidden="true"><svg class="ic ic-plus"><use href="#i-plus"/></svg><svg class="ic ic-minus"><use href="#i-minus"/></svg></span></button></h3>
+          <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4" inert><div class="faq-a-in"><p>No. In Background mode Skydrop works inside the chosen window and your pointer stays where you left it. Drive mode takes over the pointer instead, and any click or movement from you cancels the task.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5"><span>How do I stop it?</span><span class="faq-ic" aria-hidden="true"><svg class="ic ic-plus"><use href="#i-plus"/></svg><svg class="ic ic-minus"><use href="#i-minus"/></svg></span></button></h3>
+          <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5" inert><div class="faq-a-in"><p>Press Esc two times to halt everything. Before a send, delete, payment or password a short timer offers Now and Cancel. While Drive mode is on, touching your mouse or keyboard halts it as well.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6"><span>Can it send or pay without my say-so?</span><span class="faq-ic" aria-hidden="true"><svg class="ic ic-plus"><use href="#i-plus"/></svg><svg class="ic ic-minus"><use href="#i-minus"/></svg></span></button></h3>
+          <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6" inert><div class="faq-a-in"><p>No. The safety gate on your PC stops or pauses before anything you can't undo: sending, deleting, paying or entering a password. You get a short timer with Now and Cancel, and nothing proceeds without you.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" aria-expanded="false" aria-controls="faq-a7" id="faq-q7"><span>Which systems does it run on?</span><span class="faq-ic" aria-hidden="true"><svg class="ic ic-plus"><use href="#i-plus"/></svg><svg class="ic ic-minus"><use href="#i-minus"/></svg></span></button></h3>
+          <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7" inert><div class="faq-a-in"><p>Skydrop runs on Windows 10 and 11. Download the portable ZIP, unzip it and run Skydrop.exe; the Python brain and the native Windows WPF companion are inside, so you do not need a separate Python install. The source build below works too. A signed installer is next.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" aria-expanded="false" aria-controls="faq-a8" id="faq-q8"><span>How do I install it?</span><span class="faq-ic" aria-hidden="true"><svg class="ic ic-plus"><use href="#i-plus"/></svg><svg class="ic ic-minus"><use href="#i-minus"/></svg></span></button></h3>
+          <div class="faq-a" id="faq-a8" role="region" aria-labelledby="faq-q8" inert><div class="faq-a-in"><p>Download Skydrop-Windows-x64.zip from the GitHub release, unzip it, then run Skydrop.exe. It is unsigned for now, so Windows SmartScreen may ask you to confirm. To build from source instead, clone github.com/shreyashmane-dev/Sky-Drive, create a Python 3.12 environment, run pip install -e ., then run powershell -File clients\windows-app\build.ps1 and start clients\windows-app\bin\Skydrop.exe. The Install section above has every command.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" aria-expanded="false" aria-controls="faq-a9" id="faq-q9"><span>Which Skydrop websites are official?</span><span class="faq-ic" aria-hidden="true"><svg class="ic ic-plus"><use href="#i-plus"/></svg><svg class="ic ic-minus"><use href="#i-minus"/></svg></span></button></h3>
+          <div class="faq-a" id="faq-a9" role="region" aria-labelledby="faq-q9" inert><div class="faq-a-in"><p>The source lives at github.com/shreyashmane-dev/Sky-Drive, downloads come from that repository's GitHub Releases, and this page is published from the docs folder of that repository. There is no paid edition. Any other site offering Skydrop downloads or paid setup is not the project.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" aria-expanded="false" aria-controls="faq-a10" id="faq-q10"><span>Can I change how Skydrop looks?</span><span class="faq-ic" aria-hidden="true"><svg class="ic ic-plus"><use href="#i-plus"/></svg><svg class="ic ic-minus"><use href="#i-minus"/></svg></span></button></h3>
+          <div class="faq-a" id="faq-a10" role="region" aria-labelledby="faq-q10" inert><div class="faq-a-in"><p>Yes. Open Settings and go to Appearance: choose Dark or White, then pick one of five accent colours — Orange, Sky, Green, Purple or Pink. The accent recolours buttons, the companion drop, checkmarks and focus rings. The Look button on this page previews the same themes and accents.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="install" data-section="S12" id="install" aria-labelledby="install-title">
+    <div class="install-in">
+      <div class="install-badge" aria-hidden="true">
+        <svg viewBox="0 0 64 64" class="ib-drop"><use href="#i-drop"/></svg>
+        <span class="ib-ring"></span><span class="ib-check"><svg class="ic"><use href="#i-check"/></svg></span>
+      </div>
+      <h2 id="install-title">Your Windows PC, by voice. Free.</h2>
+      <p class="install-sub">Download the portable app or build from source. Windows 10 or 11.</p>
+
+      <div class="install-grid">
+        <div class="install-card">
+          <h3>Download for Windows</h3>
+          <a class="btn-pill btn-dark install-btn" href="https://github.com/shreyashmane-dev/Sky-Drive/releases/latest/download/Skydrop-Windows-x64.zip" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>Download for Windows</span></a>
+          <p class="install-note">Portable <b>Skydrop-Windows-x64.zip</b> with Skydrop.exe, the Python brain and the Windows client. Unzip it and run Skydrop.exe. No separate Python install and no admin rights. Unsigned for now: Windows SmartScreen may ask you to confirm. A signed installer is next.</p>
+        </div>
+        <div class="install-card">
+          <h3>One command with Git</h3>
+          <div class="code-box">
+            <pre class="code-pre" id="codeGit" tabindex="0">git clone https://github.com/shreyashmane-dev/Sky-Drive.git</pre>
+            <button type="button" class="copy-btn" data-copy="codeGit" aria-label="Copy the Git clone command"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+          </div>
+          <p class="install-note">Clones the repo and nothing else. No admin rights needed.</p>
+        </div>
+        <div class="install-card install-card-wide">
+          <h3>From source</h3>
+          <div class="code-box">
+            <pre class="code-pre" id="codeSource" tabindex="0">cd Sky-Drive
+python -m venv .venv
+.venv\Scripts\python -m pip install -e .
+powershell -File clients\windows-app\build.ps1
+clients\windows-app\bin\Skydrop.exe</pre>
+            <button type="button" class="copy-btn" data-copy="codeSource" aria-label="Copy the build commands"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+          </div>
+          <p class="install-note">Skydrop runs from source today with Python 3.12 or later and the .NET Framework compiler built into Windows. No Visual Studio.</p>
+        </div>
+      </div>
+
+      <p class="install-bottom">No key yet? Use offline Windows speech recognition and Dry-run, or run a local model with Ollama.</p>
+      <a class="btn-pill btn-white install-star" href="https://github.com/shreyashmane-dev/Sky-Drive" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span>Star on GitHub</span></a>
+    </div>
+  </section>
+
+  <section class="stack" data-section="S13" id="stack" aria-labelledby="stack-title">
+    <div class="stack-panel">
+      <div class="stack-copy">
+        <p class="eyebrow">UNDER THE HOOD</p>
+        <h2 id="stack-title">A Python brain. A C# app.</h2>
+        <p class="stack-sub">One safety gate between them.</p>
+        <p class="stack-p">The planner runs in Python, the companion is native WPF, and every click, key and scroll passes the same local gate before it reaches your desktop.</p>
+        <ul class="stack-tags" aria-label="Ways to make Skydrop yours">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg>Dark &amp; White themes</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>Five accent colours</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg>Spoken replies</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg>Continuous listening</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-cursor"/></svg>Guide mode &amp; assistive pointer</li>
+        </ul>
+        <div class="stack-actions">
+          <a class="btn-pill btn-dark" href="https://github.com/shreyashmane-dev/Sky-Drive" target="_blank" rel="noopener"><span>Read the architecture</span><span class="pill-arrow"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+          <a class="btn-pill btn-line" href="https://github.com/shreyashmane-dev/Sky-Drive" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span>Star on GitHub</span></a>
+          <a class="stack-lic" href="https://github.com/shreyashmane-dev/Sky-Drive/blob/main/LICENSE" target="_blank" rel="noopener">MIT licence</a>
+        </div>
+        <p class="stack-small">Skydrop is free and open source. No telemetry, no sponsored placement.</p>
+      </div>
+
+      <div class="stack-art">
+        <svg class="gate-svg" viewBox="0 0 668 525" role="img" aria-label="Diagram: the Python brain plans, every action passes through one local safety gate, and the C# app acts on your Windows desktop.">
+          <defs>
+            <linearGradient id="gsBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#061a15"/><stop offset=".5" stop-color="#0a352a"/><stop offset="1" stop-color="#0b5a45"/></linearGradient>
+            <radialGradient id="gsGlow" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#3fe0aa" stop-opacity=".42"/><stop offset="1" stop-color="#3fe0aa" stop-opacity="0"/></radialGradient>
+            <linearGradient id="gsDrop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#79edff"/><stop offset=".52" stop-color="#6c8dff"/><stop offset="1" stop-color="#a37dff"/></linearGradient>
+            <linearGradient id="gsTile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9f0fb"/></linearGradient>
+            <linearGradient id="gsShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".5"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+            <filter id="gsBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+            <filter id="gsShadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#00120d" flood-opacity=".45"/></filter>
+            <pattern id="gsGrid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0v32" fill="none" stroke="#a7f7dc" stroke-opacity=".07"/></pattern>
+          </defs>
+          <rect width="668" height="525" rx="30" fill="url(#gsBg)"/>
+          <rect width="668" height="525" rx="30" fill="url(#gsGrid)"/>
+          <circle cx="334" cy="250" r="230" fill="url(#gsGlow)"/>
+          <circle cx="110" cy="110" r="100" fill="#34d399" opacity=".2" filter="url(#gsBlur)"/>
+          <circle cx="590" cy="420" r="110" fill="#22b8d6" opacity=".16" filter="url(#gsBlur)"/>
+
+          <g class="gs-m" font-size="10.5" letter-spacing="1.3" fill="#bff5e3">
+            <rect x="36" y="34" width="212" height="30" rx="15" fill="#04140f" fill-opacity=".5" stroke="#ffffff" stroke-opacity=".12"/>
+            <circle cx="53" cy="49" r="4" fill="#42c994"/>
+            <text x="65" y="53">PYTHON BRAIN · C# APP</text>
+          </g>
+
+          <path class="gate-flow" d="M132 154C162 154 164 216 196 230" fill="none" stroke="#8ef0cd" stroke-opacity=".55" stroke-width="2.2" stroke-dasharray="3 8" stroke-linecap="round"/>
+          <path class="gate-flow" d="M134 314C162 314 166 284 196 274" fill="none" stroke="#8ef0cd" stroke-opacity=".55" stroke-width="2.2" stroke-dasharray="3 8" stroke-linecap="round"/>
+          <path class="gate-flow" d="M472 222C494 222 496 188 512 188" fill="none" stroke="#8ef0cd" stroke-opacity=".55" stroke-width="2.2" stroke-dasharray="3 8" stroke-linecap="round"/>
+          <path class="gate-flow" d="M472 306C494 306 508 366 532 368" fill="none" stroke="#8ef0cd" stroke-opacity=".55" stroke-width="2.2" stroke-dasharray="3 8" stroke-linecap="round"/>
+
+          <!-- left: Skydrop worker tiles -->
+          <g filter="url(#gsShadow)">
+            <rect x="38" y="108" width="92" height="92" rx="24" fill="url(#gsTile)"/>
+            <path d="M84 124c7 15 20 24 20 38a20 20 0 0 1-40 0c0-14 13-23 20-38Z" fill="url(#gsDrop)"/>
+            <path d="M74 162c1 6 5 10 11 11" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <text x="84" y="226" text-anchor="middle" class="gs-t" font-size="13" font-weight="700" fill="#eafff7">Skydrop</text>
+
+          <g filter="url(#gsShadow)">
+            <rect x="68" y="282" width="64" height="64" rx="18" fill="url(#gsTile)"/>
+            <circle cx="88" cy="302" r="3.2" fill="#0b8ee6"/>
+            <circle cx="100" cy="302" r="3.2" fill="#5b6df0"/>
+            <rect x="82" y="314" width="36" height="5" rx="2.5" fill="#0a1a33" opacity=".82"/>
+            <rect x="82" y="325" width="24" height="5" rx="2.5" fill="#0a1a33" opacity=".42"/>
+          </g>
+          <text x="100" y="366" text-anchor="middle" class="gs-t" font-size="13" font-weight="700" fill="#eafff7">Python brain</text>
+
+          <g filter="url(#gsShadow)">
+            <rect x="38" y="400" width="58" height="58" rx="17" fill="url(#gsTile)"/>
+            <text x="67" y="437" text-anchor="middle" class="gs-t" font-size="21" font-weight="800" fill="#0a1a33">C#</text>
+          </g>
+          <text x="67" y="480" text-anchor="middle" class="gs-t" font-size="12" font-weight="600" fill="#bff5e3" opacity=".85">Companion</text>
+
+          <!-- center: safety gate card -->
+          <g filter="url(#gsShadow)">
+            <rect x="196" y="104" width="276" height="326" rx="30" fill="#081c18" fill-opacity=".94" stroke="#ffffff" stroke-opacity=".16"/>
+            <rect x="197" y="105" width="274" height="60" rx="29" fill="url(#gsShine)" opacity=".12"/>
+          </g>
+          <circle cx="222" cy="140" r="4.5" fill="#42c994"/>
+          <text x="234" y="144" class="gs-m" font-size="11" letter-spacing="1.3" fill="#8ef0cd">LOCAL SAFETY GATE</text>
+          <text x="222" y="176" class="gs-t" font-size="21" font-weight="700" fill="#ffffff">Every action passes here</text>
+          <line x1="222" y1="192" x2="446" y2="192" stroke="#ffffff" stroke-opacity=".12"/>
+
+          <g class="gs-t" font-size="14" font-weight="500" fill="#f2fffa">
+            <rect x="222" y="205" width="22" height="22" rx="7" fill="#ffffff" fill-opacity=".08"/>
+            <path d="M230 216l3 3 5-6" fill="none" stroke="#8ef0cd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="254" y="221">click</text>
+            <rect x="378" y="206" width="68" height="21" rx="10.5" fill="#42c994" fill-opacity=".18"/>
+            <text x="412" y="221" text-anchor="middle" class="gs-m" font-size="10" letter-spacing=".4" fill="#9bf7d5">ALLOWED</text>
+
+            <rect x="222" y="237" width="22" height="22" rx="7" fill="#ffffff" fill-opacity=".08"/>
+            <path d="M230 248l3 3 5-6" fill="none" stroke="#8ef0cd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="254" y="253">type</text>
+            <rect x="378" y="238" width="68" height="21" rx="10.5" fill="#42c994" fill-opacity=".18"/>
+            <text x="412" y="253" text-anchor="middle" class="gs-m" font-size="10" letter-spacing=".4" fill="#9bf7d5">ALLOWED</text>
+
+            <rect x="222" y="269" width="22" height="22" rx="7" fill="#ffc46b" fill-opacity=".14"/>
+            <circle cx="233" cy="280" r="2.2" fill="#ffc46b"/><circle cx="228" cy="280" r="2.2" fill="#ffc46b"/><circle cx="238" cy="280" r="2.2" fill="#ffc46b"/>
+            <text x="254" y="285">send</text>
+            <rect x="378" y="270" width="68" height="21" rx="10.5" fill="#ffc46b" fill-opacity=".16"/>
+            <text x="412" y="285" text-anchor="middle" class="gs-m" font-size="10" letter-spacing=".4" fill="#ffd79a">ASK FIRST</text>
+
+            <rect x="222" y="301" width="22" height="22" rx="7" fill="#ffc46b" fill-opacity=".14"/>
+            <circle cx="233" cy="312" r="2.2" fill="#ffc46b"/><circle cx="228" cy="312" r="2.2" fill="#ffc46b"/><circle cx="238" cy="312" r="2.2" fill="#ffc46b"/>
+            <text x="254" y="317">delete</text>
+            <rect x="378" y="302" width="68" height="21" rx="10.5" fill="#ffc46b" fill-opacity=".16"/>
+            <text x="412" y="317" text-anchor="middle" class="gs-m" font-size="10" letter-spacing=".4" fill="#ffd79a">ASK FIRST</text>
+
+            <rect x="222" y="333" width="22" height="22" rx="7" fill="#ffc46b" fill-opacity=".14"/>
+            <circle cx="233" cy="344" r="2.2" fill="#ffc46b"/><circle cx="228" cy="344" r="2.2" fill="#ffc46b"/><circle cx="238" cy="344" r="2.2" fill="#ffc46b"/>
+            <text x="254" y="349">pay</text>
+            <rect x="378" y="334" width="68" height="21" rx="10.5" fill="#ffc46b" fill-opacity=".16"/>
+            <text x="412" y="349" text-anchor="middle" class="gs-m" font-size="10" letter-spacing=".4" fill="#ffd79a">ASK FIRST</text>
+
+            <rect x="222" y="365" width="22" height="22" rx="7" fill="#ff8fa3" fill-opacity=".14"/>
+            <path d="M233 371l-5 5 5 5M233 371l5 5-5 5" fill="none" stroke="#ff9db0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="rotate(45 233 381)"/>
+            <text x="254" y="381">password</text>
+            <rect x="378" y="366" width="68" height="21" rx="10.5" fill="#ff8fa3" fill-opacity=".15"/>
+            <text x="412" y="381" text-anchor="middle" class="gs-m" font-size="10" letter-spacing=".4" fill="#ffb3c1">STOPS</text>
+          </g>
+          <text x="334" y="411" text-anchor="middle" class="gs-m" font-size="10" letter-spacing=".8" fill="#9bd9c6" opacity=".8">ESC × 2 HALTS EVERYTHING</text>
+
+          <!-- right: desktop and MIT tiles -->
+          <g filter="url(#gsShadow)">
+            <rect x="512" y="116" width="118" height="142" rx="20" fill="url(#gsTile)"/>
+            <circle cx="527" cy="131" r="3.2" fill="#ff5f57"/><circle cx="537" cy="131" r="3.2" fill="#febc2e"/><circle cx="547" cy="131" r="3.2" fill="#28c840"/>
+            <rect x="524" y="143" width="94" height="24" rx="7" fill="#eef3fb"/>
+            <path d="M533 154l5 2.5-5 2.5M544 158h9" fill="none" stroke="#0b8ee6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="524" y="173" width="94" height="20" rx="6" fill="#eaf1ff"/>
+            <circle cx="535" cy="183" r="4" fill="#5b6df0"/>
+            <rect x="545" y="180" width="46" height="5" rx="2.5" fill="#0a1a33" opacity=".65"/>
+            <rect x="524" y="199" width="70" height="12" rx="6" fill="#0a1a33" opacity=".1"/>
+            <rect x="524" y="218" width="88" height="12" rx="6" fill="#0a1a33" opacity=".07"/>
+            <rect x="524" y="236" width="58" height="12" rx="6" fill="#0a1a33" opacity=".07"/>
+            <path d="M594 228l12 5-5 2-2 5-5-12Z" fill="#0b8ee6"/>
+          </g>
+          <text x="571" y="284" text-anchor="middle" class="gs-t" font-size="13" font-weight="700" fill="#eafff7">Your desktop</text>
+
+          <g filter="url(#gsShadow)">
+            <rect x="530" y="322" width="86" height="86" rx="24" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".22"/>
+            <circle cx="573" cy="358" r="24" fill="#42c994" fill-opacity=".22" stroke="#8ef0cd" stroke-opacity=".5"/>
+            <text x="573" y="365" text-anchor="middle" class="gs-t" font-size="18" font-weight="800" fill="#ffffff">MIT</text>
+            <text x="573" y="397" text-anchor="middle" class="gs-m" font-size="9.5" letter-spacing="1" fill="#bff5e3">LICENCE</text>
+          </g>
+          <text x="573" y="432" text-anchor="middle" class="gs-t" font-size="12" font-weight="600" fill="#bff5e3" opacity=".85">Open source</text>
+
+          <g filter="url(#gsShadow)">
+            <rect x="502" y="450" width="58" height="46" rx="15" fill="url(#gsTile)"/>
+            <path d="M531 461c1.4 7 4.6 9 11.4 10.4-6.8 1.4-10 3.4-11.4 10.4-1.4-7-4.6-9-11.4-10.4 6.8-1.4 10-3.4 11.4-10.4Z" fill="#5b6df0"/>
+          </g>
+          <text x="531" y="514" text-anchor="middle" class="gs-t" font-size="12" font-weight="600" fill="#bff5e3" opacity=".85">Any app</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+<footer class="foot" data-section="S14" id="footer">
+  <div class="foot-panel">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <p class="foot-big">Speak. It finishes. Free and open source.</p>
+        <a class="foot-logo" href="#top" aria-label="Skydrop home">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-drop"/></svg>
+          <span>Skydrop</span>
+        </a>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div class="foot-col">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#companion">The companion</a></li>
+            <li><a href="#use-cases">Use cases</a></li>
+            <li><a href="#accessibility">Who it's for</a></li>
+            <li><a href="#compare">Compare</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h3>Guides</h3>
+          <ul>
+            <li><a href="#install">Install</a></li>
+            <li><a href="https://github.com/shreyashmane-dev/Sky-Drive#readme" target="_blank" rel="noopener">Models and plans</a></li>
+            <li><a href="https://github.com/shreyashmane-dev/Sky-Drive#readme" target="_blank" rel="noopener">Safety</a></li>
+            <li><a href="#faq">What leaves your PC</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h3>Project</h3>
+          <ul>
+            <li><a href="https://github.com/shreyashmane-dev/Sky-Drive" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://github.com/shreyashmane-dev/Sky-Drive#readme" target="_blank" rel="noopener">Docs</a></li>
+            <li><a href="#faq">Data and privacy</a></li>
+            <li><a href="https://github.com/shreyashmane-dev/Sky-Drive/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a></li>
+            <li><a href="https://github.com/shreyashmane-dev/Sky-Drive/issues" target="_blank" rel="noopener">Issues</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h3>Community</h3>
+          <ul>
+            <li><a href="https://github.com/shreyashmane-dev/Sky-Drive/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a></li>
+            <li><a href="https://github.com/shreyashmane-dev/Sky-Drive" target="_blank" rel="noopener">Windows 10 and 11</a></li>
+            <li><a href="https://github.com/shreyashmane-dev/Sky-Drive/issues" target="_blank" rel="noopener">Issues</a></li>
+            <li><a href="https://github.com/shreyashmane-dev/Sky-Drive/releases" target="_blank" rel="noopener">Releases</a></li>
+            <li><a href="https://github.com/shreyashmane-dev/Sky-Drive/blob/main/LICENSE" target="_blank" rel="noopener">License (MIT)</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="foot-div">
+      <div class="foot-group">
+        <p class="foot-label">Get Skydrop</p>
+        <div class="foot-icons">
+          <a href="https://github.com/shreyashmane-dev/Sky-Drive" target="_blank" rel="noopener" aria-label="Skydrop on GitHub"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg></a>
+          <a href="https://github.com/shreyashmane-dev/Sky-Drive#readme" target="_blank" rel="noopener" aria-label="Skydrop documentation"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></a>
+          <a href="https://github.com/shreyashmane-dev/Sky-Drive" target="_blank" rel="noopener" aria-label="Star Skydrop on GitHub"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-group">
+        <p class="foot-label">Built with</p>
+        <span class="foot-built">Python · C# · MIT</span>
+      </div>
+      <div class="foot-group foot-group-works">
+        <p class="foot-label">Works with</p>
+        <div class="foot-works">
+          <span role="img" aria-label="OpenAI">O</span>
+          <span role="img" aria-label="Anthropic">A</span>
+          <span role="img" aria-label="Gemini">G</span>
+          <span role="img" aria-label="OpenRouter">R</span>
+          <span role="img" aria-label="Ollama">L</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-row">
+      <span class="foot-os"><svg class="ic" aria-hidden="true"><use href="#i-windows"/></svg>Windows 10 or 11</span>
+      <span class="foot-row-links"><a href="https://github.com/shreyashmane-dev/Sky-Drive/blob/main/LICENSE" target="_blank" rel="noopener">License (MIT)</a><a href="https://github.com/shreyashmane-dev/Sky-Drive/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a></span>
+    </div>
+
+    <p class="foot-copy">© 2026 Skydrop contributors · Not affiliated with OpenAI, Anthropic or Google · Built in the open</p>
+  </div>
+</footer>
+
+</body>
+</html>
